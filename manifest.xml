@@ -8,7 +8,7 @@
             <iq:uses-permission id="ComplicationSubscriber"/>
             <iq:uses-permission id="UserProfile"/>
             <iq:uses-permission id="Background"/>
-            <iq:uses-permission id="Sensor"/>
+            <iq:uses-permission id="Communications"/>
         </iq:permissions>
         <iq:languages>
             <iq:language>eng</iq:language>

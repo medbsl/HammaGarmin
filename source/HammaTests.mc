@@ -1,6 +1,9 @@
+import Toybox.Application;
 import Toybox.Complications;
 import Toybox.Lang;
 import Toybox.Test;
+import Toybox.Time;
+import Toybox.Time.Gregorian;
 
 // Run: monkeyc ... --unit-test, then monkeydo bin/Hamma.prg fr970 -t
 
@@ -77,42 +80,57 @@ function sunPhaseWithoutSleepTimesHasNoSleep(logger as Logger) as Boolean {
     return true;
 }
 
-// Beat intervals in ms alternating 800/850: every successive difference is 50
-function alternating(count as Number) as Array<Number> {
-    var ibis = [] as Array<Number>;
-    for (var i = 0; i < count; i++) { ibis.add(i % 2 == 0 ? 800 : 850); }
-    return ibis;
-}
-
 (:test)
-function rmssdOfSteadyAlternationIsTheDifference(logger as Logger) as Boolean {
-    Test.assertEqual(rmssd(alternating(20)), 50);
+function hrvIgnoresOldSpotMeasurement(logger as Logger) as Boolean {
+    Application.Storage.setValue("hrv", 63);
+    var view = new HammaView();
+    var text = view.hrvText(Gregorian.info(Time.now(), Time.FORMAT_SHORT));
+    Application.Storage.deleteValue("hrv");
+    Test.assertEqual(text, "--");
     return true;
 }
 
 (:test)
-function rmssdNeedsEightCleanPairs(logger as Logger) as Boolean {
-    Test.assertEqual(rmssd(alternating(9)), 50);   // 8 differences: enough
-    Test.assert(rmssd(alternating(8)) == null);    // only 7
-    Test.assert(rmssd([] as Array<Number>) == null);
+function hrvUsesLastNightForToday(logger as Logger) as Boolean {
+    var data = {"hrvSummaries" => [
+        {"calendarDate" => "2026-12-20", "lastNightAvg" => 21},
+        {"calendarDate" => "2026-12-21", "lastNightAvg" => 47, "weeklyAvg" => 53, "lastNight5MinHigh" => 98}
+    ]};
+    Test.assertEqual(lastNightHrv(data, "2026-12-21"), 47);
+    Test.assert(lastNightHrv(data, "2026-12-22") == null);
     return true;
 }
 
 (:test)
-function rmssdSkipsMissedBeatsAndNoise(logger as Logger) as Boolean {
-    var ibis = alternating(20);
-    ibis.add(1650);   // a missed beat: twice the normal interval
-    ibis.add(100);    // not a heartbeat
-    ibis.addAll(alternating(4));
-    Test.assertEqual(rmssd(ibis), 50);
+function hrvNeedsAValidOvernightAverage(logger as Logger) as Boolean {
+    var day = "2026-12-21";
+    Test.assert(lastNightHrv(null, day) == null);
+    Test.assert(lastNightHrv({"hrvSummaries" => []}, day) == null);
+    Test.assert(lastNightHrv({"hrvSummaries" => [{"calendarDate" => day, "weeklyAvg" => 53}]}, day) == null);
+    Test.assert(lastNightHrv({"hrvSummaries" => [{"calendarDate" => day, "lastNightAvg" => 0}]}, day) == null);
     return true;
 }
 
 (:test)
-function rmssdRoundsToWholeMilliseconds(logger as Logger) as Boolean {
-    // 11 differences (30, -30, 40, -40, ...): sqrt((6 * 900 + 5 * 1600) / 11) = 34.9
-    var ibis = [800, 830, 800, 840, 800, 830, 800, 840, 800, 830, 800, 840] as Array<Number>;
-    Test.assertEqual(rmssd(ibis), 35);
+function hrvKeepsTodaysAverageUntilMidnight(logger as Logger) as Boolean {
+    var view = new HammaView();
+    var app = Application.getApp() as HammaApp;
+    var today = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+    var tomorrow = Gregorian.info(Time.today().add(new Time.Duration(36 * 3600)), Time.FORMAT_SHORT);
+    app.onBackgroundData([hrvDate(today), 47]);
+    app.onBackgroundData(null);    // failed refresh
+    var text = view.hrvText(today);
+    var next = view.hrvText(tomorrow);
+    Application.Storage.deleteValue("hrvNight");
+    Test.assertEqual(text, "47");
+    Test.assertEqual(next, "--");
+    return true;
+}
+
+(:test)
+function hrvDateUsesGarminFormat(logger as Logger) as Boolean {
+    var day = Gregorian.utcInfo(new Time.Moment(1735776000), Time.FORMAT_SHORT);
+    Test.assertEqual(hrvDate(day), "2025-01-02");
     return true;
 }
 
@@ -146,35 +164,72 @@ function nextSlotWithoutARecentRunCanBeClose(logger as Logger) as Boolean {
 }
 
 (:test)
+function extraRunStartsRightAway(logger as Logger) as Boolean {
+    // holding HRV at 08:10, last run at 08:00
+    Test.assertEqual(secondsToExtraRun(10, 0, 10 * 60), 0);
+    Test.assertEqual(secondsToExtraRun(10, 0, null), 0);     // never measured
+    return true;
+}
+
+(:test)
+function extraRunWaitsFiveMinutesAfterTheLastRun(logger as Logger) as Boolean {
+    // holding HRV at 08:02, right after the 08:00 run: it runs at 08:05
+    Test.assertEqual(secondsToExtraRun(2, 0, 2 * 60), 3 * 60);
+    return true;
+}
+
+(:test)
+function extraRunCloseToASlotIsLeftToTheSlot(logger as Logger) as Boolean {
+    // 08:26: an extra run would push 08:30 out, so the 08:30 run is the new measurement
+    Test.assert(secondsToExtraRun(26, 0, 26 * 60) == null);
+    // 08:28, an extra run at 08:27: the next could only run at 08:32, past 08:30
+    Test.assert(secondsToExtraRun(28, 0, 60) == null);
+    return true;
+}
+
+(:test)
+function extraRunSixMinutesBeforeASlotStillRuns(logger as Logger) as Boolean {
+    // 08:24: 08:30 is still 6 minutes after it
+    Test.assertEqual(secondsToExtraRun(24, 0, 24 * 60), 0);
+    return true;
+}
+
+(:test)
+function holdOnHrvRefreshes(logger as Logger) as Boolean {
+    Test.assert(new HammaView().holdAt(227, 330) == :hrv);
+    return true;
+}
+
+(:test)
 function holdOnHeartOpensHeartRate(logger as Logger) as Boolean {
-    var id = new HammaView().complicationAt(117, 340);
+    var id = new HammaView().holdAt(117, 340);
     Test.assertEqual(id.getType(), Complications.COMPLICATION_TYPE_HEART_RATE);
     return true;
 }
 
 (:test)
 function holdOnVo2OpensVo2Max(logger as Logger) as Boolean {
-    var id = new HammaView().complicationAt(337, 340);
+    var id = new HammaView().holdAt(337, 340);
     Test.assertEqual(id.getType(), Complications.COMPLICATION_TYPE_VO2MAX_RUN);
     return true;
 }
 
 (:test)
 function holdOnDateStripOpensCalendar(logger as Logger) as Boolean {
-    var id = new HammaView().complicationAt(227, 140);
+    var id = new HammaView().holdAt(227, 140);
     Test.assertEqual(id.getType(), Complications.COMPLICATION_TYPE_CALENDAR_EVENTS);
     return true;
 }
 
 (:test)
 function holdOnBatteryOpensBattery(logger as Logger) as Boolean {
-    var id = new HammaView().complicationAt(227, 402);
+    var id = new HammaView().holdAt(227, 402);
     Test.assertEqual(id.getType(), Complications.COMPLICATION_TYPE_BATTERY);
     return true;
 }
 
 (:test)
 function holdOnTimeOpensNothing(logger as Logger) as Boolean {
-    Test.assert(new HammaView().complicationAt(227, 222) == null);
+    Test.assert(new HammaView().holdAt(227, 222) == null);
     return true;
 }

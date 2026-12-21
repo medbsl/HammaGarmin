@@ -1,6 +1,5 @@
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
-import Toybox.Application;
 import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -76,12 +75,8 @@ class HammaView extends WatchUi.WatchFace {
     ];
     var mValues as Dictionary<Complications.Type, Complications.Value or Null> = {};   // native type -> latest value
 
-    // HRV comes from a third-party (Connect IQ) complication, e.g. Wellness Companion
-    var mHrvId = null;
-    var mHrvValue = null;
-
     // Touch-and-hold areas: [left, top, right, bottom, Garmin screen to open].
-    // :hrv opens the app that supplies HRV (Garmin doesn't let faces open HRV Status).
+    // :hrv refreshes the overnight average from Garmin Connect.
     const HOLD_AREAS = [
         [167,  28, 287, 100, Complications.COMPLICATION_TYPE_STEPS],
         [ 50, 112, 144, 176, Complications.COMPLICATION_TYPE_FLOORS_CLIMBED],
@@ -108,7 +103,6 @@ class HammaView extends WatchUi.WatchFace {
         WatchFace.initialize();
         Complications.registerComplicationChangeCallback(method(:onComplicationChanged));
         subscribeNative();
-        findHrv();
     }
 
     function onLayout(dc) {
@@ -116,12 +110,6 @@ class HammaView extends WatchUi.WatchFace {
         mValueFont = WatchUi.loadResource(Rez.Fonts.ValueFont);
         mMidFont   = WatchUi.loadResource(Rez.Fonts.MidFont);
         mLabelFont = WatchUi.loadResource(Rez.Fonts.LabelFont);
-    }
-
-    function onShow() {
-        if (mHrvId == null) {
-            findHrv();         // picks it up if Wellness Companion was installed later
-        }
     }
 
     // ---------- complications ----------
@@ -139,40 +127,12 @@ class HammaView extends WatchUi.WatchFace {
         }
     }
 
-    function findHrv() {
-        try {
-            var it = Complications.getComplications();
-            var c = it.next();
-            while (c != null) {
-                if (c.getType() == Complications.COMPLICATION_TYPE_INVALID && isHrv(c)) {
-                    mHrvId = c.complicationId;
-                    mHrvValue = c.value;
-                    Complications.subscribeToUpdates(mHrvId);
-                    return;
-                }
-                c = it.next();
-            }
-        } catch (e) {
-        }
-    }
-
-    function isHrv(c) {
-        var labels = [c.longLabel, c.shortLabel];
-        for (var i = 0; i < labels.size(); i++) {
-            var l = labels[i];
-            if (l instanceof String && l.toUpper().find("HRV") != null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    // The complication to open for a touch-and-hold at x, y, or null
-    function complicationAt(x, y) {
+    // What a touch-and-hold at x, y does: :hrv to refresh HRV, the complication to open, or null
+    function holdAt(x, y) {
         for (var i = 0; i < HOLD_AREAS.size(); i++) {
             var a = HOLD_AREAS[i];
             if (x >= a[0] && x <= a[2] && y >= a[1] && y <= a[3]) {
-                return (a[4] == :hrv) ? mHrvId : new Complications.Id(a[4]);
+                return (a[4] == :hrv) ? :hrv : new Complications.Id(a[4]);
             }
         }
         return null;
@@ -181,14 +141,7 @@ class HammaView extends WatchUi.WatchFace {
     function onComplicationChanged(id as Complications.Id) as Void {
         try {
             var c = Complications.getComplication(id);
-            var t = c.getType();
-            if (t == Complications.COMPLICATION_TYPE_INVALID) {
-                if (isHrv(c)) {
-                    mHrvValue = c.value;
-                }
-            } else {
-                mValues[t] = c.value;
-            }
+            mValues[c.getType()] = c.value;
         } catch (e) {
         }
         WatchUi.requestUpdate();
@@ -250,8 +203,7 @@ class HammaView extends WatchUi.WatchFace {
         drawHeart(dc, lx, 308);
         text(dc, lx, 342, mValueFont, fmt(heartRate()));
         label(dc, CX, 308, mMidFont, "HRV");
-        var hrv = Application.Storage.getValue("hrv");    // measured by HammaHrvService
-        text(dc, CX, 342, mValueFont, fmt(hrv != null ? hrv : mHrvValue));
+        text(dc, CX, 342, mValueFont, hrvText(today));
         drawLungs(dc, rx, 308);
         text(dc, rx, 342, mValueFont, fmt(mValues[Complications.COMPLICATION_TYPE_VO2MAX_RUN]));
 
@@ -461,7 +413,6 @@ class HammaView extends WatchUi.WatchFace {
 
     function onExitSleep() {
         mLowPower = false;
-        if (mHrvId == null) { findHrv(); }
         WatchUi.requestUpdate();
     }
 
@@ -474,6 +425,10 @@ class HammaView extends WatchUi.WatchFace {
             if (hour == 0) { hour = 12; }
         }
         return hour.format("%02d") + ":" + clock.min.format("%02d");
+    }
+
+    function hrvText(today) {
+        return refreshingHrv() ? "..." : fmt(cachedHrv(hrvDate(today)));
     }
 
     function heartRate() {

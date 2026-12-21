@@ -1,0 +1,13 @@
+<resources>
+    <properties>
+        <property id="garminApiKey" type="string"></property>
+    </properties>
+    <strings>
+        <string id="GarminApiKeyTitle">Garmin Connect Personal API key</string>
+    </strings>
+    <settings>
+        <setting propertyKey="@Properties.garminApiKey" title="@Strings.GarminApiKeyTitle">
+            <settingConfig type="password" />
+        </setting>
+    </settings>
+</resources>

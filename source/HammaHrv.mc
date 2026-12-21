@@ -1,26 +1,41 @@
+import Toybox.Application;
 import Toybox.Background;
+import Toybox.Communications;
 import Toybox.Lang;
-import Toybox.Math;
-import Toybox.Sensor;
 import Toybox.System;
 import Toybox.Time;
+import Toybox.Time.Gregorian;
 
-// HRV as rMSSD in ms from heartbeat intervals in ms, or null with fewer than 8 clean pairs.
-// A pair is skipped if a beat is outside 300-2000 ms (30-200 bpm) or the second differs
-// from the first by more than 20% (a missed or extra beat).
 (:background)
-function rmssd(ibis as Array<Number>) as Number or Null {
-    var sum = 0;
-    var n = 0;
-    for (var i = 1; i < ibis.size(); i++) {
-        var a = ibis[i - 1];
-        var b = ibis[i];
-        if (a < 300 || a > 2000 || b < 300 || b > 2000 || (b - a).abs() * 5 > a) { continue; }
-        sum += (b - a) * (b - a);
-        n++;
+function hrvDate(day as Gregorian.Info) as String {
+    return day.year + "-" + day.month.format("%02d") + "-" + day.day.format("%02d");
+}
+
+// Garmin dates the overnight summary by the local day the user woke up.
+(:background)
+function lastNightHrv(data, date as String) as Number or Null {
+    if (!(data instanceof Dictionary) || !(data["hrvSummaries"] instanceof Array)) { return null; }
+    var summaries = data["hrvSummaries"];
+    for (var i = 0; i < summaries.size(); i++) {
+        var row = summaries[i];
+        if (row instanceof Dictionary && date.equals(row["calendarDate"])) {
+            var avg = row["lastNightAvg"];
+            if (avg instanceof Number && avg > 0) { return avg; }
+        }
     }
-    if (n < 8) { return null; }
-    return (Math.sqrt(sum.toFloat() / n) + 0.5).toNumber();
+    return null;
+}
+
+(:background)
+function cachedHrv(date as String) as Number or Null {
+    var entry = Application.Storage.getValue("hrvNight");
+    return entry instanceof Array && date.equals(entry[0]) ? entry[1] : null;
+}
+
+(:background)
+function refreshingHrv() as Boolean {
+    var due = Application.Storage.getValue("hrvRefreshUntil");
+    return due instanceof Number && Time.now().value() < due;
 }
 
 // Seconds from mm:ss to the next :00 or :30 that is at least minWait seconds away
@@ -31,65 +46,72 @@ function secondsToNextSlot(min as Number, sec as Number, minWait as Number) as N
     return wait < minWait ? wait + 30 * 60 : wait;
 }
 
-// Books the next HRV run at the next :00 or :30 at least minWait seconds away; returns hh:mm.
+// Seconds from mm:ss until an extra HRV run (touch and hold) can start: 5 minutes after the last
+// run (sinceLast seconds ago, null if none). Null when the next :00/:30 run would then be less
+// than 5 minutes away: that run refreshes HRV, so no :00/:30 run is ever skipped.
+(:background)
+function secondsToExtraRun(min as Number, sec as Number, sinceLast as Number or Null) as Number or Null {
+    var wait = (sinceLast != null && sinceLast < 5 * 60) ? 5 * 60 - sinceLast : 0;
+    return secondsToNextSlot(min, sec, 0) - wait < 5 * 60 ? null : wait;
+}
+
+// Books the next HRV run at the next :00 or :30 at least minWait seconds away.
 // Garmin keeps one booking at a time, so every run books the one after it.
 (:background)
-function bookNextSlot(minWait as Number) as String {
+function bookNextSlot(minWait as Number) as Void {
     var c = System.getClockTime();
     var wait = secondsToNextSlot(c.min, c.sec, minWait);
     Background.registerForTemporalEvent(Time.now().add(new Time.Duration(wait)));
-    var at = (c.hour * 60 + c.min + (c.sec + wait) / 60) % (24 * 60);
-    return (at / 60).format("%02d") + ":" + (at % 60).format("%02d");
 }
 
-// Runs at every :00 and :30 (booked by bookNextSlot, first by HammaApp): listens to the wrist
-// heart sensor for about 24 seconds and hands the HRV it measured (or null) back to the face.
-// Each attempt is logged; on the watch, create GARMIN/APPS/LOGS/HAMMAGARMIN.TXT to keep it.
+// Garmin Connect Personal API. Only the date and last night's average go back to the face.
 (:background)
 class HammaHrvService extends System.ServiceDelegate {
 
-    const BATCHES = 6;         // 6 x 4 s, inside the 30 s a background run may take
-
-    var mIbis as Array<Number> = [];
-    var mCounts as Array<Number> = [];   // beats in each 4 s batch, for the log
+    const BASE = "https://personal.connectapi.garmin.com";
+    var mDate as String = "";
 
     function initialize() {
         ServiceDelegate.initialize();
     }
 
-    // Books the next run first, so a run that gets no data still keeps the schedule going.
-    // Logs "measuring" before listening: if the sensor never sends data, the system stops this
-    // run at 30 s before it can log a result, so "measuring" with no result means no data.
     function onTemporalEvent() as Void {
-        var next = "?";
-        try { next = bookNextSlot(5 * 60); } catch (e) { log("booking error: " + e.getErrorMessage()); }
-        log("measuring, next at " + next);
-        try {
-            Sensor.registerSensorDataListener(method(:onBeats), {
-                :period => 4,
-                :heartBeatIntervals => { :enabled => true }
-            });
-        } catch (e) {
-            log("sensor error: " + e.getErrorMessage());
+        var key = Application.Properties.getValue("garminApiKey") as String;
+        if (key.length() == 0) {
             Background.exit(null);
+            return;
         }
+        try { bookNextSlot(5 * 60); } catch (e) { System.println("HRV scheduling failed"); }
+
+        mDate = hrvDate(Gregorian.info(Time.now(), Time.FORMAT_SHORT));
+        if (cachedHrv(mDate) != null && !refreshingHrv()) {
+            Background.exit(null);
+            return;
+        }
+        Communications.makeWebRequest(BASE + "/personalapitoken-service/personal-api/personal-api-key/token", null, {
+            :method => Communications.HTTP_REQUEST_METHOD_POST,
+            :headers => {"Authorization" => "ApiKey " + key},
+            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_TEXT_PLAIN
+        }, method(:onToken));
     }
 
-    function onBeats(data as Sensor.SensorData) as Void {
-        var hr = data.heartRateData;
-        var ibis = (hr != null && hr.heartBeatIntervals != null) ? hr.heartBeatIntervals : [] as Array<Number>;
-        mIbis.addAll(ibis);
-        mCounts.add(ibis.size());
-        if (mCounts.size() >= BATCHES) {
-            Sensor.unregisterSensorDataListener();
-            var hrv = rmssd(mIbis);
-            log(mIbis.size() + " beats " + mCounts + ", HRV " + hrv);
-            Background.exit(hrv);
+    function onToken(code as Number, token as Communications.ContentType or Null) as Void {
+        if (code != 200 || !(token instanceof String) || token.length() == 0) {
+            System.println("HRV token request failed: " + code);
+            Background.exit(null);
+            return;
         }
+        // The daily endpoint omits the full night's individual readings.
+        Communications.makeWebRequest(BASE + "/hrv-service/hrv/daily/" + mDate + "/" + mDate, null, {
+            :method => Communications.HTTP_REQUEST_METHOD_GET,
+            :headers => {"Authorization" => "Bearer " + token},
+            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
+        }, method(:onSummary));
     }
 
-    function log(msg as String) as Void {
-        var t = System.getClockTime();
-        System.println(t.hour.format("%02d") + ":" + t.min.format("%02d") + " " + msg);
+    function onSummary(code as Number, data as Communications.ContentType or Null) as Void {
+        var avg = code == 200 ? lastNightHrv(data, mDate) : null;
+        if (avg == null) { System.println("HRV summary unavailable: " + code); }
+        Background.exit(avg != null ? [mDate, avg] : null);
     }
 }

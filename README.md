@@ -1,7 +1,7 @@
 # Hamma – Garmin Forerunner 970
 
 <p align="center"><img src="docs/images/hamma-watch.png" width="380" alt="Hamma watch face on a Forerunner 970"></p>
-<p align="center"><sub>Simulator preview with sample data (HRV shows "--" until the face has measured it on the watch).</sub></p>
+<p align="center"><sub>Simulator preview with sample data (HRV shows "--" until Garmin Connect has synced last night’s average).</sub></p>
 
 A custom watch face showing steps (with a goal arc), floors, a 3-day date strip, weather,
 week number, time with seconds, date, heart rate, HRV, VO2 Max (running) and battery (with a rim arc).
@@ -11,9 +11,11 @@ bedtime and wake time set in your Garmin user profile. The steps arc (top) is bl
 arc (bottom) green, except during those sleep hours, when they turn red too. With the wrist down (always-on display) the
 whole face stays visible at half brightness, without seconds, to stay under Garmin's AMOLED limit.
 
-Garmin doesn't let watch faces read its HRV Status, so the face measures HRV itself: at every full and
-half hour (08:00, 08:30, 09:00, …) it listens to the wrist heart sensor for about 24 seconds and shows the result (rMSSD, in ms). It's a
-short spot reading, noisier than Garmin's overnight HRV, and most accurate when you're still.
+**HRV** shows **HRV Status → Last Night Avg** in milliseconds. Garmin’s
+[Connect IQ complications](https://developer.garmin.com/connect-iq/api-docs/Toybox/Complications.html)
+don’t expose this value on the watch. Hamma reads `lastNightAvg` from the
+[Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/swagger-docs/)
+after you sync. [Set up HRV](#hrv) once after installation.
 
 ## What you need
 - The [Connect IQ SDK Manager](https://developer.garmin.com/connect-iq/sdk/). Open it, download the latest SDK,
@@ -37,15 +39,15 @@ To preview first, use **Run → Run Without Debugging**: it builds the face and 
 
 **In a terminal:**
 ```bash
-SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<your SDK folder>/bin"
-"$SDK/monkeyc" -d fr970 -f monkey.jungle -o bin/Hamma.prg -y developer_key
+SDK="$(cat "$HOME/Library/Application Support/Garmin/ConnectIQ/current-sdk.cfg")/bin"
+"$SDK/monkeyc" -d fr970 -f monkey.jungle -o bin/HammaGarmin.prg -y developer_key
 ```
-The finished face is `bin/Hamma.prg`.
+The finished face is `bin/HammaGarmin.prg`.
 
 Preview it in the simulator:
 ```bash
 "$SDK/connectiq"                          # opens the simulator
-"$SDK/monkeydo" bin/Hamma.prg fr970       # loads the face into it
+"$SDK/monkeydo" bin/HammaGarmin.prg fr970       # loads the face into it
 ```
 
 Run the unit tests (simulator must be open):
@@ -61,29 +63,37 @@ Run the unit tests (simulator must be open):
      (Quit Garmin Express first if it's running; it can block the connection.)
    - **Windows:** open File Explorer; the watch appears as a device.
 3. Go to the `GARMIN/APPS` folder on the watch.
-4. Copy `bin/Hamma.prg` into it. If an older `HrvFace.prg` is there, delete it.
+4. Copy `bin/HammaGarmin.prg` into it. If an older `HrvFace.prg` is there, delete it.
 5. Unplug the watch. It installs the face; it may take a few seconds.
 6. On the watch: hold the middle-left button from the watch face → **Watch Face** → pick **Hamma**.
 
 ## HRV
-Nothing to set up: the first reading comes right after you choose the face (Garmin allows one
-background run every 5 minutes at most), then at every :00 and :30. A failed reading keeps the last value.
+For a USB installation, the watch needs a separate settings file with your personal key.
+This is different from the developer key used to sign the watch face.
 
-To see what each measurement did, create an empty file in `GARMIN/APPS/LOGS` on the watch, named
-after the `.prg` you copied (`HAMMAGARMIN.TXT` for `HammaGarmin.prg`). Each attempt adds
-`08:30 measuring, next at 09:00`, then a result like `08:30 24 beats [3, 4, 5, 4, 4, 4], HRV 42`
-(the numbers in brackets are the beats in each 4-second part of the measurement). `HRV null` means too few clean
-heartbeats came through; a `measuring` line with no result after it means the watch sent no heartbeat
-data at all. (The simulator never sends this data, so this can only be checked on the watch.)
+1. Install `HammaGarmin.prg` as above and select Hamma once.
+2. Sign in to [Garmin Connect → Personal API Key](https://connect.garmin.com/app/settings/personalApiToken),
+   create a key and copy it. [Garmin shows it only once](https://developer.garmin.com/gc-developer-program/personal/personal-api/).
+3. On the Mac with the SDK installed, double-click [Setup HRV.command](tools/Setup%20HRV.command).
+   Paste the key at the hidden prompt and press Return. The launcher uses the SDK to create
+   `bin/HammaGarmin.SET`. **Keep this file private.** It contains the key in readable form.
+4. Reconnect the watch and copy `HammaGarmin.SET` to `GARMIN/APPS/SETTINGS/`.
+   If your installed .prg has another filename, rename the .SET to match its base name.
+5. Disconnect, sync the watch in Garmin Connect, then touch and hold **HRV** to refresh.
+   Compare the number with **HRV Status → Last Night Avg**. Repeat steps 2–5 when the key expires.
 
-Optional: until the face has its own reading, it shows HRV from the **Wellness Companion** app
-(Connect IQ store) if that's installed. Set it up with your intervals.icu Athlete ID and API key
-in its settings, then open it on the watch and press START.
+Hamma checks at startup and every half hour until it has today's overnight average. A long press
+requests a fresh copy and shows `...` while waiting. Garmin requires five minutes between background
+runs. A failed refresh keeps today's result. At local midnight the field returns to `--` until
+the next overnight average syncs. It also shows `--` if no key is configured.
+
+If the field stays blank after syncing, check the .SET filename and key expiry. For diagnostics,
+create an empty `GARMIN/APPS/LOGS/HAMMAGARMIN.TXT` on the watch and refresh HRV.
+Hamma logs request failures by stage and response code without logging credentials.
 
 ## Using the face
 Touch and hold an item on the face to open its Garmin screen: steps, floors, the date strip (calendar),
-weather, heart rate, VO2 Max and battery. HRV opens Wellness Companion (Garmin doesn't let watch faces
-open its HRV Status screen). A plain tap does nothing: Garmin only passes touch-and-hold to watch faces.
+weather, heart rate, VO2 Max and battery. A plain tap does nothing: Garmin only passes touch-and-hold to watch faces.
 
 ## Font
 The font is Russo One (SIL Open Font License, see `resources/fonts/OFL.txt`). To change font sizes,

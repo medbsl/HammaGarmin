@@ -3,6 +3,9 @@ developer_key
 developer_key.pem
 *.der
 
+# Personal Garmin Connect key for sideloaded watch faces
+*.[sS][eE][tT]
+
 # Build output
 bin/
 gen/
