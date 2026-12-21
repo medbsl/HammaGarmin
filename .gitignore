@@ -1,0 +1,20 @@
+# Signing key: private, never commit
+developer_key
+developer_key.pem
+*.der
+
+# Build output
+bin/
+gen/
+mir/
+internal-mir/
+external-mir/
+*.prg
+*.prg.debug.xml
+*.iq
+
+# Editor / OS / Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

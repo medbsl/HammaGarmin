@@ -1,31 +1,78 @@
 # Hamma – Garmin Forerunner 970
 
+<p align="center"><img src="docs/images/hamma-face.png" width="320" alt="Hamma watch face"></p>
+<p align="center"><sub>Simulator preview with sample data (HRV shows "--" until Wellness Companion is set up on the watch).</sub></p>
+
 A custom amber watch face showing steps (with a goal arc), floors, a 3-day date strip, weather,
 week number, time with seconds, date, heart rate, HRV, VO2 Max (running) and battery (with a rim arc).
-
-The font is Russo One (SIL Open Font License, see resources/fonts/OFL.txt). To change font sizes,
-edit tools/make_fonts.py and run: python3 tools/make_fonts.py tools/fonts/RussoOne-Regular.ttf resources/fonts
-(needs Pillow: pip install Pillow).
 
 HRV comes from the **Wellness Companion** app (Connect IQ store), which gets it from intervals.icu.
 Garmin doesn't let watch faces read HRV directly.
 
-## Build
-1. Install the Connect IQ SDK Manager (developer.garmin.com/connect-iq/sdk), then download the latest SDK and the Forerunner 970 device.
-2. Install VS Code and the "Monkey C" extension (by Garmin).
-3. In VS Code, open the Command Palette and run: Monkey C: Generate a Developer Key.
-4. Open this folder, then run: Monkey C: Build for Device, and choose fr970. You get Hamma.prg.
-   (You can also test it first with Run > Run Without Debugging, which opens the simulator.)
+## What you need
+- The [Connect IQ SDK Manager](https://developer.garmin.com/connect-iq/sdk/). Open it, download the latest SDK,
+  and under Devices download the **Forerunner 970**.
+- [VS Code](https://code.visualstudio.com/) with the **Monkey C** extension (by Garmin), or just a terminal.
+- A developer key to sign the build. Every developer makes their own; it is **not** in this repo
+  (it's listed in `.gitignore`). Keep it private and keep using the same one.
 
-## Install on the watch
-Copy Hamma.prg into GARMIN/APPS on the watch over USB (if an older HrvFace.prg is there, delete it).
-On Windows, use File Explorer. On a Mac, use OpenMTP.
+### Make a developer key (once)
+In VS Code: Command Palette → **Monkey C: Generate a Developer Key**, and save it as `developer_key` in this folder.
+
+Or in a terminal, in this folder:
+```bash
+openssl genrsa -out developer_key.pem 4096
+openssl pkcs8 -topk8 -inform PEM -outform DER -in developer_key.pem -out developer_key -nocrypt
+```
+
+## Build
+**In VS Code:** open this folder, then Command Palette → **Monkey C: Build for Device** → choose **fr970**.
+To preview first, use **Run → Run Without Debugging**: it builds the face and opens it in the simulator.
+
+**In a terminal:**
+```bash
+SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<your SDK folder>/bin"
+"$SDK/monkeyc" -d fr970 -f monkey.jungle -o bin/Hamma.prg -y developer_key
+```
+The finished face is `bin/Hamma.prg`.
+
+Preview it in the simulator:
+```bash
+"$SDK/connectiq"                          # opens the simulator
+"$SDK/monkeydo" bin/Hamma.prg fr970       # loads the face into it
+```
+
+Run the unit tests (simulator must be open):
+```bash
+"$SDK/monkeyc" -d fr970 -f monkey.jungle -o bin/HammaTest.prg -y developer_key --unit-test
+"$SDK/monkeydo" bin/HammaTest.prg fr970 -t
+```
+
+## Copy it to the watch
+1. Connect the watch to your computer with its USB cable.
+2. Open the watch's storage:
+   - **Mac:** the watch doesn't show up in Finder. Install [OpenMTP](https://openmtp.ganeshrvel.com/) and open it.
+     (Quit Garmin Express first if it's running; it can block the connection.)
+   - **Windows:** open File Explorer; the watch appears as a device.
+3. Go to the `GARMIN/APPS` folder on the watch.
+4. Copy `bin/Hamma.prg` into it. If an older `HrvFace.prg` is there, delete it.
+5. Unplug the watch. It installs the face; it may take a few seconds.
+6. On the watch: hold the middle-left button from the watch face → **Watch Face** → pick **Hamma**.
 
 ## HRV setup
-intervals.icu: connect Garmin, then copy your Athlete ID and API key.
-Wellness Companion settings: enter the Athlete ID and API key.
-On the watch: open Wellness Companion and press START to sync.
+1. intervals.icu: connect Garmin, then copy your Athlete ID and API key.
+2. Wellness Companion settings (Connect IQ app on your phone): enter the Athlete ID and API key.
+3. On the watch: open Wellness Companion and press START to sync.
 
+## Using the face
 Touch and hold an item on the face to open its Garmin screen: steps, floors, the date strip (calendar),
 weather, heart rate, VO2 Max and battery. HRV opens Wellness Companion (Garmin doesn't let watch faces
 open its HRV Status screen). A plain tap does nothing: Garmin only passes touch-and-hold to watch faces.
+
+## Font
+The font is Russo One (SIL Open Font License, see `resources/fonts/OFL.txt`). To change font sizes,
+edit `tools/make_fonts.py` and run:
+```bash
+pip install Pillow
+python3 tools/make_fonts.py tools/fonts/RussoOne-Regular.ttf resources/fonts
+```
