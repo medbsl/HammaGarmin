@@ -11,8 +11,8 @@ bedtime and wake time set in your Garmin user profile. The steps arc (top) is bl
 arc (bottom) green, except during those sleep hours, when they turn red too. With the wrist down (always-on display) the
 whole face stays visible at half brightness, without seconds, to stay under Garmin's AMOLED limit.
 
-Garmin doesn't let watch faces read its HRV Status, so the face measures HRV itself: every 30 minutes
-it listens to the wrist heart sensor for about 24 seconds and shows the result (rMSSD, in ms). It's a
+Garmin doesn't let watch faces read its HRV Status, so the face measures HRV itself: at every full and
+half hour (08:00, 08:30, 09:00, …) it listens to the wrist heart sensor for about 24 seconds and shows the result (rMSSD, in ms). It's a
 short spot reading, noisier than Garmin's overnight HRV, and most accurate when you're still.
 
 ## What you need
@@ -66,12 +66,12 @@ Run the unit tests (simulator must be open):
 6. On the watch: hold the middle-left button from the watch face → **Watch Face** → pick **Hamma**.
 
 ## HRV
-Nothing to set up: the first reading comes within 30 minutes of choosing the face, and a failed
-reading keeps the last value.
+Nothing to set up: the first reading comes right after you choose the face (Garmin allows one
+background run every 5 minutes at most), then at every :00 and :30. A failed reading keeps the last value.
 
 To see what each measurement did, create an empty file in `GARMIN/APPS/LOGS` on the watch, named
 after the `.prg` you copied (`HAMMAGARMIN.TXT` for `HammaGarmin.prg`). Each attempt adds
-`08:30 measuring`, then a result like `08:30 31 beats, HRV 42`. `HRV null` means too few clean
+`08:30 measuring, next at 09:00`, then a result like `08:30 31 beats, HRV 42`. `HRV null` means too few clean
 heartbeats came through; a `measuring` line with no result after it means the watch sent no heartbeat
 data at all. (The simulator never sends this data, so this can only be checked on the watch.)
 

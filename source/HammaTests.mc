@@ -116,6 +116,28 @@ function rmssdRoundsToWholeMilliseconds(logger as Logger) as Boolean {
 }
 
 (:test)
+function nextSlotIsTheNextHalfHour(logger as Logger) as Boolean {
+    Test.assertEqual(secondsToNextSlot(10, 0), 20 * 60);    // 08:10 -> 08:30
+    Test.assertEqual(secondsToNextSlot(40, 30), 19 * 60 + 30); // 08:40:30 -> 09:00
+    return true;
+}
+
+(:test)
+function nextSlotRightOnTheSlotIsHalfAnHourLater(logger as Logger) as Boolean {
+    Test.assertEqual(secondsToNextSlot(0, 0), 30 * 60);     // a run at 09:00 books 09:30
+    Test.assertEqual(secondsToNextSlot(30, 20), 29 * 60 + 40); // a run starting 09:30:20 books 10:00
+    return true;
+}
+
+(:test)
+function nextSlotSkipsOneLessThanFiveMinutesAway(logger as Logger) as Boolean {
+    // Garmin needs 5 minutes between runs: at 08:57 the 09:00 slot is too close, so 09:30
+    Test.assertEqual(secondsToNextSlot(57, 0), 33 * 60);
+    Test.assertEqual(secondsToNextSlot(25, 0), 5 * 60);     // exactly 5 minutes is allowed
+    return true;
+}
+
+(:test)
 function holdOnHeartOpensHeartRate(logger as Logger) as Boolean {
     var id = new HammaView().complicationAt(117, 340);
     Test.assertEqual(id.getType(), Complications.COMPLICATION_TYPE_HEART_RATE);
