@@ -40,7 +40,9 @@ class HammaApp extends Application.AppBase {
         }
         var booked = Background.getTemporalEventRegisteredTime();
         if (!(booked instanceof Time.Moment) || booked.value() < now) {
-            try { bookNextSlot(); } catch (e) { }   // never let scheduling stop the face showing
+            var last = Background.getLastTemporalEventTime();
+            var gap = (last != null) ? last.value() + 5 * 60 - now : 0;   // Garmin's 5 minutes
+            try { bookNextSlot(gap > 0 ? gap : 0); } catch (e) { }       // never stop the face showing
         }
     }
 

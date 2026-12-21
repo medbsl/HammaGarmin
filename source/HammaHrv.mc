@@ -23,20 +23,20 @@ function rmssd(ibis as Array<Number>) as Number or Null {
     return (Math.sqrt(sum.toFloat() / n) + 0.5).toNumber();
 }
 
-// Seconds from mm:ss to the next :00 or :30, skipping a slot less than 5 minutes away
-// (Garmin's minimum gap between background runs).
+// Seconds from mm:ss to the next :00 or :30 that is at least minWait seconds away
+// (Garmin needs 5 minutes between background runs).
 (:background)
-function secondsToNextSlot(min as Number, sec as Number) as Number {
+function secondsToNextSlot(min as Number, sec as Number, minWait as Number) as Number {
     var wait = 30 * 60 - ((min % 30) * 60 + sec);
-    return wait < 5 * 60 ? wait + 30 * 60 : wait;
+    return wait < minWait ? wait + 30 * 60 : wait;
 }
 
-// Books the next HRV run at the next :00 or :30; returns its time as hh:mm.
+// Books the next HRV run at the next :00 or :30 at least minWait seconds away; returns hh:mm.
 // Garmin keeps one booking at a time, so every run books the one after it.
 (:background)
-function bookNextSlot() as String {
+function bookNextSlot(minWait as Number) as String {
     var c = System.getClockTime();
-    var wait = secondsToNextSlot(c.min, c.sec);
+    var wait = secondsToNextSlot(c.min, c.sec, minWait);
     Background.registerForTemporalEvent(Time.now().add(new Time.Duration(wait)));
     var at = (c.hour * 60 + c.min + (c.sec + wait) / 60) % (24 * 60);
     return (at / 60).format("%02d") + ":" + (at % 60).format("%02d");
@@ -62,7 +62,7 @@ class HammaHrvService extends System.ServiceDelegate {
     // run at 30 s before it can log a result, so "measuring" with no result means no data.
     function onTemporalEvent() as Void {
         var next = "?";
-        try { next = bookNextSlot(); } catch (e) { log("booking error: " + e.getErrorMessage()); }
+        try { next = bookNextSlot(5 * 60); } catch (e) { log("booking error: " + e.getErrorMessage()); }
         log("measuring, next at " + next);
         try {
             Sensor.registerSensorDataListener(method(:onBeats), {
