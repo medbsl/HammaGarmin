@@ -28,6 +28,55 @@ function isoWeekNewYearThursdayIsWeek1(logger as Logger) as Boolean {
     return true;
 }
 
+// Times are seconds since midnight: sunrise 08:00, sunset 16:30, bed 23:00, wake 06:30
+const RISE = 8 * 3600;
+const SET = 16 * 3600 + 1800;
+const BED = 23 * 3600;
+const WAKE = 6 * 3600 + 1800;
+
+(:test)
+function sunPhaseMiddayIsDay(logger as Logger) as Boolean {
+    Test.assertEqual(sunPhase(12 * 3600, RISE, SET, BED, WAKE), :day);
+    return true;
+}
+
+(:test)
+function sunPhaseAfterSunsetIsEvening(logger as Logger) as Boolean {
+    Test.assertEqual(sunPhase(20 * 3600, RISE, SET, BED, WAKE), :evening);
+    return true;
+}
+
+(:test)
+function sunPhaseAwakeBeforeSunriseIsEvening(logger as Logger) as Boolean {
+    Test.assertEqual(sunPhase(7 * 3600, RISE, SET, BED, WAKE), :evening);
+    return true;
+}
+
+(:test)
+function sunPhaseAfterBedtimeIsSleep(logger as Logger) as Boolean {
+    Test.assertEqual(sunPhase(23 * 3600 + 600, RISE, SET, BED, WAKE), :sleep);
+    return true;
+}
+
+(:test)
+function sunPhaseAfterMidnightIsSleep(logger as Logger) as Boolean {
+    Test.assertEqual(sunPhase(3 * 3600, RISE, SET, BED, WAKE), :sleep);
+    return true;
+}
+
+(:test)
+function sunPhaseWithoutSunTimesIsDayUnlessAsleep(logger as Logger) as Boolean {
+    Test.assertEqual(sunPhase(20 * 3600, null, null, BED, WAKE), :day);
+    Test.assertEqual(sunPhase(3 * 3600, null, null, BED, WAKE), :sleep);
+    return true;
+}
+
+(:test)
+function sunPhaseWithoutSleepTimesHasNoSleep(logger as Logger) as Boolean {
+    Test.assertEqual(sunPhase(3 * 3600, RISE, SET, null, null), :evening);
+    return true;
+}
+
 (:test)
 function holdOnHeartOpensHeartRate(logger as Logger) as Boolean {
     var id = new HammaView().complicationAt(117, 340);

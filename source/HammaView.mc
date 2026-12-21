@@ -7,6 +7,7 @@ import Toybox.Math;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
+import Toybox.UserProfile;
 import Toybox.WatchUi;
 import Toybox.Weather;
 
@@ -31,12 +32,29 @@ function daysFromCivil(year as Number, month as Number, day as Number) as Number
     return era * 146097 + doe - 719468;
 }
 
+// Colour phase for a time of day: :sleep between bedtime and wake time, :day between
+// sunrise and sunset, :evening otherwise. Times are seconds since midnight; any may be null.
+function sunPhase(now as Number, sunrise as Number or Null, sunset as Number or Null,
+                  bed as Number or Null, wake as Number or Null) as Symbol {
+    if (bed != null && wake != null && inWindow(now, bed, wake)) { return :sleep; }
+    if (sunrise != null && sunset != null && !inWindow(now, sunrise, sunset)) { return :evening; }
+    return :day;
+}
+
+// Whether t is in [start, end); the window may cross midnight
+function inWindow(t as Number, start as Number, end as Number) as Boolean {
+    return (start <= end) ? (t >= start && t < end) : (t >= start || t < end);
+}
+
 // Layout is in pixels for the Forerunner 970's 454 x 454 screen.
 class HammaView extends WatchUi.WatchFace {
 
-    const AMBER  = 0xFFAA00;   // text, icons, rim arcs
-    const LINE   = 0x9C6800;   // dividers
-    const LOWPWR = 0x805500;   // always-on display
+    // [text/icons/rim arcs, dividers] for each sunPhase
+    const PHASE_COLORS = {
+        :day     => [0xFFFFFF, 0x9C9C9C],   // white
+        :evening => [0xFFAA00, 0x9C6800],   // amber
+        :sleep   => [0xFF0000, 0x9C0000]    // red
+    };
     const CX = 227;
     const CY = 227;
     const RIM = 214;           // radius of the two rim arcs
@@ -48,7 +66,9 @@ class HammaView extends WatchUi.WatchFace {
     // Native Garmin complications this face reads
     var mNative as Array<Complications.Type> = [
         Complications.COMPLICATION_TYPE_HEART_RATE,
-        Complications.COMPLICATION_TYPE_VO2MAX_RUN
+        Complications.COMPLICATION_TYPE_VO2MAX_RUN,
+        Complications.COMPLICATION_TYPE_SUNRISE,
+        Complications.COMPLICATION_TYPE_SUNSET
     ];
     var mValues as Dictionary<Complications.Type, Complications.Value or Null> = {};   // native type -> latest value
 
@@ -70,6 +90,8 @@ class HammaView extends WatchUi.WatchFace {
     ];
 
     var mLowPower = false;
+    var mColor = 0xFFAA00;     // text, icons, rim arcs: set by setColors()
+    var mLine  = 0x9C6800;     // dividers
 
     var mTimeFont;
     var mValueFont;
@@ -174,10 +196,7 @@ class HammaView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
-        if (mLowPower) {
-            drawLowPower(dc, dc.getWidth(), dc.getHeight(), clock);
-            return;
-        }
+        setColors(clock);
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
 
         var info = ActivityMonitor.getInfo();
@@ -212,8 +231,10 @@ class HammaView extends WatchUi.WatchFace {
         text(dc, 50, 214, mMidFont, isoWeek(today.year, today.month, today.day).toString());
         text(dc, 50, 234, mLabelFont, "WEEK");
         text(dc, CX, 222, mTimeFont, timeStr(clock));
-        text(dc, 404, 214, mMidFont, clock.sec.format("%02d"));
-        text(dc, 404, 234, mLabelFont, "SEC");
+        if (!mLowPower) {      // always-on only redraws once a minute
+            text(dc, 404, 214, mMidFont, clock.sec.format("%02d"));
+            text(dc, 404, 234, mLabelFont, "SEC");
+        }
 
         // Date set into a divider
         var dateStr = today.day.toString() + " " + MONTHS[today.month - 1];
@@ -244,6 +265,28 @@ class HammaView extends WatchUi.WatchFace {
         drawRimArc(dc, 235, 70, battery / 100.0);
     }
 
+    // White by day, amber after sunset, red between bedtime and wake time (from the Garmin
+    // user profile). Always-on mode uses half brightness to stay under Garmin's 10% limit.
+    function setColors(clock) {
+        var bed = null;
+        var wake = null;
+        var profile = UserProfile.getProfile();
+        if (profile.sleepTime != null && profile.wakeTime != null) {
+            bed = profile.sleepTime.value();
+            wake = profile.wakeTime.value();
+        }
+        var now = clock.hour * 3600 + clock.min * 60 + clock.sec;
+        var phase = sunPhase(now, mValues[Complications.COMPLICATION_TYPE_SUNRISE],
+            mValues[Complications.COMPLICATION_TYPE_SUNSET], bed, wake);
+        var colors = PHASE_COLORS[phase] as Array<Number>;
+        mColor = colors[0];
+        mLine = colors[1];
+        if (mLowPower) {
+            mColor = (mColor >> 1) & 0x7F7F7F;
+            mLine = (mLine >> 1) & 0x7F7F7F;
+        }
+    }
+
     // Yesterday, today (boxed) and tomorrow: day number over weekday
     function drawDays(dc, today) {
         var now = Time.now();
@@ -269,7 +312,7 @@ class HammaView extends WatchUi.WatchFace {
         if (frac < 0.0) { frac = 0.0; }
         if (frac > 1.0) { frac = 1.0; }
         var end = start + sweep * frac;
-        dc.setColor(AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
         if ((end - start).abs() >= 1) {
             dc.setPenWidth(5);
             dc.drawArc(CX, CY, RIM, sweep < 0 ? Graphics.ARC_CLOCKWISE : Graphics.ARC_COUNTER_CLOCKWISE,
@@ -294,19 +337,19 @@ class HammaView extends WatchUi.WatchFace {
     }
 
     function text(dc, x, y, font, s) {
-        dc.setColor(AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, font, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     function hline(dc, x1, x2, y) {
-        dc.setColor(LINE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mLine, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
         dc.drawLine(x1, y, x2, y);
         dc.setPenWidth(1);
     }
 
     function vsep(dc, x, y1, y2, withDot) {
-        dc.setColor(LINE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mLine, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
         dc.drawLine(x, y1, x, y2);
         dc.setPenWidth(1);
@@ -316,7 +359,7 @@ class HammaView extends WatchUi.WatchFace {
     // ---------- icons (centred on x, y unless noted) ----------
 
     function drawFootprints(dc, x, y) {
-        dc.setColor(AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
         dc.fillEllipse(x - 5, y - 1, 4, 7);
         dc.fillCircle(x - 5, y + 9, 3);
         dc.fillEllipse(x + 5, y - 6, 4, 7);
@@ -324,13 +367,13 @@ class HammaView extends WatchUi.WatchFace {
     }
 
     function drawStairs(dc, x, y) {
-        dc.setColor(AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon([[x - 11, y + 10], [x - 11, y + 4], [x - 4, y + 4], [x - 4, y - 3],
                         [x + 3, y - 3], [x + 3, y - 10], [x + 11, y - 10], [x + 11, y + 10]]);
     }
 
     function drawHeart(dc, x, y) {
-        dc.setColor(AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(x - 6, y - 4, 6);
         dc.fillCircle(x + 6, y - 4, 6);
         dc.fillPolygon([[x - 12, y - 2], [x + 12, y - 2], [x, y + 11]]);
@@ -338,7 +381,7 @@ class HammaView extends WatchUi.WatchFace {
 
     // Two lobes either side of a windpipe (VO2 Max)
     function drawLungs(dc, x, y) {
-        dc.setColor(AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
         dc.fillEllipse(x - 7, y + 2, 5, 9);
         dc.fillEllipse(x + 7, y + 2, 5, 9);
         dc.setPenWidth(3);
@@ -348,7 +391,7 @@ class HammaView extends WatchUi.WatchFace {
 
     // x is the left edge
     function drawBatteryIcon(dc, x, y, pct) {
-        dc.setColor(AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
         dc.drawRoundedRectangle(x, y - 7, 26, 14, 3);
         dc.setPenWidth(1);
@@ -365,7 +408,7 @@ class HammaView extends WatchUi.WatchFace {
     }
 
     function drawWeatherIcon(dc, x, y, cond) {
-        dc.setColor(AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
         var kind = weatherKind(cond);
         if (kind == :sun) {
             dc.fillCircle(x, y, 6);
@@ -410,17 +453,6 @@ class HammaView extends WatchUi.WatchFace {
         if (snow.indexOf(cond) >= 0) { return :snow; }
         if (rain.indexOf(cond) >= 0) { return :rain; }
         return :cloud;
-    }
-
-    // Always-on mode (AMOLED): few lit pixels, shifted each minute against burn-in
-    function drawLowPower(dc, w, h, clock) {
-        var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        var shift = ((clock.min % 5) - 2) * 4;
-        dc.setColor(LOWPWR, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2 + shift, h * 0.42 + shift, Graphics.FONT_NUMBER_MEDIUM, timeStr(clock), center);
-        if (mHrvValue != null) {
-            dc.drawText(w / 2 + shift, h * 0.58 + shift, Graphics.FONT_XTINY, "HRV " + fmt(mHrvValue), center);
-        }
     }
 
     function onEnterSleep() {

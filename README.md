@@ -3,8 +3,12 @@
 <p align="center"><img src="docs/images/hamma-watch.png" width="380" alt="Hamma watch face on a Forerunner 970"></p>
 <p align="center"><sub>Simulator preview with sample data (HRV shows "--" until Wellness Companion is set up on the watch).</sub></p>
 
-A custom amber watch face showing steps (with a goal arc), floors, a 3-day date strip, weather,
+A custom watch face showing steps (with a goal arc), floors, a 3-day date strip, weather,
 week number, time with seconds, date, heart rate, HRV, VO2 Max (running) and battery (with a rim arc).
+
+Its colour follows the sun: white from sunrise to sunset, amber after sunset, and red between the
+bedtime and wake time set in your Garmin user profile. With the wrist down (always-on display) the
+whole face stays visible at half brightness, without seconds, to stay under Garmin's AMOLED limit.
 
 HRV comes from the **Wellness Companion** app (Connect IQ store), which gets it from intervals.icu.
 Garmin doesn't let watch faces read HRV directly.
