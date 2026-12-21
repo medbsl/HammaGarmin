@@ -1,6 +1,6 @@
 # Hamma – Garmin Forerunner 970
 
-<p align="center"><img src="docs/images/hamma-face.png" width="320" alt="Hamma watch face"></p>
+<p align="center"><img src="docs/images/hamma-watch.png" width="380" alt="Hamma watch face on a Forerunner 970"></p>
 <p align="center"><sub>Simulator preview with sample data (HRV shows "--" until Wellness Companion is set up on the watch).</sub></p>
 
 A custom amber watch face showing steps (with a goal arc), floors, a 3-day date strip, weather,
