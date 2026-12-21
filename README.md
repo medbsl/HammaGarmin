@@ -70,8 +70,10 @@ Nothing to set up: the first reading comes within 30 minutes of choosing the fac
 reading keeps the last value.
 
 To see what each measurement did, create an empty file in `GARMIN/APPS/LOGS` on the watch, named
-after the `.prg` you copied (`HAMMAGARMIN.TXT` for `HammaGarmin.prg`). Each attempt adds a line like
-`08:30 31 beats, HRV 42`; `HRV null` means too few clean heartbeats came through.
+after the `.prg` you copied (`HAMMAGARMIN.TXT` for `HammaGarmin.prg`). Each attempt adds
+`08:30 measuring`, then a result like `08:30 31 beats, HRV 42`. `HRV null` means too few clean
+heartbeats came through; a `measuring` line with no result after it means the watch sent no heartbeat
+data at all. (The simulator never sends this data, so this can only be checked on the watch.)
 
 Optional: until the face has its own reading, it shows HRV from the **Wellness Companion** app
 (Connect IQ store) if that's installed. Set it up with your intervals.icu Athlete ID and API key

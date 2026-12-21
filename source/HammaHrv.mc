@@ -37,7 +37,10 @@ class HammaHrvService extends System.ServiceDelegate {
         ServiceDelegate.initialize();
     }
 
+    // Logs "measuring" first: if the sensor never sends data, the system stops this run at 30 s
+    // before it can log a result, so a "measuring" line with no result after it means no data.
     function onTemporalEvent() as Void {
+        log("measuring");
         try {
             Sensor.registerSensorDataListener(method(:onBeats), {
                 :period => 4,
