@@ -91,8 +91,9 @@ function rmssdOfSteadyAlternationIsTheDifference(logger as Logger) as Boolean {
 }
 
 (:test)
-function rmssdNeedsEnoughBeats(logger as Logger) as Boolean {
-    Test.assert(rmssd(alternating(10)) == null);   // only 9 differences
+function rmssdNeedsEightCleanPairs(logger as Logger) as Boolean {
+    Test.assertEqual(rmssd(alternating(9)), 50);   // 8 differences: enough
+    Test.assert(rmssd(alternating(8)) == null);    // only 7
     Test.assert(rmssd([] as Array<Number>) == null);
     return true;
 }

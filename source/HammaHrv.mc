@@ -5,7 +5,7 @@ import Toybox.Sensor;
 import Toybox.System;
 import Toybox.Time;
 
-// HRV as rMSSD in ms from heartbeat intervals in ms, or null with fewer than 10 clean pairs.
+// HRV as rMSSD in ms from heartbeat intervals in ms, or null with fewer than 8 clean pairs.
 // A pair is skipped if a beat is outside 300-2000 ms (30-200 bpm) or the second differs
 // from the first by more than 20% (a missed or extra beat).
 (:background)
@@ -19,7 +19,7 @@ function rmssd(ibis as Array<Number>) as Number or Null {
         sum += (b - a) * (b - a);
         n++;
     }
-    if (n < 10) { return null; }
+    if (n < 8) { return null; }
     return (Math.sqrt(sum.toFloat() / n) + 0.5).toNumber();
 }
 
@@ -51,7 +51,7 @@ class HammaHrvService extends System.ServiceDelegate {
     const BATCHES = 6;         // 6 x 4 s, inside the 30 s a background run may take
 
     var mIbis as Array<Number> = [];
-    var mBatches = 0;
+    var mCounts as Array<Number> = [];   // beats in each 4 s batch, for the log
 
     function initialize() {
         ServiceDelegate.initialize();
@@ -77,14 +77,13 @@ class HammaHrvService extends System.ServiceDelegate {
 
     function onBeats(data as Sensor.SensorData) as Void {
         var hr = data.heartRateData;
-        if (hr != null && hr.heartBeatIntervals != null) {
-            mIbis.addAll(hr.heartBeatIntervals);
-        }
-        mBatches++;
-        if (mBatches >= BATCHES) {
+        var ibis = (hr != null && hr.heartBeatIntervals != null) ? hr.heartBeatIntervals : [] as Array<Number>;
+        mIbis.addAll(ibis);
+        mCounts.add(ibis.size());
+        if (mCounts.size() >= BATCHES) {
             Sensor.unregisterSensorDataListener();
             var hrv = rmssd(mIbis);
-            log(mIbis.size() + " beats, HRV " + hrv);
+            log(mIbis.size() + " beats " + mCounts + ", HRV " + hrv);
             Background.exit(hrv);
         }
     }
