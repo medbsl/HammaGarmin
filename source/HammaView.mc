@@ -1,5 +1,6 @@
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
+import Toybox.Application;
 import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -251,7 +252,8 @@ class HammaView extends WatchUi.WatchFace {
         vsep(dc, CX - 55, 296, 360, false);
         vsep(dc, CX + 55, 296, 360, false);
         text(dc, CX, 308, mMidFont, "HRV");
-        text(dc, CX, 342, mValueFont, fmt(mHrvValue));
+        var hrv = Application.Storage.getValue("hrv");    // measured by HammaHrvService
+        text(dc, CX, 342, mValueFont, fmt(hrv != null ? hrv : mHrvValue));
         drawLungs(dc, rx, 308);
         text(dc, rx, 342, mValueFont, fmt(mValues[Complications.COMPLICATION_TYPE_VO2MAX_RUN]));
         hline(dc, CX - 145, CX + 145, 374);

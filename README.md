@@ -1,7 +1,7 @@
 # Hamma – Garmin Forerunner 970
 
 <p align="center"><img src="docs/images/hamma-watch.png" width="380" alt="Hamma watch face on a Forerunner 970"></p>
-<p align="center"><sub>Simulator preview with sample data (HRV shows "--" until Wellness Companion is set up on the watch).</sub></p>
+<p align="center"><sub>Simulator preview with sample data (HRV shows "--" until the face has measured it on the watch).</sub></p>
 
 A custom watch face showing steps (with a goal arc), floors, a 3-day date strip, weather,
 week number, time with seconds, date, heart rate, HRV, VO2 Max (running) and battery (with a rim arc).
@@ -10,8 +10,9 @@ Its colour follows the sun: white from sunrise to sunset, amber after sunset, an
 bedtime and wake time set in your Garmin user profile. With the wrist down (always-on display) the
 whole face stays visible at half brightness, without seconds, to stay under Garmin's AMOLED limit.
 
-HRV comes from the **Wellness Companion** app (Connect IQ store), which gets it from intervals.icu.
-Garmin doesn't let watch faces read HRV directly.
+Garmin doesn't let watch faces read its HRV Status, so the face measures HRV itself: every 30 minutes
+it listens to the wrist heart sensor for about 24 seconds and shows the result (rMSSD, in ms). It's a
+short spot reading, noisier than Garmin's overnight HRV, and most accurate when you're still.
 
 ## What you need
 - The [Connect IQ SDK Manager](https://developer.garmin.com/connect-iq/sdk/). Open it, download the latest SDK,
@@ -63,10 +64,17 @@ Run the unit tests (simulator must be open):
 5. Unplug the watch. It installs the face; it may take a few seconds.
 6. On the watch: hold the middle-left button from the watch face → **Watch Face** → pick **Hamma**.
 
-## HRV setup
-1. intervals.icu: connect Garmin, then copy your Athlete ID and API key.
-2. Wellness Companion settings (Connect IQ app on your phone): enter the Athlete ID and API key.
-3. On the watch: open Wellness Companion and press START to sync.
+## HRV
+Nothing to set up: the first reading comes within 30 minutes of choosing the face, and a failed
+reading keeps the last value.
+
+To see what each measurement did, create an empty file in `GARMIN/APPS/LOGS` on the watch, named
+after the `.prg` you copied (`HAMMAGARMIN.TXT` for `HammaGarmin.prg`). Each attempt adds a line like
+`08:30 31 beats, HRV 42`; `HRV null` means too few clean heartbeats came through.
+
+Optional: until the face has its own reading, it shows HRV from the **Wellness Companion** app
+(Connect IQ store) if that's installed. Set it up with your intervals.icu Athlete ID and API key
+in its settings, then open it on the watch and press START.
 
 ## Using the face
 Touch and hold an item on the face to open its Garmin screen: steps, floors, the date strip (calendar),

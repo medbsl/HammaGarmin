@@ -77,6 +77,44 @@ function sunPhaseWithoutSleepTimesHasNoSleep(logger as Logger) as Boolean {
     return true;
 }
 
+// Beat intervals in ms alternating 800/850: every successive difference is 50
+function alternating(count as Number) as Array<Number> {
+    var ibis = [] as Array<Number>;
+    for (var i = 0; i < count; i++) { ibis.add(i % 2 == 0 ? 800 : 850); }
+    return ibis;
+}
+
+(:test)
+function rmssdOfSteadyAlternationIsTheDifference(logger as Logger) as Boolean {
+    Test.assertEqual(rmssd(alternating(20)), 50);
+    return true;
+}
+
+(:test)
+function rmssdNeedsEnoughBeats(logger as Logger) as Boolean {
+    Test.assert(rmssd(alternating(10)) == null);   // only 9 differences
+    Test.assert(rmssd([] as Array<Number>) == null);
+    return true;
+}
+
+(:test)
+function rmssdSkipsMissedBeatsAndNoise(logger as Logger) as Boolean {
+    var ibis = alternating(20);
+    ibis.add(1650);   // a missed beat: twice the normal interval
+    ibis.add(100);    // not a heartbeat
+    ibis.addAll(alternating(4));
+    Test.assertEqual(rmssd(ibis), 50);
+    return true;
+}
+
+(:test)
+function rmssdRoundsToWholeMilliseconds(logger as Logger) as Boolean {
+    // 11 differences (30, -30, 40, -40, ...): sqrt((6 * 900 + 5 * 1600) / 11) = 34.9
+    var ibis = [800, 830, 800, 840, 800, 830, 800, 840, 800, 830, 800, 840] as Array<Number>;
+    Test.assertEqual(rmssd(ibis), 35);
+    return true;
+}
+
 (:test)
 function holdOnHeartOpensHeartRate(logger as Logger) as Boolean {
     var id = new HammaView().complicationAt(117, 340);
