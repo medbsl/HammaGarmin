@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="/Users/hamma/Dev/Garmin/HrvFace/manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceApp.mc" id="1" lineNum="5" parent="globals/HrvFaceApp" pc="268435457" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="2" lineNum="12" parent="globals/HrvFaceView" pc="268435469" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="2" lineNum="19" parent="globals/HrvFaceView" pc="268435480" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="2" lineNum="26" parent="globals/HrvFaceView" pc="268435492" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/gen/006-B4565-00/source/Rez.mcgen" id="3" lineNum="7" parent="globals/Rez" pc="268435502" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="4" lineNum="6" parent="globals/HrvFaceDelegate" pc="268435522" symbol="&lt;init&gt;"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceApp.mc" id="6" lineNum="17" parent="globals/HrvFaceApp" pc="268435534" symbol="getInitialView"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceApp.mc" id="6" lineNum="18" parent="globals/HrvFaceApp" pc="268435537" symbol="getInitialView"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceApp.mc" id="6" lineNum="19" parent="globals/HrvFaceApp" pc="268435557" symbol="getInitialView"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceApp.mc" id="7" lineNum="7" parent="globals/HrvFaceApp" pc="268435590" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceApp.mc" id="7" lineNum="8" parent="globals/HrvFaceApp" pc="268435592" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="187" parent="globals/HrvFaceView" pc="268435605" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="188" parent="globals/HrvFaceView" pc="268435608" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="189" parent="globals/HrvFaceView" pc="268435615" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="190" parent="globals/HrvFaceView" pc="268435622" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="191" parent="globals/HrvFaceView" pc="268435632" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="192" parent="globals/HrvFaceView" pc="268435636" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="192" parent="globals/HrvFaceView" pc="268435647" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="193" parent="globals/HrvFaceView" pc="268435659" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="196" parent="globals/HrvFaceView" pc="268435671" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="197" parent="globals/HrvFaceView" pc="268435674" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="198" parent="globals/HrvFaceView" pc="268435686" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="199" parent="globals/HrvFaceView" pc="268435726" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="201" parent="globals/HrvFaceView" pc="268435749" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="201" parent="globals/HrvFaceView" pc="268435760" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="202" parent="globals/HrvFaceView" pc="268435767" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="203" parent="globals/HrvFaceView" pc="268435777" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="204" parent="globals/HrvFaceView" pc="268435793" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="205" parent="globals/HrvFaceView" pc="268435818" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="206" parent="globals/HrvFaceView" pc="268435831" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="207" parent="globals/HrvFaceView" pc="268435839" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="208" parent="globals/HrvFaceView" pc="268435873" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="212" parent="globals/HrvFaceView" pc="268435898" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="213" parent="globals/HrvFaceView" pc="268435908" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="213" parent="globals/HrvFaceView" pc="268435919" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="214" parent="globals/HrvFaceView" pc="268435926" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="215" parent="globals/HrvFaceView" pc="268435937" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="216" parent="globals/HrvFaceView" pc="268435953" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="217" parent="globals/HrvFaceView" pc="268435977" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="218" parent="globals/HrvFaceView" pc="268435990" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="219" parent="globals/HrvFaceView" pc="268435998" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="220" parent="globals/HrvFaceView" pc="268436004" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="220" parent="globals/HrvFaceView" pc="268436012" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="221" parent="globals/HrvFaceView" pc="268436022" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="221" parent="globals/HrvFaceView" pc="268436030" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="222" parent="globals/HrvFaceView" pc="268436037" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="223" parent="globals/HrvFaceView" pc="268436051" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="9" lineNum="225" parent="globals/HrvFaceView" pc="268436075" symbol="drawSliders"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="10" lineNum="260" parent="globals/HrvFaceView" pc="268436088" symbol="timeStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="10" lineNum="261" parent="globals/HrvFaceView" pc="268436091" symbol="timeStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="10" lineNum="262" parent="globals/HrvFaceView" pc="268436099" symbol="timeStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="10" lineNum="263" parent="globals/HrvFaceView" pc="268436118" symbol="timeStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="10" lineNum="264" parent="globals/HrvFaceView" pc="268436125" symbol="timeStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="10" lineNum="264" parent="globals/HrvFaceView" pc="268436132" symbol="timeStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="10" lineNum="266" parent="globals/HrvFaceView" pc="268436136" symbol="timeStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="11" lineNum="52" parent="globals/HrvFaceView" pc="268436177" symbol="subscribeNative"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="11" lineNum="53" parent="globals/HrvFaceView" pc="268436180" symbol="subscribeNative"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="11" lineNum="55" parent="globals/HrvFaceView" pc="268436200" symbol="subscribeNative"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="11" lineNum="56" parent="globals/HrvFaceView" pc="268436232" symbol="subscribeNative"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="11" lineNum="57" parent="globals/HrvFaceView" pc="268436247" symbol="subscribeNative"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="11" lineNum="58" parent="globals/HrvFaceView" pc="268436263" symbol="subscribeNative"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="11" lineNum="59" parent="globals/HrvFaceView" pc="268436286" symbol="subscribeNative"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="12" lineNum="297" parent="globals/HrvFaceView" pc="268436306" symbol="fmt"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="12" lineNum="298" parent="globals/HrvFaceView" pc="268436308" symbol="fmt"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="12" lineNum="298" parent="globals/HrvFaceView" pc="268436314" symbol="fmt"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="12" lineNum="299" parent="globals/HrvFaceView" pc="268436320" symbol="fmt"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="12" lineNum="299" parent="globals/HrvFaceView" pc="268436350" symbol="fmt"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="12" lineNum="300" parent="globals/HrvFaceView" pc="268436366" symbol="fmt"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="13" lineNum="237" parent="globals/HrvFaceView" pc="268436374" symbol="drawLowPower"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="13" lineNum="238" parent="globals/HrvFaceView" pc="268436377" symbol="drawLowPower"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="13" lineNum="239" parent="globals/HrvFaceView" pc="268436381" symbol="drawLowPower"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="13" lineNum="240" parent="globals/HrvFaceView" pc="268436398" symbol="drawLowPower"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="13" lineNum="241" parent="globals/HrvFaceView" pc="268436414" symbol="drawLowPower"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="13" lineNum="242" parent="globals/HrvFaceView" pc="268436457" symbol="drawLowPower"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="13" lineNum="243" parent="globals/HrvFaceView" pc="268436466" symbol="drawLowPower"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="14" lineNum="228" parent="globals/HrvFaceView" pc="268436518" symbol="drawStat"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="14" lineNum="229" parent="globals/HrvFaceView" pc="268436521" symbol="drawStat"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="14" lineNum="230" parent="globals/HrvFaceView" pc="268436525" symbol="drawStat"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="14" lineNum="231" parent="globals/HrvFaceView" pc="268436542" symbol="drawStat"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="14" lineNum="232" parent="globals/HrvFaceView" pc="268436561" symbol="drawStat"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="14" lineNum="233" parent="globals/HrvFaceView" pc="268436578" symbol="drawStat"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="65" parent="globals/HrvFaceView" pc="268436613" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="67" parent="globals/HrvFaceView" pc="268436616" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="68" parent="globals/HrvFaceView" pc="268436628" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="69" parent="globals/HrvFaceView" pc="268436637" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="70" parent="globals/HrvFaceView" pc="268436643" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="71" parent="globals/HrvFaceView" pc="268436669" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="72" parent="globals/HrvFaceView" pc="268436683" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="73" parent="globals/HrvFaceView" pc="268436697" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="74" parent="globals/HrvFaceView" pc="268436711" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="75" parent="globals/HrvFaceView" pc="268436729" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="77" parent="globals/HrvFaceView" pc="268436730" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="15" lineNum="79" parent="globals/HrvFaceView" pc="268436743" symbol="findHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="282" parent="globals/HrvFaceView" pc="268436751" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="284" parent="globals/HrvFaceView" pc="268436754" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="285" parent="globals/HrvFaceView" pc="268436766" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="286" parent="globals/HrvFaceView" pc="268436783" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="287" parent="globals/HrvFaceView" pc="268436792" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="288" parent="globals/HrvFaceView" pc="268436813" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="290" parent="globals/HrvFaceView" pc="268436826" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="292" parent="globals/HrvFaceView" pc="268436850" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="16" lineNum="294" parent="globals/HrvFaceView" pc="268436859" symbol="weatherStr"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="17" lineNum="83" parent="globals/HrvFaceView" pc="268436861" symbol="isHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="17" lineNum="84" parent="globals/HrvFaceView" pc="268436864" symbol="isHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="17" lineNum="85" parent="globals/HrvFaceView" pc="268436888" symbol="isHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="17" lineNum="86" parent="globals/HrvFaceView" pc="268436904" symbol="isHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="17" lineNum="87" parent="globals/HrvFaceView" pc="268436911" symbol="isHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="17" lineNum="88" parent="globals/HrvFaceView" pc="268436951" symbol="isHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="17" lineNum="91" parent="globals/HrvFaceView" pc="268436963" symbol="isHrv"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="18" lineNum="252" parent="globals/HrvFaceView" pc="268436965" symbol="onExitSleep"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="18" lineNum="253" parent="globals/HrvFaceView" pc="268436967" symbol="onExitSleep"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="18" lineNum="254" parent="globals/HrvFaceView" pc="268436975" symbol="onExitSleep"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="18" lineNum="254" parent="globals/HrvFaceView" pc="268436984" symbol="onExitSleep"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="18" lineNum="255" parent="globals/HrvFaceView" pc="268436991" symbol="onExitSleep"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="19" lineNum="44" parent="globals/HrvFaceView" pc="268437003" symbol="onShow"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="19" lineNum="45" parent="globals/HrvFaceView" pc="268437005" symbol="onShow"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="19" lineNum="46" parent="globals/HrvFaceView" pc="268437014" symbol="onShow"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="20" lineNum="277" parent="globals/HrvFaceView" pc="268437022" symbol="steps"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="20" lineNum="278" parent="globals/HrvFaceView" pc="268437025" symbol="steps"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="20" lineNum="279" parent="globals/HrvFaceView" pc="268437037" symbol="steps"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="21" lineNum="269" parent="globals/HrvFaceView" pc="268437055" symbol="heartRate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="21" lineNum="270" parent="globals/HrvFaceView" pc="268437058" symbol="heartRate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="21" lineNum="271" parent="globals/HrvFaceView" pc="268437070" symbol="heartRate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="21" lineNum="272" parent="globals/HrvFaceView" pc="268437087" symbol="heartRate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="21" lineNum="274" parent="globals/HrvFaceView" pc="268437095" symbol="heartRate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="22" lineNum="247" parent="globals/HrvFaceView" pc="268437104" symbol="onEnterSleep"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="22" lineNum="248" parent="globals/HrvFaceView" pc="268437106" symbol="onEnterSleep"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="22" lineNum="249" parent="globals/HrvFaceView" pc="268437114" symbol="onEnterSleep"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="94" parent="globals/HrvFaceView" pc="268437126" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="96" parent="globals/HrvFaceView" pc="268437129" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="97" parent="globals/HrvFaceView" pc="268437145" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="98" parent="globals/HrvFaceView" pc="268437154" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="99" parent="globals/HrvFaceView" pc="268437161" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="100" parent="globals/HrvFaceView" pc="268437174" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="101" parent="globals/HrvFaceView" pc="268437187" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="104" parent="globals/HrvFaceView" pc="268437203" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="106" parent="globals/HrvFaceView" pc="268437220" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="23" lineNum="108" parent="globals/HrvFaceView" pc="268437229" symbol="onComplicationChanged"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="24" lineNum="37" parent="globals/HrvFaceView" pc="268437241" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="24" lineNum="38" parent="globals/HrvFaceView" pc="268437243" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="24" lineNum="39" parent="globals/HrvFaceView" pc="268437255" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="24" lineNum="40" parent="globals/HrvFaceView" pc="268437281" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="24" lineNum="41" parent="globals/HrvFaceView" pc="268437288" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="113" parent="globals/HrvFaceView" pc="268437296" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="114" parent="globals/HrvFaceView" pc="268437299" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="115" parent="globals/HrvFaceView" pc="268437308" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="116" parent="globals/HrvFaceView" pc="268437317" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="117" parent="globals/HrvFaceView" pc="268437324" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="119" parent="globals/HrvFaceView" pc="268437336" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="120" parent="globals/HrvFaceView" pc="268437348" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="122" parent="globals/HrvFaceView" pc="268437356" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="123" parent="globals/HrvFaceView" pc="268437364" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="124" parent="globals/HrvFaceView" pc="268437381" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="127" parent="globals/HrvFaceView" pc="268437382" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="130" parent="globals/HrvFaceView" pc="268437386" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="131" parent="globals/HrvFaceView" pc="268437412" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="133" parent="globals/HrvFaceView" pc="268437474" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="134" parent="globals/HrvFaceView" pc="268437491" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="137" parent="globals/HrvFaceView" pc="268437517" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="138" parent="globals/HrvFaceView" pc="268437521" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="139" parent="globals/HrvFaceView" pc="268437529" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="139" parent="globals/HrvFaceView" pc="268437535" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="140" parent="globals/HrvFaceView" pc="268437547" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="141" parent="globals/HrvFaceView" pc="268437557" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="141" parent="globals/HrvFaceView" pc="268437585" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="142" parent="globals/HrvFaceView" pc="268437597" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="143" parent="globals/HrvFaceView" pc="268437609" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="144" parent="globals/HrvFaceView" pc="268437615" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="144" parent="globals/HrvFaceView" pc="268437632" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="145" parent="globals/HrvFaceView" pc="268437658" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="146" parent="globals/HrvFaceView" pc="268437675" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="150" parent="globals/HrvFaceView" pc="268437700" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="151" parent="globals/HrvFaceView" pc="268437717" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="154" parent="globals/HrvFaceView" pc="268437751" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="155" parent="globals/HrvFaceView" pc="268437772" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="157" parent="globals/HrvFaceView" pc="268437793" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="158" parent="globals/HrvFaceView" pc="268437802" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="159" parent="globals/HrvFaceView" pc="268437835" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="160" parent="globals/HrvFaceView" pc="268437865" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="162" parent="globals/HrvFaceView" pc="268437884" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="163" parent="globals/HrvFaceView" pc="268437908" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="165" parent="globals/HrvFaceView" pc="268437925" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="168" parent="globals/HrvFaceView" pc="268437951" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="169" parent="globals/HrvFaceView" pc="268437975" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="170" parent="globals/HrvFaceView" pc="268437985" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="170" parent="globals/HrvFaceView" pc="268438013" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="171" parent="globals/HrvFaceView" pc="268438032" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="172" parent="globals/HrvFaceView" pc="268438049" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="175" parent="globals/HrvFaceView" pc="268438074" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="176" parent="globals/HrvFaceView" pc="268438087" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="177" parent="globals/HrvFaceView" pc="268438100" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="178" parent="globals/HrvFaceView" pc="268438117" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="179" parent="globals/HrvFaceView" pc="268438157" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="180" parent="globals/HrvFaceView" pc="268438199" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="181" parent="globals/HrvFaceView" pc="268438239" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" id="25" lineNum="184" parent="globals/HrvFaceView" pc="268438285" symbol="onUpdate"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="26" lineNum="15" parent="globals/HrvFaceDelegate" pc="268438303" symbol="onPress"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="26" lineNum="16" parent="globals/HrvFaceDelegate" pc="268438306" symbol="onPress"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="26" lineNum="17" parent="globals/HrvFaceDelegate" pc="268438315" symbol="onPress"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="26" lineNum="18" parent="globals/HrvFaceDelegate" pc="268438322" symbol="onPress"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="26" lineNum="20" parent="globals/HrvFaceDelegate" pc="268438368" symbol="onPress"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="26" lineNum="21" parent="globals/HrvFaceDelegate" pc="268438391" symbol="onPress"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="26" lineNum="22" parent="globals/HrvFaceDelegate" pc="268438393" symbol="onPress"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="26" lineNum="25" parent="globals/HrvFaceDelegate" pc="268438402" symbol="onPress"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="27" lineNum="10" parent="globals/HrvFaceDelegate" pc="268438404" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="27" lineNum="11" parent="globals/HrvFaceDelegate" pc="268438406" symbol="initialize"/>
+        <entry filename="/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceDelegate.mc" id="27" lineNum="12" parent="globals/HrvFaceDelegate" pc="268438418" symbol="initialize"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="23" method="true" symbol="subscribeNative"/>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="13" method="true" symbol="isHrv"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry id="7" object="true" symbol="HrvFaceView"/>
+        <entry field="true" id="15" symbol="mHrvId"/>
+        <entry id="25" method="true" symbol="weatherStr"/>
+        <entry id="8388924" module="true" symbol="Gregorian"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry field="true" id="26" symbol="mView"/>
+        <entry field="true" id="28" symbol="AppName"/>
+        <entry id="8388633" module="true" symbol="ActivityMonitor"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry field="true" id="8388912" method="true" symbol="steps"/>
+        <entry id="8388631" module="true" symbol="Activity"/>
+        <entry id="5" object="true" symbol="HrvFaceApp"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry field="true" id="18" symbol="mHrvValue"/>
+        <entry field="true" id="21" symbol="mValues"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry id="11" method="true" symbol="findHrv"/>
+        <entry id="8391489" module="true" symbol="Weather"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="10" method="true" symbol="drawStat"/>
+        <entry id="8389376" method="true" symbol="onEnterSleep"/>
+        <entry id="8" method="true" symbol="drawLowPower"/>
+        <entry id="12" method="true" symbol="fmt"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry field="true" id="16" symbol="mHrvTop"/>
+        <entry id="8389377" method="true" symbol="onExitSleep"/>
+        <entry id="8388644" module="true" symbol="System"/>
+        <entry id="8388645" module="true" symbol="Time"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry id="9" method="true" symbol="drawSliders"/>
+        <entry id="22" method="true" symbol="onComplicationChanged"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="27" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389123" method="true" symbol="onShow"/>
+        <entry id="6" object="true" symbol="HrvFaceDelegate"/>
+        <entry id="24" method="true" symbol="timeStr"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8391962" module="true" symbol="Complications"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry field="true" id="8388960" method="true" symbol="heartRate"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry field="true" id="14" symbol="mHrvBottom"/>
+        <entry id="8389279" method="true" symbol="onStart"/>
+        <entry id="8391701" method="true" symbol="setAntiAlias"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="8389281" method="true" symbol="onStop"/>
+        <entry id="8392031" method="true" symbol="onPress"/>
+        <entry field="true" id="17" symbol="mHrvUnit"/>
+        <entry field="true" id="19" symbol="mLowPower"/>
+        <entry id="20" symbol="mNative"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+    </symbolTable>
+    <localVars>
+        <entry endPc="268435589" name="view" stackId="1" startPc="268435537"/>
+        <entry arg="true" endPc="268436087" name="dc" stackId="1" startPc="268435605"/>
+        <entry arg="true" endPc="268436087" name="w" stackId="2" startPc="268435605"/>
+        <entry arg="true" endPc="268436087" name="h" stackId="3" startPc="268435605"/>
+        <entry arg="true" endPc="268436087" name="battery" stackId="4" startPc="268435605"/>
+        <entry endPc="268436086" name="cx" stackId="5" startPc="268435608"/>
+        <entry endPc="268436086" name="cy" stackId="6" startPc="268435608"/>
+        <entry endPc="268436086" name="r" stackId="7" startPc="268435608"/>
+        <entry endPc="268436086" name="span" stackId="8" startPc="268435608"/>
+        <entry endPc="268436086" name="stepFrac" stackId="9" startPc="268435608"/>
+        <entry endPc="268436086" name="info" stackId="10" startPc="268435608"/>
+        <entry endPc="268436086" name="topStart" stackId="11" startPc="268435608"/>
+        <entry endPc="268436086" name="stepDeg" stackId="12" startPc="268435608"/>
+        <entry endPc="268436086" name="batFrac" stackId="13" startPc="268435608"/>
+        <entry endPc="268436086" name="botStart" stackId="14" startPc="268435608"/>
+        <entry endPc="268436086" name="batDeg" stackId="15" startPc="268435608"/>
+        <entry endPc="268436074" name="col" stackId="16" startPc="268435998"/>
+        <entry arg="true" endPc="268436176" name="clock" stackId="1" startPc="268436088"/>
+        <entry endPc="268436176" name="hour" stackId="2" startPc="268436091"/>
+        <entry endPc="268436304" name="i" stackId="1" startPc="268436200"/>
+        <entry endPc="268436282" name="id" stackId="2" startPc="268436200"/>
+        <entry endPc="268436282" name="c" stackId="3" startPc="268436200"/>
+        <entry endPc="268436293" name="e" stackId="4" startPc="268436286"/>
+        <entry arg="true" endPc="268436373" name="v" stackId="1" startPc="268436306"/>
+        <entry arg="true" endPc="268436517" name="dc" stackId="1" startPc="268436374"/>
+        <entry arg="true" endPc="268436517" name="w" stackId="2" startPc="268436374"/>
+        <entry arg="true" endPc="268436517" name="h" stackId="3" startPc="268436374"/>
+        <entry arg="true" endPc="268436517" name="clock" stackId="4" startPc="268436374"/>
+        <entry endPc="268436516" name="center" stackId="5" startPc="268436377"/>
+        <entry endPc="268436516" name="shift" stackId="6" startPc="268436377"/>
+        <entry arg="true" endPc="268436612" name="dc" stackId="1" startPc="268436518"/>
+        <entry arg="true" endPc="268436612" name="x" stackId="2" startPc="268436518"/>
+        <entry arg="true" endPc="268436612" name="y" stackId="3" startPc="268436518"/>
+        <entry arg="true" endPc="268436612" name="label" stackId="4" startPc="268436518"/>
+        <entry arg="true" endPc="268436612" name="value" stackId="5" startPc="268436518"/>
+        <entry endPc="268436611" name="center" stackId="6" startPc="268436521"/>
+        <entry endPc="268436741" name="it" stackId="1" startPc="268436616"/>
+        <entry endPc="268436741" name="c" stackId="2" startPc="268436616"/>
+        <entry endPc="268436748" name="e" stackId="3" startPc="268436743"/>
+        <entry endPc="268436846" name="cc" stackId="1" startPc="268436754"/>
+        <entry endPc="268436846" name="t" stackId="2" startPc="268436783"/>
+        <entry endPc="268436857" name="e" stackId="3" startPc="268436850"/>
+        <entry arg="true" endPc="268436964" name="c" stackId="1" startPc="268436861"/>
+        <entry endPc="268436964" name="labels" stackId="2" startPc="268436864"/>
+        <entry endPc="268436962" name="i" stackId="3" startPc="268436904"/>
+        <entry endPc="268436952" name="l" stackId="4" startPc="268436904"/>
+        <entry endPc="268437054" name="info" stackId="1" startPc="268437025"/>
+        <entry endPc="268437103" name="info" stackId="1" startPc="268437058"/>
+        <entry arg="true" endPc="268437240" name="id" stackId="1" startPc="268437126"/>
+        <entry endPc="268437216" name="c" stackId="2" startPc="268437129"/>
+        <entry endPc="268437216" name="t" stackId="3" startPc="268437129"/>
+        <entry endPc="268437227" name="e" stackId="4" startPc="268437220"/>
+        <entry arg="true" endPc="268438302" name="dc" stackId="1" startPc="268437296"/>
+        <entry endPc="268438301" name="w" stackId="2" startPc="268437299"/>
+        <entry endPc="268438301" name="h" stackId="3" startPc="268437299"/>
+        <entry endPc="268438301" name="cx" stackId="4" startPc="268437299"/>
+        <entry endPc="268438301" name="clock" stackId="5" startPc="268437299"/>
+        <entry endPc="268438301" name="center" stackId="6" startPc="268437299"/>
+        <entry endPc="268438301" name="now" stackId="7" startPc="268437299"/>
+        <entry endPc="268438301" name="dateStr" stackId="8" startPc="268437299"/>
+        <entry endPc="268438301" name="parts" stackId="9" startPc="268437299"/>
+        <entry endPc="268438301" name="temp" stackId="10" startPc="268437299"/>
+        <entry endPc="268438301" name="ev" stackId="11" startPc="268437299"/>
+        <entry endPc="268437699" name="line" stackId="12" startPc="268437609"/>
+        <entry endPc="268437657" name="i" stackId="13" startPc="268437632"/>
+        <entry endPc="268438301" name="hrvText" stackId="14" startPc="268437299"/>
+        <entry endPc="268437880" name="unit" stackId="15" startPc="268437802"/>
+        <entry endPc="268438301" name="sub" stackId="16" startPc="268437299"/>
+        <entry endPc="268438301" name="ts" stackId="17" startPc="268437299"/>
+        <entry endPc="268438301" name="lx" stackId="18" startPc="268437299"/>
+        <entry endPc="268438301" name="rx" stackId="19" startPc="268437299"/>
+        <entry endPc="268438301" name="battery" stackId="20" startPc="268437299"/>
+        <entry arg="true" endPc="268438403" name="clickEvent" stackId="1" startPc="268438303"/>
+        <entry endPc="268438403" name="xy" stackId="2" startPc="268438306"/>
+        <entry endPc="268438403" name="y" stackId="3" startPc="268438306"/>
+        <entry endPc="268438400" name="e" stackId="4" startPc="268438393"/>
+        <entry arg="true" endPc="268438427" name="view" stackId="1" startPc="268438404"/>
+    </localVars>
+    <deviceInfo deviceVersion="2a089d06d343f3feda75c93ddf12e1fa29abe918" partNumber="006-B4565-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="49" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/HrvFaceApp" offset="116" parentId="globals" symbolId="HrvFaceApp" type="class"/>
+        <dataEntry label="globals/HrvFaceView" offset="187" parentId="globals" symbolId="HrvFaceView" type="class"/>
+        <dataEntry label="globals/Rez" offset="447" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/HrvFaceDelegate" offset="491" parentId="globals" symbolId="HrvFaceDelegate" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="553" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="588" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435468" name="&lt;init&gt;" parent="HrvFaceApp" startPc="268435457">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435501" name="&lt;init&gt;" parent="HrvFaceView" startPc="268435469">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435521" name="&lt;init&gt;" parent="Rez" startPc="268435502">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435533" name="&lt;init&gt;" parent="HrvFaceDelegate" startPc="268435522">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onStart" parent="HrvFaceApp">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435589" name="getInitialView" parent="HrvFaceApp" startPc="268435534">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435604" name="initialize" parent="HrvFaceApp" startPc="268435590">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onStop" parent="HrvFaceApp">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436087" name="drawSliders" parent="HrvFaceView" startPc="268435605">
+            <param id="dc"/>
+            <param id="w"/>
+            <param id="h"/>
+            <param id="battery"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436176" name="timeStr" parent="HrvFaceView" startPc="268436088">
+            <param id="clock"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436305" name="subscribeNative" parent="HrvFaceView" startPc="268436177">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436373" name="fmt" parent="HrvFaceView" startPc="268436306">
+            <param id="v"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436517" name="drawLowPower" parent="HrvFaceView" startPc="268436374">
+            <param id="dc"/>
+            <param id="w"/>
+            <param id="h"/>
+            <param id="clock"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436612" name="drawStat" parent="HrvFaceView" startPc="268436518">
+            <param id="dc"/>
+            <param id="x"/>
+            <param id="y"/>
+            <param id="label"/>
+            <param id="value"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436750" name="findHrv" parent="HrvFaceView" startPc="268436613">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436860" name="weatherStr" parent="HrvFaceView" startPc="268436751">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436964" name="isHrv" parent="HrvFaceView" startPc="268436861">
+            <param id="c"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437002" name="onExitSleep" parent="HrvFaceView" startPc="268436965">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437021" name="onShow" parent="HrvFaceView" startPc="268437003">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437054" name="steps" parent="HrvFaceView" startPc="268437022">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437103" name="heartRate" parent="HrvFaceView" startPc="268437055">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437125" name="onEnterSleep" parent="HrvFaceView" startPc="268437104">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437240" name="onComplicationChanged" parent="HrvFaceView" startPc="268437126">
+            <param id="id"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437295" name="initialize" parent="HrvFaceView" startPc="268437241">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438302" name="onUpdate" parent="HrvFaceView" startPc="268437296">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438403" name="onPress" parent="HrvFaceDelegate" startPc="268438303">
+            <param id="clickEvent"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438427" name="initialize" parent="HrvFaceDelegate" startPc="268438404">
+            <param id="view"/>
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

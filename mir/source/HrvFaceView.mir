@@ -1,0 +1,2534 @@
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Activity,1,14,22]; ]
+import Toybox.Activity;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [ActivityMonitor,2,14,29]; ]
+import Toybox.ActivityMonitor;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Complications,3,14,27]; ]
+import Toybox.Complications;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [Graphics,4,14,22]; ]
+import Toybox.Graphics;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [Lang,5,14,18]; ]
+import Toybox.Lang;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 6; @symbol_importdef<0> = [Toybox,6,7,13]; @symbol_importdef<1> = [System,6,14,20]; ]
+import Toybox.System;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 7; @symbol_importdef<0> = [Toybox,7,7,13]; @symbol_importdef<1> = [Time,7,14,18]; ]
+import Toybox.Time;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 8; @symbol_importdef<0> = [Toybox,8,7,13]; @symbol_importdef<1> = [Time,8,14,18]; @symbol_importdef<2> = [Gregorian,8,19,28]; ]
+import Toybox.Time.Gregorian;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 9; @symbol_importdef<0> = [Toybox,9,7,13]; @symbol_importdef<1> = [WatchUi,9,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 10; @symbol_importdef<0> = [Toybox,10,7,13]; @symbol_importdef<1> = [Weather,10,14,21]; ]
+import Toybox.Weather;
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 12; @symbol_classdef = [HrvFaceView,12,6,17]; @symbol_extends<0> = [WatchUi,12,26,33]; @symbol_extends<1> = [WatchFace,12,34,43]; ]
+class HrvFaceView extends WatchUi.WatchFace {
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 12; ]
+    <init> {
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 19 8 ]
+        %tmp.1 = newa 5;
+        symbol [ Complications %tmp.2 20 8 21 ];
+        %tmp.2 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_HEART_RATE %tmp.3 20 22 50 ];
+        %tmp.3 = getv %tmp.2 :COMPLICATION_TYPE_HEART_RATE;
+        %tmp.4 = dup %tmp.1;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        symbol [ Complications %tmp.6 21 8 21 ];
+        %tmp.6 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_BODY_BATTERY %tmp.7 21 22 52 ];
+        %tmp.7 = getv %tmp.6 :COMPLICATION_TYPE_BODY_BATTERY;
+        %tmp.8 = dup %tmp.5;
+        %tmp.9 = aputv %tmp.8 1 %tmp.7;
+        symbol [ Complications %tmp.10 22 8 21 ];
+        %tmp.10 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_TRAINING_STATUS %tmp.11 22 22 55 ];
+        %tmp.11 = getv %tmp.10 :COMPLICATION_TYPE_TRAINING_STATUS;
+        %tmp.12 = dup %tmp.9;
+        %tmp.13 = aputv %tmp.12 2 %tmp.11;
+        symbol [ Complications %tmp.14 23 8 21 ];
+        %tmp.14 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_SLEEP_SCORE %tmp.15 23 22 51 ];
+        %tmp.15 = getv %tmp.14 :COMPLICATION_TYPE_SLEEP_SCORE;
+        %tmp.16 = dup %tmp.13;
+        %tmp.17 = aputv %tmp.16 3 %tmp.15;
+        symbol [ Complications %tmp.18 24 8 21 ];
+        %tmp.18 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_CALENDAR_EVENTS %tmp.19 24 22 55 ];
+        %tmp.19 = getv %tmp.18 :COMPLICATION_TYPE_CALENDAR_EVENTS;
+        %tmp.20 = dup %tmp.17;
+        %tmp.21 = aputv %tmp.20 4 %tmp.19;
+        putv self :mNative %tmp.21;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 26 8 ]
+        %tmp.22 = newd 0;
+        putv self :mValues %tmp.22;
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 12; ]
+    static
+    <init> {
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 14; @position = 10; @symbol_constdef = [ACCENT,14,10,16]; ]
+    const ACCENT = 0x00E5A0;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 15; @position = 10; @symbol_constdef = [DIM,15,10,13]; ]
+    const DIM = 0x8A8A8A;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 16; @position = 10; @symbol_constdef = [LOWPWR,16,10,16]; ]
+    const LOWPWR = 0x5A5A5A;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 19; @position = 8; @symbol_vardef = [mNative,19,8,15]; ]
+    var mNative;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 26; @position = 8; @symbol_vardef = [mValues,26,8,15]; ]
+    var mValues;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 29; @position = 8; @symbol_vardef = [mHrvId,29,8,14]; ]
+    var mHrvId = null;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 30; @position = 8; @symbol_vardef = [mHrvValue,30,8,17]; ]
+    var mHrvValue = null;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 31; @position = 8; @symbol_vardef = [mHrvUnit,31,8,16]; ]
+    var mHrvUnit = null;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 32; @position = 8; @symbol_vardef = [mHrvTop,32,8,15]; ]
+    var mHrvTop = 0;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 33; @position = 8; @symbol_vardef = [mHrvBottom,33,8,18]; ]
+    var mHrvBottom = 0;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 35; @position = 8; @symbol_vardef = [mLowPower,35,8,17]; ]
+    var mLowPower = false;
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 37; @symbol_functiondef = [initialize,37,13,23]; ]
+    function initialize() as Void {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_37_26_42_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 38 8 ]
+        symbol [ WatchFace %tmp.2 38 8 17 ];
+        %tmp.2 = getv ? :WatchFace;
+        symbol [ initialize %tmp.3 38 18 28 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 39 8 ]
+        symbol [ Complications %tmp.4 39 8 21 ];
+        %tmp.4 = getm $.Toybox.Complications;
+        symbol [ registerComplicationChangeCallback %tmp.5 39 22 56 ];
+        %tmp.5 = getv function %tmp.4 :registerComplicationChangeCallback;
+        %tmp.6 = self;
+        symbol [ method %tmp.7 39 57 63 ];
+        %tmp.7 = getv function %tmp.6 :method;
+        %tmp.9 = const :onComplicationChanged;
+        symbol [ onComplicationChanged %tmp.9 39 65 86 const ];
+        %tmp.10 = invoke %tmp.6 %tmp.7(%tmp.9);
+        invoke %tmp.4 %tmp.5(%tmp.10);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 40 8 ]
+        %tmp.11 = self;
+        symbol [ subscribeNative %tmp.12 40 8 23 ];
+        %tmp.12 = getv function %tmp.11 :subscribeNative;
+        invoke %tmp.11 %tmp.12();
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 41 8 ]
+        %tmp.13 = self;
+        symbol [ findHrv %tmp.14 41 8 15 ];
+        %tmp.14 = getv function %tmp.13 :findHrv;
+        invoke %tmp.13 %tmp.14();
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_37_26_42_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 44; @symbol_functiondef = [onShow,44,13,19]; ]
+    function onShow() {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_44_22_48_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 45 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_45_8_47_8_if_stmt:
+        symbol [ mHrvId %tmp.2 45 12 18 ];
+        %tmp.2 = getv ? :mHrvId;
+        %tmp.3 = null;
+        %tmp.4 = eq %tmp.2 %tmp.3;
+        bf %tmp.4 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_45_8_47_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_45_8_47_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_45_28_47_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 46 12 ]
+        %tmp.5 = self;
+        symbol [ findHrv %tmp.6 46 12 19 ];
+        %tmp.6 = getv function %tmp.5 :findHrv;
+        invoke %tmp.5 %tmp.6();
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_45_28_47_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_45_8_47_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_45_8_47_8_if_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_44_22_48_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 52; @symbol_functiondef = [subscribeNative,52,13,28]; ]
+    function subscribeNative() {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_52_31_63_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 53 8 ]
+        for @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_test @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_incr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_init:
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_begin" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_end" ]
+        %i.1 = local;
+        symbol [ i %i.1 53 17 18 ];
+        %tmp.1 = 0;
+        lputv %i.1 %tmp.1;
+        symbol [ i %i.1 53 17 18 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_test:
+        %tmp.2 = lgetv %i.1;
+        symbol [ i %tmp.2 53 24 25 ];
+        symbol [ mNative %tmp.4 53 28 35 ];
+        %tmp.4 = getv ? :mNative;
+        symbol [ size %tmp.5 53 36 40 ];
+        %tmp.5 = getv function %tmp.4 :size;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        %tmp.7 = lt %tmp.2 %tmp.6;
+        bf %tmp.7 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_begin:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_49_62_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 54 12 ]
+        try @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_beginTry @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_endTry @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_catch @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_finally;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_beginTry:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_16_59_12_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 55 16 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_16_59_12_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_16_59_12_stop" ]
+        %id.2 = local;
+        symbol [ id %id.2 55 20 22 ];
+        symbol [ Complications %tmp.10 55 29 42 ];
+        %tmp.10 = getm $.Toybox.Complications;
+        symbol [ Id %tmp.11 55 43 45 ];
+        %tmp.11 = getv function ? %tmp.10 :Id;
+        symbol [ mNative %tmp.13 55 46 53 ];
+        %tmp.13 = getv ? :mNative;
+        %tmp.14 = lgetv %i.1;
+        symbol [ i %tmp.14 55 54 55 ];
+        %tmp.15 = agetv %tmp.13 %tmp.14;
+        %tmp.8 = newc %tmp.11 (%tmp.15);
+        lputv %id.2 %tmp.8;
+        symbol [ id %id.2 55 20 22 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 56 16 ]
+        symbol [ Complications %tmp.16 56 16 29 ];
+        %tmp.16 = getm $.Toybox.Complications;
+        symbol [ subscribeToUpdates %tmp.17 56 30 48 ];
+        %tmp.17 = getv function %tmp.16 :subscribeToUpdates;
+        %tmp.18 = lgetv %id.2;
+        symbol [ id %tmp.18 56 49 51 ];
+        invoke %tmp.16 %tmp.17(%tmp.18);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 57 16 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_16_59_12_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_16_59_12_stop" ]
+        %c.3 = local;
+        symbol [ c %c.3 57 20 21 ];
+        symbol [ Complications %tmp.19 57 24 37 ];
+        %tmp.19 = getm $.Toybox.Complications;
+        symbol [ getComplication %tmp.20 57 38 53 ];
+        %tmp.20 = getv function %tmp.19 :getComplication;
+        %tmp.21 = lgetv %id.2;
+        symbol [ id %tmp.21 57 54 56 ];
+        %tmp.22 = invoke %tmp.19 %tmp.20(%tmp.21);
+        lputv %c.3 %tmp.22;
+        symbol [ c %c.3 57 20 21 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 58 16 ]
+        symbol [ mValues %tmp.23 58 16 23 ];
+        %tmp.23 = getv self :mValues;
+        %tmp.24 = lgetv %c.3;
+        symbol [ c %tmp.24 58 38 39 ];
+        symbol [ value %tmp.25 58 40 45 ];
+        %tmp.25 = getv %tmp.24 :value;
+        symbol [ mNative %tmp.27 58 24 31 ];
+        %tmp.27 = getv ? :mNative;
+        %tmp.28 = lgetv %i.1;
+        symbol [ i %tmp.28 58 32 33 ];
+        %tmp.29 = agetv %tmp.27 %tmp.28;
+        aputv %tmp.23 %tmp.29 %tmp.25;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_16_59_12_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_endTry:
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_finally;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_catch:
+        %tmp.30 = exception;
+        push %tmp.30;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 59 14 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_catch" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_59_14_61_12_end" ]
+        %e.4 = local;
+        symbol [ e %e.4 59 21 22 ];
+        %tmp.31 = dup %tmp.30;
+        lputv %e.4 %tmp.31;
+        symbol [ e %e.4 59 21 22 ];
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_finally;
+        pop;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_59_14_61_12_end:
+        try @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_catch @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_59_14_61_12_end @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_59_14_61_12_end @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_finally;
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_finally;
+        throw %tmp.30;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_finally:
+        jsrret;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_54_12_61_12_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_49_62_8_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_incr:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 53 ]
+        %tmp.34 = lgetv %i.1;
+        symbol [ i %tmp.34 53 44 45 ];
+        %tmp.35 = add %tmp.34 1;
+        lputv %i.1 %tmp.35;
+        symbol [ i %i.1 53 44 45 ];
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_test;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_53_8_62_8_for_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_52_31_63_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 65; @symbol_functiondef = [findHrv,65,13,20]; ]
+    function findHrv() {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_65_23_81_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 66 8 ]
+        try @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_beginTry @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_endTry @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_catch @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_finally;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_beginTry:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_12_79_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 67 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_12_79_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_12_79_8_stop" ]
+        %it.1 = local;
+        symbol [ it %it.1 67 16 18 ];
+        symbol [ Complications %tmp.1 67 21 34 ];
+        %tmp.1 = getm $.Toybox.Complications;
+        symbol [ getComplications %tmp.2 67 35 51 ];
+        %tmp.2 = getv function %tmp.1 :getComplications;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %it.1 %tmp.3;
+        symbol [ it %it.1 67 16 18 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 68 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_12_79_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_12_79_8_stop" ]
+        %c.2 = local;
+        symbol [ c %c.2 68 16 17 ];
+        %tmp.4 = lgetv %it.1;
+        symbol [ it %tmp.4 68 20 22 ];
+        symbol [ next %tmp.5 68 23 27 ];
+        %tmp.5 = getv function %tmp.4 :next;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %c.2 %tmp.6;
+        symbol [ c %c.2 68 16 17 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 69 12 ]
+        while @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_12_78_12_while_test @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_12_78_12_while_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_12_78_12_while_test:
+        %tmp.7 = lgetv %c.2;
+        symbol [ c %tmp.7 69 19 20 ];
+        %tmp.8 = null;
+        %tmp.9 = ne %tmp.7 %tmp.8;
+        bf %tmp.9 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_12_78_12_while_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_12_78_12_while_begin:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_30_78_12_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 70 16 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_16_76_16_if_stmt:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_20_70_85_begin:
+        %tmp.10 = lgetv %c.2;
+        symbol [ c %tmp.10 70 20 21 ];
+        %tmp.11 = as %tmp.10 { (!Null) };
+        symbol [ getType %tmp.12 70 22 29 ];
+        %tmp.12 = getv function %tmp.11 :getType;
+        %tmp.13 = invoke %tmp.11 %tmp.12();
+        symbol [ Complications %tmp.14 70 35 48 ];
+        %tmp.14 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_INVALID %tmp.15 70 49 74 ];
+        %tmp.15 = getv %tmp.14 :COMPLICATION_TYPE_INVALID;
+        %tmp.16 = eq %tmp.13 %tmp.15;
+        bf %tmp.16 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_16_76_16_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_78_70_85_true:
+        %tmp.17 = self;
+        symbol [ isHrv %tmp.18 70 78 83 ];
+        %tmp.18 = getv function %tmp.17 :isHrv;
+        %tmp.19 = lgetv %c.2;
+        symbol [ c %tmp.19 70 84 85 ];
+        %tmp.20 = as %tmp.19 { (!Null) };
+        %tmp.21 = invoke %tmp.17 %tmp.18(%tmp.20);
+        push %tmp.21;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_78_70_85_end:
+        %tmp.22 = phi [%tmp.16 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_20_70_85_begin] [%tmp.21 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_78_70_85_true] [%tmp.22 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_78_70_85_end];
+        bf %tmp.22 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_16_76_16_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_16_76_16_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_88_76_16_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 71 20 ]
+        %tmp.23 = lgetv %c.2;
+        symbol [ c %tmp.23 71 29 30 ];
+        %tmp.24 = as %tmp.23 { (!Null) };
+        symbol [ complicationId %tmp.25 71 31 45 ];
+        %tmp.25 = getv %tmp.24 :complicationId;
+        symbol [ mHrvId ? 71 20 26 ];
+        putv self :mHrvId %tmp.25;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 72 20 ]
+        %tmp.26 = lgetv %c.2;
+        symbol [ c %tmp.26 72 32 33 ];
+        %tmp.27 = as %tmp.26 { (!Null) };
+        symbol [ value %tmp.28 72 34 39 ];
+        %tmp.28 = getv %tmp.27 :value;
+        symbol [ mHrvValue ? 72 20 29 ];
+        putv self :mHrvValue %tmp.28;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 73 20 ]
+        %tmp.29 = lgetv %c.2;
+        symbol [ c %tmp.29 73 31 32 ];
+        %tmp.30 = as %tmp.29 { (!Null) };
+        symbol [ unit %tmp.31 73 33 37 ];
+        %tmp.31 = getv %tmp.30 :unit;
+        symbol [ mHrvUnit ? 73 20 28 ];
+        putv self :mHrvUnit %tmp.31;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 74 20 ]
+        symbol [ Complications %tmp.32 74 20 33 ];
+        %tmp.32 = getm $.Toybox.Complications;
+        symbol [ subscribeToUpdates %tmp.33 74 34 52 ];
+        %tmp.33 = getv function %tmp.32 :subscribeToUpdates;
+        symbol [ mHrvId %tmp.35 74 53 59 ];
+        %tmp.35 = getv ? :mHrvId;
+        invoke %tmp.32 %tmp.33(%tmp.35);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 75 20 ]
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_finally;
+        ret ?;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_88_76_16_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_16_76_16_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_70_16_76_16_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 77 16 ]
+        %tmp.36 = lgetv %it.1;
+        symbol [ it %tmp.36 77 20 22 ];
+        symbol [ next %tmp.37 77 23 27 ];
+        %tmp.37 = getv function %tmp.36 :next;
+        %tmp.38 = invoke %tmp.36 %tmp.37();
+        lputv %c.2 %tmp.38;
+        symbol [ c %c.2 77 16 17 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_30_78_12_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_12_78_12_while_test;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_69_12_78_12_while_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_12_79_8_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_endTry:
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_finally;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_catch:
+        %tmp.39 = exception;
+        push %tmp.39;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 79 10 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_catch" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_79_10_80_8_end" ]
+        %e.3 = local;
+        symbol [ e %e.3 79 17 18 ];
+        %tmp.40 = dup %tmp.39;
+        lputv %e.3 %tmp.40;
+        symbol [ e %e.3 79 17 18 ];
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_finally;
+        pop;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_79_10_80_8_end:
+        try @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_catch @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_79_10_80_8_end @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_79_10_80_8_end @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_finally;
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_finally;
+        throw %tmp.39;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_finally:
+        jsrret;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_66_8_80_8_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_65_23_81_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 83; @symbol_functiondef = [isHrv,83,13,18]; @symbol_param<0> = [c,83,19,20]; ]
+    function isHrv(c) {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_83_22_92_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 84 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_83_22_92_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_83_22_92_4_stop" ]
+        %labels.1 = local;
+        symbol [ labels %labels.1 84 12 18 ];
+        %tmp.1 = newa 2;
+        %tmp.2 = lgetv %c;
+        symbol [ c %tmp.2 84 22 23 ];
+        symbol [ longLabel %tmp.3 84 24 33 ];
+        %tmp.3 = getv %tmp.2 :longLabel;
+        %tmp.4 = dup %tmp.1;
+        %tmp.5 = aputv %tmp.4 0 %tmp.3;
+        %tmp.6 = lgetv %c;
+        symbol [ c %tmp.6 84 35 36 ];
+        symbol [ shortLabel %tmp.7 84 37 47 ];
+        %tmp.7 = getv %tmp.6 :shortLabel;
+        %tmp.8 = dup %tmp.5;
+        %tmp.9 = aputv %tmp.8 1 %tmp.7;
+        lputv %labels.1 %tmp.9;
+        symbol [ labels %labels.1 84 12 18 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 85 8 ]
+        for @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_test @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_incr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_init:
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_begin" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 85 17 18 ];
+        %tmp.10 = 0;
+        lputv %i.2 %tmp.10;
+        symbol [ i %i.2 85 17 18 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_test:
+        %tmp.11 = lgetv %i.2;
+        symbol [ i %tmp.11 85 24 25 ];
+        %tmp.12 = lgetv %labels.1;
+        symbol [ labels %tmp.12 85 28 34 ];
+        symbol [ size %tmp.13 85 35 39 ];
+        %tmp.13 = getv function %tmp.12 :size;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        %tmp.15 = lt %tmp.11 %tmp.14;
+        bf %tmp.15 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_begin:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_48_90_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 86 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_48_90_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_48_90_8_stop" ]
+        %l.3 = local;
+        symbol [ l %l.3 86 16 17 ];
+        %tmp.16 = lgetv %labels.1;
+        symbol [ labels %tmp.16 86 20 26 ];
+        %tmp.17 = lgetv %i.2;
+        symbol [ i %tmp.17 86 27 28 ];
+        %tmp.18 = agetv %tmp.16 %tmp.17;
+        lputv %l.3 %tmp.18;
+        symbol [ l %l.3 86 16 17 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 87 12 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_12_89_12_if_stmt:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_16_87_66_begin:
+        %tmp.19 = lgetv %l.3;
+        symbol [ l %tmp.19 87 16 17 ];
+        symbol [ String %tmp.21 87 29 35 ];
+        %tmp.21 = getv ? :String;
+        %tmp.22 = isa %tmp.19 %tmp.21;
+        bf %tmp.22 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_12_89_12_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_39_87_66_true:
+        %tmp.23 = lgetv %l.3;
+        symbol [ l %tmp.23 87 39 40 ];
+        %tmp.24 = as %tmp.23 { (String) };
+        symbol [ toUpper %tmp.25 87 41 48 ];
+        %tmp.25 = getv function %tmp.24 :toUpper;
+        %tmp.26 = invoke %tmp.24 %tmp.25();
+        symbol [ find %tmp.27 87 51 55 ];
+        %tmp.27 = getv function %tmp.26 :find;
+        %tmp.28 = "HRV";
+        %tmp.29 = invoke %tmp.26 %tmp.27(%tmp.28);
+        %tmp.30 = null;
+        %tmp.31 = ne %tmp.29 %tmp.30;
+        push %tmp.31;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_39_87_66_end:
+        %tmp.32 = phi [%tmp.22 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_16_87_66_begin] [%tmp.31 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_39_87_66_true] [%tmp.32 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_39_87_66_end];
+        bf %tmp.32 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_12_89_12_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_12_89_12_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_72_89_12_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 88 16 ]
+        %tmp.33 = true;
+        ret %tmp.33;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_72_89_12_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_12_89_12_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_87_12_89_12_if_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_48_90_8_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_incr:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 85 ]
+        %tmp.36 = lgetv %i.2;
+        symbol [ i %tmp.36 85 43 44 ];
+        %tmp.37 = add %tmp.36 1;
+        lputv %i.2 %tmp.37;
+        symbol [ i %i.2 85 43 44 ];
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_test;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_85_8_90_8_for_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 91 8 ]
+        %tmp.38 = false;
+        ret %tmp.38;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_83_22_92_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 94; @symbol_functiondef = [onComplicationChanged,94,13,34]; @symbol_param<0> = [id,94,35,37]; @symbol_param<0>_type<0> = [Complications,94,41,54]; @symbol_param<0>_type<1> = [Id,94,55,57]; ]
+    function onComplicationChanged(id as Complications.Id) as Void {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_94_67_109_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 95 8 ]
+        try @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_beginTry @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_endTry @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_catch @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_finally;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_beginTry:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_12_106_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 96 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_12_106_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_12_106_8_stop" ]
+        %c.1 = local;
+        symbol [ c %c.1 96 16 17 ];
+        symbol [ Complications %tmp.1 96 20 33 ];
+        %tmp.1 = getm $.Toybox.Complications;
+        symbol [ getComplication %tmp.2 96 34 49 ];
+        %tmp.2 = getv function %tmp.1 :getComplication;
+        %tmp.3 = lgetv %id;
+        symbol [ id %tmp.3 96 50 52 ];
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        lputv %c.1 %tmp.4;
+        symbol [ c %c.1 96 16 17 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 97 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_12_106_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_12_106_8_stop" ]
+        %t.2 = local;
+        symbol [ t %t.2 97 16 17 ];
+        %tmp.5 = lgetv %c.1;
+        symbol [ c %tmp.5 97 20 21 ];
+        symbol [ getType %tmp.6 97 22 29 ];
+        %tmp.6 = getv function %tmp.5 :getType;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        lputv %t.2 %tmp.7;
+        symbol [ t %t.2 97 16 17 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 98 12 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_98_12_105_12_if_stmt:
+        %tmp.8 = lgetv %t.2;
+        symbol [ t %tmp.8 98 16 17 ];
+        symbol [ Complications %tmp.9 98 21 34 ];
+        %tmp.9 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_INVALID %tmp.10 98 35 60 ];
+        %tmp.10 = getv %tmp.9 :COMPLICATION_TYPE_INVALID;
+        %tmp.11 = eq %tmp.8 %tmp.10;
+        bf %tmp.11 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_98_12_105_12_if_else_false;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_98_12_105_12_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_98_62_103_12_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 99 16 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_99_16_102_16_if_stmt:
+        %tmp.12 = self;
+        symbol [ isHrv %tmp.13 99 20 25 ];
+        %tmp.13 = getv function %tmp.12 :isHrv;
+        %tmp.14 = lgetv %c.1;
+        symbol [ c %tmp.14 99 26 27 ];
+        %tmp.15 = invoke %tmp.12 %tmp.13(%tmp.14);
+        bf %tmp.15 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_99_16_102_16_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_99_16_102_16_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_99_30_102_16_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 100 20 ]
+        %tmp.16 = lgetv %c.1;
+        symbol [ c %tmp.16 100 32 33 ];
+        symbol [ value %tmp.17 100 34 39 ];
+        %tmp.17 = getv %tmp.16 :value;
+        symbol [ mHrvValue ? 100 20 29 ];
+        putv self :mHrvValue %tmp.17;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 101 20 ]
+        %tmp.18 = lgetv %c.1;
+        symbol [ c %tmp.18 101 31 32 ];
+        symbol [ unit %tmp.19 101 33 37 ];
+        %tmp.19 = getv %tmp.18 :unit;
+        symbol [ mHrvUnit ? 101 20 28 ];
+        putv self :mHrvUnit %tmp.19;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_99_30_102_16_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_99_16_102_16_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_99_16_102_16_if_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_98_62_103_12_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_98_12_105_12_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_98_12_105_12_if_else_false:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_103_19_105_12_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 104 16 ]
+        symbol [ mValues %tmp.20 104 16 23 ];
+        %tmp.20 = getv self :mValues;
+        %tmp.21 = lgetv %c.1;
+        symbol [ c %tmp.21 104 29 30 ];
+        symbol [ value %tmp.22 104 31 36 ];
+        %tmp.22 = getv %tmp.21 :value;
+        %tmp.23 = lgetv %t.2;
+        symbol [ t %tmp.23 104 24 25 ];
+        aputv %tmp.20 %tmp.23 %tmp.22;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_103_19_105_12_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_98_12_105_12_if_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_12_106_8_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_endTry:
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_finally;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_catch:
+        %tmp.24 = exception;
+        push %tmp.24;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 106 10 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_catch" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_106_10_107_8_end" ]
+        %e.3 = local;
+        symbol [ e %e.3 106 17 18 ];
+        %tmp.25 = dup %tmp.24;
+        lputv %e.3 %tmp.25;
+        symbol [ e %e.3 106 17 18 ];
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_finally;
+        pop;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_106_10_107_8_end:
+        try @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_catch @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_106_10_107_8_end @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_106_10_107_8_end @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_finally;
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_finally;
+        throw %tmp.24;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_finally:
+        jsrret;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_95_8_107_8_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 108 8 ]
+        symbol [ WatchUi %tmp.26 108 8 15 ];
+        %tmp.26 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.27 108 16 29 ];
+        %tmp.27 = getv function %tmp.26 :requestUpdate;
+        invoke %tmp.26 %tmp.27();
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_94_67_109_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 113; @symbol_functiondef = [onUpdate,113,13,21]; @symbol_param<0> = [dc,113,22,24]; ]
+    function onUpdate(dc) {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 114 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 114 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 114 16 18 ];
+        symbol [ getWidth %tmp.2 114 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 114 12 13 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 115 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 115 12 13 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 115 16 18 ];
+        symbol [ getHeight %tmp.5 115 19 28 ];
+        %tmp.5 = getv function %tmp.4 :getHeight;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %h.2 %tmp.6;
+        symbol [ h %h.2 115 12 13 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 116 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %cx.3 = local;
+        symbol [ cx %cx.3 116 12 14 ];
+        %tmp.7 = lgetv %w.1;
+        symbol [ w %tmp.7 116 17 18 ];
+        %tmp.8 = 2;
+        %tmp.9 = div %tmp.7 %tmp.8;
+        lputv %cx.3 %tmp.9;
+        symbol [ cx %cx.3 116 12 14 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 117 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %clock.4 = local;
+        symbol [ clock %clock.4 117 12 17 ];
+        symbol [ System %tmp.10 117 20 26 ];
+        %tmp.10 = getm $.Toybox.System;
+        symbol [ getClockTime %tmp.11 117 27 39 ];
+        %tmp.11 = getv function %tmp.10 :getClockTime;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        lputv %clock.4 %tmp.12;
+        symbol [ clock %clock.4 117 12 17 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 119 8 ]
+        %tmp.13 = lgetv %dc;
+        symbol [ dc %tmp.13 119 8 10 ];
+        symbol [ setColor %tmp.14 119 11 19 ];
+        %tmp.14 = getv function %tmp.13 :setColor;
+        symbol [ Graphics %tmp.15 119 20 28 ];
+        %tmp.15 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.16 119 29 40 ];
+        %tmp.16 = getv %tmp.15 :COLOR_BLACK;
+        symbol [ Graphics %tmp.17 119 42 50 ];
+        %tmp.17 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.18 119 51 62 ];
+        %tmp.18 = getv %tmp.17 :COLOR_BLACK;
+        invoke %tmp.13 %tmp.14(%tmp.16, %tmp.18);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 120 8 ]
+        %tmp.19 = lgetv %dc;
+        symbol [ dc %tmp.19 120 8 10 ];
+        symbol [ clear %tmp.20 120 11 16 ];
+        %tmp.20 = getv function %tmp.19 :clear;
+        invoke %tmp.19 %tmp.20();
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 122 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_122_8_125_8_if_stmt:
+        symbol [ mLowPower %tmp.22 122 12 21 ];
+        %tmp.22 = getv ? :mLowPower;
+        bf %tmp.22 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_122_8_125_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_122_8_125_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_122_23_125_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 123 12 ]
+        %tmp.23 = self;
+        symbol [ drawLowPower %tmp.24 123 12 24 ];
+        %tmp.24 = getv function %tmp.23 :drawLowPower;
+        %tmp.25 = lgetv %dc;
+        symbol [ dc %tmp.25 123 25 27 ];
+        %tmp.26 = lgetv %w.1;
+        symbol [ w %tmp.26 123 29 30 ];
+        %tmp.27 = lgetv %h.2;
+        symbol [ h %tmp.27 123 32 33 ];
+        %tmp.28 = lgetv %clock.4;
+        symbol [ clock %tmp.28 123 35 40 ];
+        invoke %tmp.23 %tmp.24(%tmp.25, %tmp.26, %tmp.27, %tmp.28);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 124 12 ]
+        ret ?;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_122_23_125_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_122_8_125_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_122_8_125_8_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 127 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %center.5 = local;
+        symbol [ center %center.5 127 12 18 ];
+        symbol [ Graphics %tmp.29 127 21 29 ];
+        %tmp.29 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.30 127 30 49 ];
+        %tmp.30 = getv %tmp.29 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.31 127 52 60 ];
+        %tmp.31 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.32 127 61 81 ];
+        %tmp.32 = getv %tmp.31 :TEXT_JUSTIFY_VCENTER;
+        %tmp.33 = bitor %tmp.30 %tmp.32;
+        lputv %center.5 %tmp.33;
+        symbol [ center %center.5 127 12 18 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 130 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %now.6 = local;
+        symbol [ now %now.6 130 12 15 ];
+        symbol [ Gregorian %tmp.34 130 18 27 ];
+        %tmp.34 = getm $.Toybox.Time.Gregorian;
+        symbol [ info %tmp.35 130 28 32 ];
+        %tmp.35 = getv function %tmp.34 :info;
+        symbol [ Time %tmp.36 130 33 37 ];
+        %tmp.36 = getm $.Toybox.Time;
+        symbol [ now %tmp.37 130 38 41 ];
+        %tmp.37 = getv function %tmp.36 :now;
+        %tmp.38 = invoke %tmp.36 %tmp.37();
+        symbol [ Time %tmp.39 130 45 49 ];
+        %tmp.39 = getm $.Toybox.Time;
+        symbol [ FORMAT_MEDIUM %tmp.40 130 50 63 ];
+        %tmp.40 = getv %tmp.39 :FORMAT_MEDIUM;
+        %tmp.41 = invoke %tmp.34 %tmp.35(%tmp.38, %tmp.40);
+        lputv %now.6 %tmp.41;
+        symbol [ now %now.6 130 12 15 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 131 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %dateStr.7 = local;
+        symbol [ dateStr %dateStr.7 131 12 19 ];
+        symbol [ Lang %tmp.42 131 22 26 ];
+        %tmp.42 = getm $.Toybox.Lang;
+        symbol [ format %tmp.43 131 27 33 ];
+        %tmp.43 = getv function %tmp.42 :format;
+        %tmp.44 = "$1$  $2$ $3$";
+        %tmp.45 = newa 3;
+        %tmp.46 = lgetv %now.6;
+        symbol [ now %tmp.46 132 13 16 ];
+        symbol [ day_of_week %tmp.47 132 17 28 ];
+        %tmp.47 = getv %tmp.46 :day_of_week;
+        symbol [ toUpper %tmp.48 132 29 36 ];
+        %tmp.48 = getv function %tmp.47 :toUpper;
+        %tmp.49 = invoke %tmp.47 %tmp.48();
+        %tmp.50 = dup %tmp.45;
+        %tmp.51 = aputv %tmp.50 0 %tmp.49;
+        %tmp.52 = lgetv %now.6;
+        symbol [ now %tmp.52 132 40 43 ];
+        symbol [ day %tmp.53 132 44 47 ];
+        %tmp.53 = getv %tmp.52 :day;
+        %tmp.54 = dup %tmp.51;
+        %tmp.55 = aputv %tmp.54 1 %tmp.53;
+        %tmp.56 = lgetv %now.6;
+        symbol [ now %tmp.56 132 49 52 ];
+        symbol [ month %tmp.57 132 53 58 ];
+        %tmp.57 = getv %tmp.56 :month;
+        symbol [ toUpper %tmp.58 132 59 66 ];
+        %tmp.58 = getv function %tmp.57 :toUpper;
+        %tmp.59 = invoke %tmp.57 %tmp.58();
+        %tmp.60 = dup %tmp.55;
+        %tmp.61 = aputv %tmp.60 2 %tmp.59;
+        %tmp.62 = invoke %tmp.42 %tmp.43(%tmp.44, %tmp.61);
+        lputv %dateStr.7 %tmp.62;
+        symbol [ dateStr %dateStr.7 131 12 19 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 133 8 ]
+        %tmp.63 = lgetv %dc;
+        symbol [ dc %tmp.63 133 8 10 ];
+        symbol [ setColor %tmp.64 133 11 19 ];
+        %tmp.64 = getv function %tmp.63 :setColor;
+        symbol [ Graphics %tmp.65 133 20 28 ];
+        %tmp.65 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.66 133 29 40 ];
+        %tmp.66 = getv %tmp.65 :COLOR_WHITE;
+        symbol [ Graphics %tmp.67 133 42 50 ];
+        %tmp.67 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.68 133 51 68 ];
+        %tmp.68 = getv %tmp.67 :COLOR_TRANSPARENT;
+        invoke %tmp.63 %tmp.64(%tmp.66, %tmp.68);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 134 8 ]
+        %tmp.69 = lgetv %dc;
+        symbol [ dc %tmp.69 134 8 10 ];
+        symbol [ drawText %tmp.70 134 11 19 ];
+        %tmp.70 = getv function %tmp.69 :drawText;
+        %tmp.71 = lgetv %cx.3;
+        symbol [ cx %tmp.71 134 20 22 ];
+        %tmp.72 = lgetv %h.2;
+        symbol [ h %tmp.72 134 24 25 ];
+        %tmp.73 = 0.15;
+        %tmp.74 = mul %tmp.72 %tmp.73;
+        symbol [ Graphics %tmp.75 134 34 42 ];
+        %tmp.75 = getm $.Toybox.Graphics;
+        symbol [ FONT_TINY %tmp.76 134 43 52 ];
+        %tmp.76 = getv %tmp.75 :FONT_TINY;
+        %tmp.77 = lgetv %dateStr.7;
+        symbol [ dateStr %tmp.77 134 54 61 ];
+        %tmp.78 = lgetv %center.5;
+        symbol [ center %tmp.78 134 63 69 ];
+        invoke %tmp.69 %tmp.70(%tmp.71, %tmp.74, %tmp.76, %tmp.77, %tmp.78);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 137 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %parts.8 = local;
+        symbol [ parts %parts.8 137 12 17 ];
+        %tmp.79 = newa 0 Array<String>;
+        symbol [ Array %tmp.79 137 26 31 ];
+        symbol [ String %tmp.79 137 32 38 ];
+        lputv %parts.8 %tmp.79;
+        symbol [ parts %parts.8 137 12 17 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 138 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %temp.9 = local;
+        symbol [ temp %temp.9 138 12 16 ];
+        %tmp.80 = self;
+        symbol [ weatherStr %tmp.81 138 19 29 ];
+        %tmp.81 = getv function %tmp.80 :weatherStr;
+        %tmp.82 = invoke %tmp.80 %tmp.81();
+        lputv %temp.9 %tmp.82;
+        symbol [ temp %temp.9 138 12 16 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 139 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_139_8_139_45_if_stmt:
+        %tmp.83 = lgetv %temp.9;
+        symbol [ temp %tmp.83 139 12 16 ];
+        %tmp.84 = null;
+        %tmp.85 = ne %tmp.83 %tmp.84;
+        bf %tmp.85 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_139_8_139_45_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_139_8_139_45_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_139_26_139_45_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 139 28 ]
+        %tmp.86 = lgetv %parts.8;
+        symbol [ parts %tmp.86 139 28 33 ];
+        symbol [ add %tmp.87 139 34 37 ];
+        %tmp.87 = getv function %tmp.86 :add;
+        %tmp.88 = lgetv %temp.9;
+        symbol [ temp %tmp.88 139 38 42 ];
+        %tmp.89 = as %tmp.88 { (!Null) };
+        invoke %tmp.86 %tmp.87(%tmp.89);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_139_26_139_45_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_139_8_139_45_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_139_8_139_45_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 140 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %ev.10 = local;
+        symbol [ ev %ev.10 140 12 14 ];
+        symbol [ mValues %tmp.91 140 17 24 ];
+        %tmp.91 = getv ? :mValues;
+        symbol [ Complications %tmp.92 140 25 38 ];
+        %tmp.92 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_CALENDAR_EVENTS %tmp.93 140 39 72 ];
+        %tmp.93 = getv %tmp.92 :COMPLICATION_TYPE_CALENDAR_EVENTS;
+        %tmp.94 = agetv %tmp.91 %tmp.93;
+        lputv %ev.10 %tmp.94;
+        symbol [ ev %ev.10 140 12 14 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 141 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_8_141_70_if_stmt:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_12_141_50_begin:
+        %tmp.95 = lgetv %ev.10;
+        symbol [ ev %tmp.95 141 12 14 ];
+        symbol [ String %tmp.97 141 26 32 ];
+        %tmp.97 = getv ? :String;
+        %tmp.98 = isa %tmp.95 %tmp.97;
+        bf %tmp.98 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_8_141_70_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_36_141_50_true:
+        %tmp.99 = lgetv %ev.10;
+        symbol [ ev %tmp.99 141 36 38 ];
+        %tmp.100 = as %tmp.99 { (String) };
+        symbol [ length %tmp.101 141 39 45 ];
+        %tmp.101 = getv function %tmp.100 :length;
+        %tmp.102 = invoke %tmp.100 %tmp.101();
+        %tmp.103 = 0;
+        %tmp.104 = gt %tmp.102 %tmp.103;
+        push %tmp.104;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_36_141_50_end:
+        %tmp.105 = phi [%tmp.98 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_12_141_50_begin] [%tmp.104 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_36_141_50_true] [%tmp.105 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_36_141_50_end];
+        bf %tmp.105 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_8_141_70_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_8_141_70_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_53_141_70_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 141 55 ]
+        %tmp.106 = lgetv %parts.8;
+        symbol [ parts %tmp.106 141 55 60 ];
+        symbol [ add %tmp.107 141 61 64 ];
+        %tmp.107 = getv function %tmp.106 :add;
+        %tmp.108 = lgetv %ev.10;
+        symbol [ ev %tmp.108 141 65 67 ];
+        %tmp.109 = as %tmp.108 { (String) };
+        invoke %tmp.106 %tmp.107(%tmp.109);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_53_141_70_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_8_141_70_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_141_8_141_70_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 142 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_8_147_8_if_stmt:
+        %tmp.110 = lgetv %parts.8;
+        symbol [ parts %tmp.110 142 12 17 ];
+        symbol [ size %tmp.111 142 18 22 ];
+        %tmp.111 = getv function %tmp.110 :size;
+        %tmp.112 = invoke %tmp.110 %tmp.111();
+        %tmp.113 = 0;
+        %tmp.114 = gt %tmp.112 %tmp.113;
+        bf %tmp.114 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_8_147_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_8_147_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_30_147_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 143 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_30_147_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_30_147_8_stop" ]
+        %line.11 = local;
+        symbol [ line %line.11 143 16 20 ];
+        %tmp.115 = lgetv %parts.8;
+        symbol [ parts %tmp.115 143 23 28 ];
+        %tmp.116 = 0;
+        %tmp.117 = agetv %tmp.115 %tmp.116;
+        lputv %line.11 %tmp.117;
+        symbol [ line %line.11 143 16 20 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 144 12 ]
+        for @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_test @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_incr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_init:
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_begin" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_end" ]
+        %i.12 = local;
+        symbol [ i %i.12 144 21 22 ];
+        %tmp.118 = 1;
+        lputv %i.12 %tmp.118;
+        symbol [ i %i.12 144 21 22 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_test:
+        %tmp.119 = lgetv %i.12;
+        symbol [ i %tmp.119 144 28 29 ];
+        %tmp.120 = lgetv %parts.8;
+        symbol [ parts %tmp.120 144 32 37 ];
+        symbol [ size %tmp.121 144 38 42 ];
+        %tmp.121 = getv function %tmp.120 :size;
+        %tmp.122 = invoke %tmp.120 %tmp.121();
+        %tmp.123 = lt %tmp.119 %tmp.122;
+        bf %tmp.123 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_begin:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_51_144_79_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 144 53 ]
+        %tmp.124 = lgetv %line.11;
+        symbol [ line %tmp.124 144 53 57 ];
+        %tmp.125 = "   ";
+        %tmp.126 = lgetv %parts.8;
+        symbol [ parts %tmp.126 144 69 74 ];
+        %tmp.127 = lgetv %i.12;
+        symbol [ i %tmp.127 144 75 76 ];
+        %tmp.128 = agetv %tmp.126 %tmp.127;
+        %tmp.129 = add %tmp.125 %tmp.128;
+        %tmp.130 = add %tmp.124 %tmp.129;
+        lputv %line.11 %tmp.130;
+        symbol [ line %line.11 144 53 57 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_51_144_79_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_incr:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 144 ]
+        %tmp.133 = lgetv %i.12;
+        symbol [ i %tmp.133 144 46 47 ];
+        %tmp.134 = add %tmp.133 1;
+        lputv %i.12 %tmp.134;
+        symbol [ i %i.12 144 46 47 ];
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_test;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_144_12_144_79_for_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 145 12 ]
+        %tmp.135 = lgetv %dc;
+        symbol [ dc %tmp.135 145 12 14 ];
+        symbol [ setColor %tmp.136 145 15 23 ];
+        %tmp.136 = getv function %tmp.135 :setColor;
+        symbol [ DIM %tmp.138 145 24 27 ];
+        %tmp.138 = getv ? :DIM;
+        symbol [ Graphics %tmp.139 145 29 37 ];
+        %tmp.139 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.140 145 38 55 ];
+        %tmp.140 = getv %tmp.139 :COLOR_TRANSPARENT;
+        invoke %tmp.135 %tmp.136(%tmp.138, %tmp.140);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 146 12 ]
+        %tmp.141 = lgetv %dc;
+        symbol [ dc %tmp.141 146 12 14 ];
+        symbol [ drawText %tmp.142 146 15 23 ];
+        %tmp.142 = getv function %tmp.141 :drawText;
+        %tmp.143 = lgetv %cx.3;
+        symbol [ cx %tmp.143 146 24 26 ];
+        %tmp.144 = lgetv %h.2;
+        symbol [ h %tmp.144 146 28 29 ];
+        %tmp.145 = 0.225;
+        %tmp.146 = mul %tmp.144 %tmp.145;
+        symbol [ Graphics %tmp.147 146 39 47 ];
+        %tmp.147 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.148 146 48 58 ];
+        %tmp.148 = getv %tmp.147 :FONT_XTINY;
+        %tmp.149 = lgetv %line.11;
+        symbol [ line %tmp.149 146 60 64 ];
+        %tmp.150 = lgetv %center.5;
+        symbol [ center %tmp.150 146 66 72 ];
+        invoke %tmp.141 %tmp.142(%tmp.143, %tmp.146, %tmp.148, %tmp.149, %tmp.150);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_30_147_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_8_147_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_142_8_147_8_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 150 8 ]
+        %tmp.151 = lgetv %dc;
+        symbol [ dc %tmp.151 150 8 10 ];
+        symbol [ setColor %tmp.152 150 11 19 ];
+        %tmp.152 = getv function %tmp.151 :setColor;
+        symbol [ Graphics %tmp.153 150 20 28 ];
+        %tmp.153 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.154 150 29 40 ];
+        %tmp.154 = getv %tmp.153 :COLOR_WHITE;
+        symbol [ Graphics %tmp.155 150 42 50 ];
+        %tmp.155 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.156 150 51 68 ];
+        %tmp.156 = getv %tmp.155 :COLOR_TRANSPARENT;
+        invoke %tmp.151 %tmp.152(%tmp.154, %tmp.156);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 151 8 ]
+        %tmp.157 = lgetv %dc;
+        symbol [ dc %tmp.157 151 8 10 ];
+        symbol [ drawText %tmp.158 151 11 19 ];
+        %tmp.158 = getv function %tmp.157 :drawText;
+        %tmp.159 = lgetv %cx.3;
+        symbol [ cx %tmp.159 151 20 22 ];
+        %tmp.160 = lgetv %h.2;
+        symbol [ h %tmp.160 151 24 25 ];
+        %tmp.161 = 0.385;
+        %tmp.162 = mul %tmp.160 %tmp.161;
+        symbol [ Graphics %tmp.163 151 35 43 ];
+        %tmp.163 = getm $.Toybox.Graphics;
+        symbol [ FONT_NUMBER_HOT %tmp.164 151 44 59 ];
+        %tmp.164 = getv %tmp.163 :FONT_NUMBER_HOT;
+        %tmp.165 = self;
+        symbol [ timeStr %tmp.166 151 61 68 ];
+        %tmp.166 = getv function %tmp.165 :timeStr;
+        %tmp.167 = lgetv %clock.4;
+        symbol [ clock %tmp.167 151 69 74 ];
+        %tmp.168 = invoke %tmp.165 %tmp.166(%tmp.167);
+        %tmp.169 = lgetv %center.5;
+        symbol [ center %tmp.169 151 77 83 ];
+        invoke %tmp.157 %tmp.158(%tmp.159, %tmp.162, %tmp.164, %tmp.168, %tmp.169);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 154 8 ]
+        %tmp.170 = lgetv %h.2;
+        symbol [ h %tmp.170 154 19 20 ];
+        %tmp.171 = 0.52;
+        %tmp.172 = mul %tmp.170 %tmp.171;
+        symbol [ toNumber %tmp.173 154 29 37 ];
+        %tmp.173 = getv function %tmp.172 :toNumber;
+        %tmp.174 = invoke %tmp.172 %tmp.173();
+        symbol [ mHrvTop ? 154 8 15 ];
+        putv self :mHrvTop %tmp.174;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 155 8 ]
+        %tmp.175 = lgetv %h.2;
+        symbol [ h %tmp.175 155 22 23 ];
+        %tmp.176 = 0.61;
+        %tmp.177 = mul %tmp.175 %tmp.176;
+        symbol [ toNumber %tmp.178 155 32 40 ];
+        %tmp.178 = getv function %tmp.177 :toNumber;
+        %tmp.179 = invoke %tmp.177 %tmp.178();
+        symbol [ mHrvBottom ? 155 8 18 ];
+        putv self :mHrvBottom %tmp.179;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 156 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %hrvText.13 = local;
+        symbol [ hrvText %hrvText.13 156 12 19 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 157 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_8_164_8_if_stmt:
+        symbol [ mHrvValue %tmp.181 157 12 21 ];
+        %tmp.181 = getv ? :mHrvValue;
+        %tmp.182 = null;
+        %tmp.183 = ne %tmp.181 %tmp.182;
+        bf %tmp.183 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_8_164_8_if_else_false;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_8_164_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_31_161_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 158 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_31_161_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_31_161_8_stop" ]
+        %unit.14 = local;
+        symbol [ unit %unit.14 158 16 20 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_begin:
+        symbol [ mHrvUnit %tmp.185 158 24 32 ];
+        %tmp.185 = getv ? :mHrvUnit;
+        symbol [ String %tmp.187 158 44 50 ];
+        %tmp.187 = getv ? :String;
+        %tmp.188 = isa %tmp.185 %tmp.187;
+        bf %tmp.188 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_else_false;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_true:
+        symbol [ mHrvUnit %tmp.190 158 54 62 ];
+        %tmp.190 = getv ? :mHrvUnit;
+        %tmp.191 = as %tmp.190 { (String) };
+        push %tmp.191;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_else_false:
+        %tmp.192 = "ms";
+        push %tmp.192;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_end:
+        %tmp.193 = phi [%tmp.188 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_begin] [%tmp.191 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_true] [%tmp.192 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_else_false] [%tmp.193 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_158_23_158_65_end];
+        lputv %unit.14 %tmp.193;
+        symbol [ unit %unit.14 158 16 20 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 159 12 ]
+        %tmp.194 = "HRV  ";
+        %tmp.195 = self;
+        symbol [ fmt %tmp.196 159 32 35 ];
+        %tmp.196 = getv function %tmp.195 :fmt;
+        symbol [ mHrvValue %tmp.198 159 36 45 ];
+        %tmp.198 = getv ? :mHrvValue;
+        %tmp.199 = as %tmp.198 { (!Null) };
+        %tmp.200 = invoke %tmp.195 %tmp.196(%tmp.199);
+        %tmp.201 = add %tmp.194 %tmp.200;
+        %tmp.202 = " ";
+        %tmp.203 = add %tmp.201 %tmp.202;
+        %tmp.204 = lgetv %unit.14;
+        symbol [ unit %tmp.204 159 55 59 ];
+        %tmp.205 = add %tmp.203 %tmp.204;
+        lputv %hrvText.13 %tmp.205;
+        symbol [ hrvText %hrvText.13 159 12 19 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 160 12 ]
+        %tmp.206 = lgetv %dc;
+        symbol [ dc %tmp.206 160 12 14 ];
+        symbol [ setColor %tmp.207 160 15 23 ];
+        %tmp.207 = getv function %tmp.206 :setColor;
+        symbol [ ACCENT %tmp.209 160 24 30 ];
+        %tmp.209 = getv ? :ACCENT;
+        symbol [ Graphics %tmp.210 160 32 40 ];
+        %tmp.210 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.211 160 41 58 ];
+        %tmp.211 = getv %tmp.210 :COLOR_TRANSPARENT;
+        invoke %tmp.206 %tmp.207(%tmp.209, %tmp.211);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_31_161_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_8_164_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_8_164_8_if_else_false:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_161_15_164_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 162 12 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_begin:
+        symbol [ mHrvId %tmp.213 162 23 29 ];
+        %tmp.213 = getv ? :mHrvId;
+        %tmp.214 = null;
+        %tmp.215 = eq %tmp.213 %tmp.214;
+        bf %tmp.215 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_else_false;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_true:
+        %tmp.216 = "HRV  setup";
+        push %tmp.216;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_else_false:
+        %tmp.217 = "HRV  --";
+        push %tmp.217;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_end:
+        %tmp.218 = phi [%tmp.215 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_begin] [%tmp.216 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_true] [%tmp.217 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_else_false] [%tmp.218 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_162_22_162_56_end];
+        lputv %hrvText.13 %tmp.218;
+        symbol [ hrvText %hrvText.13 162 12 19 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 163 12 ]
+        %tmp.219 = lgetv %dc;
+        symbol [ dc %tmp.219 163 12 14 ];
+        symbol [ setColor %tmp.220 163 15 23 ];
+        %tmp.220 = getv function %tmp.219 :setColor;
+        symbol [ DIM %tmp.222 163 24 27 ];
+        %tmp.222 = getv ? :DIM;
+        symbol [ Graphics %tmp.223 163 29 37 ];
+        %tmp.223 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.224 163 38 55 ];
+        %tmp.224 = getv %tmp.223 :COLOR_TRANSPARENT;
+        invoke %tmp.219 %tmp.220(%tmp.222, %tmp.224);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_161_15_164_8_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_157_8_164_8_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 165 8 ]
+        %tmp.225 = lgetv %dc;
+        symbol [ dc %tmp.225 165 8 10 ];
+        symbol [ drawText %tmp.226 165 11 19 ];
+        %tmp.226 = getv function %tmp.225 :drawText;
+        %tmp.227 = lgetv %cx.3;
+        symbol [ cx %tmp.227 165 20 22 ];
+        %tmp.228 = lgetv %h.2;
+        symbol [ h %tmp.228 165 24 25 ];
+        %tmp.229 = 0.565;
+        %tmp.230 = mul %tmp.228 %tmp.229;
+        symbol [ Graphics %tmp.231 165 35 43 ];
+        %tmp.231 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.232 165 44 55 ];
+        %tmp.232 = getv %tmp.231 :FONT_MEDIUM;
+        %tmp.233 = lgetv %hrvText.13;
+        symbol [ hrvText %tmp.233 165 57 64 ];
+        %tmp.234 = lgetv %center.5;
+        symbol [ center %tmp.234 165 66 72 ];
+        invoke %tmp.225 %tmp.226(%tmp.227, %tmp.230, %tmp.232, %tmp.233, %tmp.234);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 168 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %sub.15 = local;
+        symbol [ sub %sub.15 168 12 15 ];
+        %tmp.235 = "SLEEP ";
+        %tmp.236 = self;
+        symbol [ fmt %tmp.237 168 29 32 ];
+        %tmp.237 = getv function %tmp.236 :fmt;
+        symbol [ mValues %tmp.239 168 33 40 ];
+        %tmp.239 = getv ? :mValues;
+        symbol [ Complications %tmp.240 168 41 54 ];
+        %tmp.240 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_SLEEP_SCORE %tmp.241 168 55 84 ];
+        %tmp.241 = getv %tmp.240 :COMPLICATION_TYPE_SLEEP_SCORE;
+        %tmp.242 = agetv %tmp.239 %tmp.241;
+        %tmp.243 = invoke %tmp.236 %tmp.237(%tmp.242);
+        %tmp.244 = add %tmp.235 %tmp.243;
+        lputv %sub.15 %tmp.244;
+        symbol [ sub %sub.15 168 12 15 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 169 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %ts.16 = local;
+        symbol [ ts %ts.16 169 12 14 ];
+        symbol [ mValues %tmp.246 169 17 24 ];
+        %tmp.246 = getv ? :mValues;
+        symbol [ Complications %tmp.247 169 25 38 ];
+        %tmp.247 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_TRAINING_STATUS %tmp.248 169 39 72 ];
+        %tmp.248 = getv %tmp.247 :COMPLICATION_TYPE_TRAINING_STATUS;
+        %tmp.249 = agetv %tmp.246 %tmp.248;
+        lputv %ts.16 %tmp.249;
+        symbol [ ts %ts.16 169 12 14 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 170 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_8_170_84_if_stmt:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_12_170_50_begin:
+        %tmp.250 = lgetv %ts.16;
+        symbol [ ts %tmp.250 170 12 14 ];
+        symbol [ String %tmp.252 170 26 32 ];
+        %tmp.252 = getv ? :String;
+        %tmp.253 = isa %tmp.250 %tmp.252;
+        bf %tmp.253 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_8_170_84_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_36_170_50_true:
+        %tmp.254 = lgetv %ts.16;
+        symbol [ ts %tmp.254 170 36 38 ];
+        %tmp.255 = as %tmp.254 { (String) };
+        symbol [ length %tmp.256 170 39 45 ];
+        %tmp.256 = getv function %tmp.255 :length;
+        %tmp.257 = invoke %tmp.255 %tmp.256();
+        %tmp.258 = 0;
+        %tmp.259 = gt %tmp.257 %tmp.258;
+        push %tmp.259;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_36_170_50_end:
+        %tmp.260 = phi [%tmp.253 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_12_170_50_begin] [%tmp.259 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_36_170_50_true] [%tmp.260 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_36_170_50_end];
+        bf %tmp.260 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_8_170_84_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_8_170_84_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_53_170_84_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 170 55 ]
+        %tmp.261 = lgetv %sub.15;
+        symbol [ sub %tmp.261 170 55 58 ];
+        %tmp.262 = "   ";
+        %tmp.263 = lgetv %ts.16;
+        symbol [ ts %tmp.263 170 70 72 ];
+        %tmp.264 = as %tmp.263 { (String) };
+        symbol [ toUpper %tmp.265 170 73 80 ];
+        %tmp.265 = getv function %tmp.264 :toUpper;
+        %tmp.266 = invoke %tmp.264 %tmp.265();
+        %tmp.267 = add %tmp.262 %tmp.266;
+        %tmp.268 = add %tmp.261 %tmp.267;
+        lputv %sub.15 %tmp.268;
+        symbol [ sub %sub.15 170 55 58 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_53_170_84_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_8_170_84_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_170_8_170_84_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 171 8 ]
+        %tmp.269 = lgetv %dc;
+        symbol [ dc %tmp.269 171 8 10 ];
+        symbol [ setColor %tmp.270 171 11 19 ];
+        %tmp.270 = getv function %tmp.269 :setColor;
+        symbol [ DIM %tmp.272 171 20 23 ];
+        %tmp.272 = getv ? :DIM;
+        symbol [ Graphics %tmp.273 171 25 33 ];
+        %tmp.273 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.274 171 34 51 ];
+        %tmp.274 = getv %tmp.273 :COLOR_TRANSPARENT;
+        invoke %tmp.269 %tmp.270(%tmp.272, %tmp.274);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 172 8 ]
+        %tmp.275 = lgetv %dc;
+        symbol [ dc %tmp.275 172 8 10 ];
+        symbol [ drawText %tmp.276 172 11 19 ];
+        %tmp.276 = getv function %tmp.275 :drawText;
+        %tmp.277 = lgetv %cx.3;
+        symbol [ cx %tmp.277 172 20 22 ];
+        %tmp.278 = lgetv %h.2;
+        symbol [ h %tmp.278 172 24 25 ];
+        %tmp.279 = 0.635;
+        %tmp.280 = mul %tmp.278 %tmp.279;
+        symbol [ Graphics %tmp.281 172 35 43 ];
+        %tmp.281 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.282 172 44 54 ];
+        %tmp.282 = getv %tmp.281 :FONT_XTINY;
+        %tmp.283 = lgetv %sub.15;
+        symbol [ sub %tmp.283 172 56 59 ];
+        %tmp.284 = lgetv %center.5;
+        symbol [ center %tmp.284 172 61 67 ];
+        invoke %tmp.275 %tmp.276(%tmp.277, %tmp.280, %tmp.282, %tmp.283, %tmp.284);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 175 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %lx.17 = local;
+        symbol [ lx %lx.17 175 12 14 ];
+        %tmp.285 = lgetv %cx.3;
+        symbol [ cx %tmp.285 175 17 19 ];
+        %tmp.286 = lgetv %w.1;
+        symbol [ w %tmp.286 175 22 23 ];
+        %tmp.287 = 0.15;
+        %tmp.288 = mul %tmp.286 %tmp.287;
+        %tmp.289 = sub %tmp.285 %tmp.288;
+        lputv %lx.17 %tmp.289;
+        symbol [ lx %lx.17 175 12 14 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 176 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %rx.18 = local;
+        symbol [ rx %rx.18 176 12 14 ];
+        %tmp.290 = lgetv %cx.3;
+        symbol [ cx %tmp.290 176 17 19 ];
+        %tmp.291 = lgetv %w.1;
+        symbol [ w %tmp.291 176 22 23 ];
+        %tmp.292 = 0.15;
+        %tmp.293 = mul %tmp.291 %tmp.292;
+        %tmp.294 = add %tmp.290 %tmp.293;
+        lputv %rx.18 %tmp.294;
+        symbol [ rx %rx.18 176 12 14 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 177 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop" ]
+        %battery.19 = local;
+        symbol [ battery %battery.19 177 12 19 ];
+        symbol [ System %tmp.295 177 22 28 ];
+        %tmp.295 = getm $.Toybox.System;
+        symbol [ getSystemStats %tmp.296 177 29 43 ];
+        %tmp.296 = getv function %tmp.295 :getSystemStats;
+        %tmp.297 = invoke %tmp.295 %tmp.296();
+        symbol [ battery %tmp.298 177 46 53 ];
+        %tmp.298 = getv %tmp.297 :battery;
+        lputv %battery.19 %tmp.298;
+        symbol [ battery %battery.19 177 12 19 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 178 8 ]
+        %tmp.299 = self;
+        symbol [ drawStat %tmp.300 178 8 16 ];
+        %tmp.300 = getv function %tmp.299 :drawStat;
+        %tmp.301 = lgetv %dc;
+        symbol [ dc %tmp.301 178 17 19 ];
+        %tmp.302 = lgetv %lx.17;
+        symbol [ lx %tmp.302 178 21 23 ];
+        %tmp.303 = lgetv %h.2;
+        symbol [ h %tmp.303 178 25 26 ];
+        %tmp.304 = 0.695;
+        %tmp.305 = mul %tmp.303 %tmp.304;
+        %tmp.306 = "HR";
+        %tmp.307 = self;
+        symbol [ fmt %tmp.308 178 42 45 ];
+        %tmp.308 = getv function %tmp.307 :fmt;
+        %tmp.309 = self;
+        symbol [ heartRate %tmp.310 178 46 55 ];
+        %tmp.310 = getv function %tmp.309 :heartRate;
+        %tmp.311 = invoke %tmp.309 %tmp.310();
+        %tmp.312 = invoke %tmp.307 %tmp.308(%tmp.311);
+        invoke %tmp.299 %tmp.300(%tmp.301, %tmp.302, %tmp.305, %tmp.306, %tmp.312);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 179 8 ]
+        %tmp.313 = self;
+        symbol [ drawStat %tmp.314 179 8 16 ];
+        %tmp.314 = getv function %tmp.313 :drawStat;
+        %tmp.315 = lgetv %dc;
+        symbol [ dc %tmp.315 179 17 19 ];
+        %tmp.316 = lgetv %rx.18;
+        symbol [ rx %tmp.316 179 21 23 ];
+        %tmp.317 = lgetv %h.2;
+        symbol [ h %tmp.317 179 25 26 ];
+        %tmp.318 = 0.695;
+        %tmp.319 = mul %tmp.317 %tmp.318;
+        %tmp.320 = "BODY BAT";
+        %tmp.321 = self;
+        symbol [ fmt %tmp.322 179 48 51 ];
+        %tmp.322 = getv function %tmp.321 :fmt;
+        symbol [ mValues %tmp.324 179 52 59 ];
+        %tmp.324 = getv ? :mValues;
+        symbol [ Complications %tmp.325 179 60 73 ];
+        %tmp.325 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_BODY_BATTERY %tmp.326 179 74 104 ];
+        %tmp.326 = getv %tmp.325 :COMPLICATION_TYPE_BODY_BATTERY;
+        %tmp.327 = agetv %tmp.324 %tmp.326;
+        %tmp.328 = invoke %tmp.321 %tmp.322(%tmp.327);
+        invoke %tmp.313 %tmp.314(%tmp.315, %tmp.316, %tmp.319, %tmp.320, %tmp.328);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 180 8 ]
+        %tmp.329 = self;
+        symbol [ drawStat %tmp.330 180 8 16 ];
+        %tmp.330 = getv function %tmp.329 :drawStat;
+        %tmp.331 = lgetv %dc;
+        symbol [ dc %tmp.331 180 17 19 ];
+        %tmp.332 = lgetv %lx.17;
+        symbol [ lx %tmp.332 180 21 23 ];
+        %tmp.333 = lgetv %h.2;
+        symbol [ h %tmp.333 180 25 26 ];
+        %tmp.334 = 0.805;
+        %tmp.335 = mul %tmp.333 %tmp.334;
+        %tmp.336 = "STEPS";
+        %tmp.337 = self;
+        symbol [ fmt %tmp.338 180 45 48 ];
+        %tmp.338 = getv function %tmp.337 :fmt;
+        %tmp.339 = self;
+        symbol [ steps %tmp.340 180 49 54 ];
+        %tmp.340 = getv function %tmp.339 :steps;
+        %tmp.341 = invoke %tmp.339 %tmp.340();
+        %tmp.342 = invoke %tmp.337 %tmp.338(%tmp.341);
+        invoke %tmp.329 %tmp.330(%tmp.331, %tmp.332, %tmp.335, %tmp.336, %tmp.342);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 181 8 ]
+        %tmp.343 = self;
+        symbol [ drawStat %tmp.344 181 8 16 ];
+        %tmp.344 = getv function %tmp.343 :drawStat;
+        %tmp.345 = lgetv %dc;
+        symbol [ dc %tmp.345 181 17 19 ];
+        %tmp.346 = lgetv %rx.18;
+        symbol [ rx %tmp.346 181 21 23 ];
+        %tmp.347 = lgetv %h.2;
+        symbol [ h %tmp.347 181 25 26 ];
+        %tmp.348 = 0.805;
+        %tmp.349 = mul %tmp.347 %tmp.348;
+        %tmp.350 = "BATT";
+        %tmp.351 = lgetv %battery.19;
+        symbol [ battery %tmp.351 181 44 51 ];
+        symbol [ format %tmp.352 181 52 58 ];
+        %tmp.352 = getv function %tmp.351 :format;
+        %tmp.353 = "%d";
+        %tmp.354 = invoke %tmp.351 %tmp.352(%tmp.353);
+        %tmp.355 = "%";
+        %tmp.356 = add %tmp.354 %tmp.355;
+        invoke %tmp.343 %tmp.344(%tmp.345, %tmp.346, %tmp.349, %tmp.350, %tmp.356);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 184 8 ]
+        %tmp.357 = self;
+        symbol [ drawSliders %tmp.358 184 8 19 ];
+        %tmp.358 = getv function %tmp.357 :drawSliders;
+        %tmp.359 = lgetv %dc;
+        symbol [ dc %tmp.359 184 20 22 ];
+        %tmp.360 = lgetv %w.1;
+        symbol [ w %tmp.360 184 24 25 ];
+        %tmp.361 = lgetv %h.2;
+        symbol [ h %tmp.361 184 27 28 ];
+        %tmp.362 = lgetv %battery.19;
+        symbol [ battery %tmp.362 184 30 37 ];
+        invoke %tmp.357 %tmp.358(%tmp.359, %tmp.360, %tmp.361, %tmp.362);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_113_26_185_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 187; @symbol_functiondef = [drawSliders,187,13,24]; @symbol_param<0> = [dc,187,25,27]; @symbol_param<1> = [w,187,29,30]; @symbol_param<2> = [h,187,32,33]; @symbol_param<3> = [battery,187,35,42]; ]
+    function drawSliders(dc, w, h, battery) {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 188 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %cx.1 = local;
+        symbol [ cx %cx.1 188 12 14 ];
+        %tmp.1 = lgetv %w;
+        symbol [ w %tmp.1 188 17 18 ];
+        %tmp.2 = 2;
+        %tmp.3 = div %tmp.1 %tmp.2;
+        lputv %cx.1 %tmp.3;
+        symbol [ cx %cx.1 188 12 14 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 189 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %cy.2 = local;
+        symbol [ cy %cy.2 189 12 14 ];
+        %tmp.4 = lgetv %h;
+        symbol [ h %tmp.4 189 17 18 ];
+        %tmp.5 = 2;
+        %tmp.6 = div %tmp.4 %tmp.5;
+        lputv %cy.2 %tmp.6;
+        symbol [ cy %cy.2 189 12 14 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 190 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %r.3 = local;
+        symbol [ r %r.3 190 12 13 ];
+        %tmp.7 = lgetv %w;
+        symbol [ w %tmp.7 190 16 17 ];
+        %tmp.8 = 2;
+        %tmp.9 = div %tmp.7 %tmp.8;
+        %tmp.10 = 10;
+        %tmp.11 = sub %tmp.9 %tmp.10;
+        lputv %r.3 %tmp.11;
+        symbol [ r %r.3 190 12 13 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 191 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %span.4 = local;
+        symbol [ span %span.4 191 12 16 ];
+        %tmp.12 = 100;
+        lputv %span.4 %tmp.12;
+        symbol [ span %span.4 191 12 16 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 192 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_192_8_192_59_if_stmt:
+        %tmp.13 = lgetv %dc;
+        symbol [ dc %tmp.13 192 12 14 ];
+        %tmp.15 = const :setAntiAlias;
+        symbol [ setAntiAlias %tmp.15 192 20 32 const ];
+        %tmp.16 = canhazplz %tmp.13 %tmp.15;
+        bf %tmp.16 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_192_8_192_59_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_192_8_192_59_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_192_34_192_59_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 192 36 ]
+        %tmp.17 = lgetv %dc;
+        symbol [ dc %tmp.17 192 36 38 ];
+        %tmp.18 = as %tmp.17 { (interface { var setAntiAlias; }) };
+        symbol [ setAntiAlias %tmp.19 192 39 51 ];
+        %tmp.19 = getv function %tmp.18 :setAntiAlias;
+        %tmp.20 = true;
+        invoke %tmp.18 %tmp.19(%tmp.20);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_192_34_192_59_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_192_8_192_59_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_192_8_192_59_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 193 8 ]
+        %tmp.21 = lgetv %dc;
+        symbol [ dc %tmp.21 193 8 10 ];
+        symbol [ setPenWidth %tmp.22 193 11 22 ];
+        %tmp.22 = getv function %tmp.21 :setPenWidth;
+        %tmp.23 = 8;
+        invoke %tmp.21 %tmp.22(%tmp.23);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 196 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %stepFrac.5 = local;
+        symbol [ stepFrac %stepFrac.5 196 12 20 ];
+        %tmp.24 = 0.0;
+        lputv %stepFrac.5 %tmp.24;
+        symbol [ stepFrac %stepFrac.5 196 12 20 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 197 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %info.6 = local;
+        symbol [ info %info.6 197 12 16 ];
+        symbol [ ActivityMonitor %tmp.25 197 19 34 ];
+        %tmp.25 = getm $.Toybox.ActivityMonitor;
+        symbol [ getInfo %tmp.26 197 35 42 ];
+        %tmp.26 = getv function %tmp.25 :getInfo;
+        %tmp.27 = invoke %tmp.25 %tmp.26();
+        lputv %info.6 %tmp.27;
+        symbol [ info %info.6 197 12 16 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 198 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_8_200_8_if_stmt:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_12_198_91_begin:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_12_198_67_begin:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_12_198_42_begin:
+        %tmp.28 = lgetv %info.6;
+        symbol [ info %tmp.28 198 12 16 ];
+        %tmp.29 = null;
+        %tmp.30 = ne %tmp.28 %tmp.29;
+        bf %tmp.30 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_8_200_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_28_198_42_true:
+        %tmp.31 = lgetv %info.6;
+        symbol [ info %tmp.31 198 28 32 ];
+        %tmp.32 = as %tmp.31 { (!Null) };
+        symbol [ steps %tmp.33 198 33 38 ];
+        %tmp.33 = getv %tmp.32 :steps;
+        %tmp.34 = null;
+        %tmp.35 = ne %tmp.33 %tmp.34;
+        push %tmp.35;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_28_198_42_end:
+        %tmp.36 = phi [%tmp.30 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_12_198_42_begin] [%tmp.35 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_28_198_42_true] [%tmp.36 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_28_198_42_end];
+        bf %tmp.36 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_8_200_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_50_198_67_true:
+        %tmp.37 = lgetv %info.6;
+        symbol [ info %tmp.37 198 50 54 ];
+        %tmp.38 = as %tmp.37 { (!Null) };
+        symbol [ stepGoal %tmp.39 198 55 63 ];
+        %tmp.39 = getv %tmp.38 :stepGoal;
+        %tmp.40 = null;
+        %tmp.41 = ne %tmp.39 %tmp.40;
+        push %tmp.41;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_50_198_67_end:
+        %tmp.42 = phi [%tmp.36 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_12_198_67_begin] [%tmp.41 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_50_198_67_true] [%tmp.42 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_50_198_67_end];
+        bf %tmp.42 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_8_200_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_75_198_91_true:
+        %tmp.43 = lgetv %info.6;
+        symbol [ info %tmp.43 198 75 79 ];
+        %tmp.44 = as %tmp.43 { (!Null) };
+        symbol [ stepGoal %tmp.45 198 80 88 ];
+        %tmp.45 = getv %tmp.44 :stepGoal;
+        %tmp.46 = 0;
+        %tmp.47 = gt %tmp.45 %tmp.46;
+        push %tmp.47;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_75_198_91_end:
+        %tmp.48 = phi [%tmp.42 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_12_198_91_begin] [%tmp.47 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_75_198_91_true] [%tmp.48 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_75_198_91_end];
+        bf %tmp.48 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_8_200_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_8_200_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_94_200_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 199 12 ]
+        %tmp.49 = lgetv %info.6;
+        symbol [ info %tmp.49 199 23 27 ];
+        %tmp.50 = as %tmp.49 { (!Null) };
+        symbol [ steps %tmp.51 199 28 33 ];
+        %tmp.51 = getv %tmp.50 :steps;
+        symbol [ toFloat %tmp.52 199 34 41 ];
+        %tmp.52 = getv function %tmp.51 :toFloat;
+        %tmp.53 = invoke %tmp.51 %tmp.52();
+        %tmp.54 = lgetv %info.6;
+        symbol [ info %tmp.54 199 46 50 ];
+        %tmp.55 = as %tmp.54 { (!Null) };
+        symbol [ stepGoal %tmp.56 199 51 59 ];
+        %tmp.56 = getv %tmp.55 :stepGoal;
+        %tmp.57 = div %tmp.53 %tmp.56;
+        lputv %stepFrac.5 %tmp.57;
+        symbol [ stepFrac %stepFrac.5 199 12 20 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_94_200_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_8_200_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_198_8_200_8_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 201 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_201_8_201_46_if_stmt:
+        %tmp.58 = lgetv %stepFrac.5;
+        symbol [ stepFrac %tmp.58 201 12 20 ];
+        %tmp.59 = 1.0;
+        %tmp.60 = gt %tmp.58 %tmp.59;
+        bf %tmp.60 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_201_8_201_46_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_201_8_201_46_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_201_28_201_46_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 201 30 ]
+        %tmp.61 = 1.0;
+        lputv %stepFrac.5 %tmp.61;
+        symbol [ stepFrac %stepFrac.5 201 30 38 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_201_28_201_46_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_201_8_201_46_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_201_8_201_46_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 202 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %topStart.7 = local;
+        symbol [ topStart %topStart.7 202 12 20 ];
+        %tmp.62 = 90;
+        %tmp.63 = lgetv %span.4;
+        symbol [ span %tmp.63 202 28 32 ];
+        %tmp.64 = 2;
+        %tmp.65 = div %tmp.63 %tmp.64;
+        %tmp.66 = add %tmp.62 %tmp.65;
+        lputv %topStart.7 %tmp.66;
+        symbol [ topStart %topStart.7 202 12 20 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 203 8 ]
+        %tmp.67 = lgetv %dc;
+        symbol [ dc %tmp.67 203 8 10 ];
+        symbol [ setColor %tmp.68 203 11 19 ];
+        %tmp.68 = getv function %tmp.67 :setColor;
+        %tmp.69 = 0x262626;
+        symbol [ Graphics %tmp.70 203 30 38 ];
+        %tmp.70 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.71 203 39 56 ];
+        %tmp.71 = getv %tmp.70 :COLOR_TRANSPARENT;
+        invoke %tmp.67 %tmp.68(%tmp.69, %tmp.71);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 204 8 ]
+        %tmp.72 = lgetv %dc;
+        symbol [ dc %tmp.72 204 8 10 ];
+        symbol [ drawArc %tmp.73 204 11 18 ];
+        %tmp.73 = getv function %tmp.72 :drawArc;
+        %tmp.74 = lgetv %cx.1;
+        symbol [ cx %tmp.74 204 19 21 ];
+        %tmp.75 = lgetv %cy.2;
+        symbol [ cy %tmp.75 204 23 25 ];
+        %tmp.76 = lgetv %r.3;
+        symbol [ r %tmp.76 204 27 28 ];
+        symbol [ Graphics %tmp.77 204 30 38 ];
+        %tmp.77 = getm $.Toybox.Graphics;
+        symbol [ ARC_CLOCKWISE %tmp.78 204 39 52 ];
+        %tmp.78 = getv %tmp.77 :ARC_CLOCKWISE;
+        %tmp.79 = lgetv %topStart.7;
+        symbol [ topStart %tmp.79 204 54 62 ];
+        %tmp.80 = lgetv %topStart.7;
+        symbol [ topStart %tmp.80 204 64 72 ];
+        %tmp.81 = lgetv %span.4;
+        symbol [ span %tmp.81 204 75 79 ];
+        %tmp.82 = sub %tmp.80 %tmp.81;
+        invoke %tmp.72 %tmp.73(%tmp.74, %tmp.75, %tmp.76, %tmp.78, %tmp.79, %tmp.82);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 205 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %stepDeg.8 = local;
+        symbol [ stepDeg %stepDeg.8 205 12 19 ];
+        %tmp.83 = lgetv %span.4;
+        symbol [ span %tmp.83 205 23 27 ];
+        %tmp.84 = lgetv %stepFrac.5;
+        symbol [ stepFrac %tmp.84 205 30 38 ];
+        %tmp.85 = mul %tmp.83 %tmp.84;
+        symbol [ toNumber %tmp.86 205 40 48 ];
+        %tmp.86 = getv function %tmp.85 :toNumber;
+        %tmp.87 = invoke %tmp.85 %tmp.86();
+        lputv %stepDeg.8 %tmp.87;
+        symbol [ stepDeg %stepDeg.8 205 12 19 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 206 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_206_8_209_8_if_stmt:
+        %tmp.88 = lgetv %stepDeg.8;
+        symbol [ stepDeg %tmp.88 206 12 19 ];
+        %tmp.89 = 1;
+        %tmp.90 = gte %tmp.88 %tmp.89;
+        bf %tmp.90 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_206_8_209_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_206_8_209_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_206_26_209_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 207 12 ]
+        %tmp.91 = lgetv %dc;
+        symbol [ dc %tmp.91 207 12 14 ];
+        symbol [ setColor %tmp.92 207 15 23 ];
+        %tmp.92 = getv function %tmp.91 :setColor;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_begin:
+        %tmp.93 = lgetv %stepFrac.5;
+        symbol [ stepFrac %tmp.93 207 24 32 ];
+        %tmp.94 = 1.0;
+        %tmp.95 = gte %tmp.93 %tmp.94;
+        bf %tmp.95 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_else_false;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_true:
+        symbol [ ACCENT %tmp.97 207 42 48 ];
+        %tmp.97 = getv ? :ACCENT;
+        push %tmp.97;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_else_false:
+        %tmp.98 = 0x3FA9F5;
+        push %tmp.98;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_end:
+        %tmp.99 = phi [%tmp.95 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_begin] [%tmp.97 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_true] [%tmp.98 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_else_false] [%tmp.99 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_207_24_207_51_end];
+        symbol [ Graphics %tmp.100 207 61 69 ];
+        %tmp.100 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.101 207 70 87 ];
+        %tmp.101 = getv %tmp.100 :COLOR_TRANSPARENT;
+        invoke %tmp.91 %tmp.92(%tmp.99, %tmp.101);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 208 12 ]
+        %tmp.102 = lgetv %dc;
+        symbol [ dc %tmp.102 208 12 14 ];
+        symbol [ drawArc %tmp.103 208 15 22 ];
+        %tmp.103 = getv function %tmp.102 :drawArc;
+        %tmp.104 = lgetv %cx.1;
+        symbol [ cx %tmp.104 208 23 25 ];
+        %tmp.105 = lgetv %cy.2;
+        symbol [ cy %tmp.105 208 27 29 ];
+        %tmp.106 = lgetv %r.3;
+        symbol [ r %tmp.106 208 31 32 ];
+        symbol [ Graphics %tmp.107 208 34 42 ];
+        %tmp.107 = getm $.Toybox.Graphics;
+        symbol [ ARC_CLOCKWISE %tmp.108 208 43 56 ];
+        %tmp.108 = getv %tmp.107 :ARC_CLOCKWISE;
+        %tmp.109 = lgetv %topStart.7;
+        symbol [ topStart %tmp.109 208 58 66 ];
+        %tmp.110 = lgetv %topStart.7;
+        symbol [ topStart %tmp.110 208 68 76 ];
+        %tmp.111 = lgetv %stepDeg.8;
+        symbol [ stepDeg %tmp.111 208 79 86 ];
+        %tmp.112 = sub %tmp.110 %tmp.111;
+        invoke %tmp.102 %tmp.103(%tmp.104, %tmp.105, %tmp.106, %tmp.108, %tmp.109, %tmp.112);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_206_26_209_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_206_8_209_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_206_8_209_8_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 212 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %batFrac.9 = local;
+        symbol [ batFrac %batFrac.9 212 12 19 ];
+        %tmp.113 = lgetv %battery;
+        symbol [ battery %tmp.113 212 22 29 ];
+        %tmp.114 = 100.0;
+        %tmp.115 = div %tmp.113 %tmp.114;
+        lputv %batFrac.9 %tmp.115;
+        symbol [ batFrac %batFrac.9 212 12 19 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 213 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_213_8_213_44_if_stmt:
+        %tmp.116 = lgetv %batFrac.9;
+        symbol [ batFrac %tmp.116 213 12 19 ];
+        %tmp.117 = 1.0;
+        %tmp.118 = gt %tmp.116 %tmp.117;
+        bf %tmp.118 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_213_8_213_44_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_213_8_213_44_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_213_27_213_44_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 213 29 ]
+        %tmp.119 = 1.0;
+        lputv %batFrac.9 %tmp.119;
+        symbol [ batFrac %batFrac.9 213 29 36 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_213_27_213_44_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_213_8_213_44_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_213_8_213_44_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 214 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %botStart.10 = local;
+        symbol [ botStart %botStart.10 214 12 20 ];
+        %tmp.120 = 270;
+        %tmp.121 = lgetv %span.4;
+        symbol [ span %tmp.121 214 29 33 ];
+        %tmp.122 = 2;
+        %tmp.123 = div %tmp.121 %tmp.122;
+        %tmp.124 = sub %tmp.120 %tmp.123;
+        lputv %botStart.10 %tmp.124;
+        symbol [ botStart %botStart.10 214 12 20 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 215 8 ]
+        %tmp.125 = lgetv %dc;
+        symbol [ dc %tmp.125 215 8 10 ];
+        symbol [ setColor %tmp.126 215 11 19 ];
+        %tmp.126 = getv function %tmp.125 :setColor;
+        %tmp.127 = 0x262626;
+        symbol [ Graphics %tmp.128 215 30 38 ];
+        %tmp.128 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.129 215 39 56 ];
+        %tmp.129 = getv %tmp.128 :COLOR_TRANSPARENT;
+        invoke %tmp.125 %tmp.126(%tmp.127, %tmp.129);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 216 8 ]
+        %tmp.130 = lgetv %dc;
+        symbol [ dc %tmp.130 216 8 10 ];
+        symbol [ drawArc %tmp.131 216 11 18 ];
+        %tmp.131 = getv function %tmp.130 :drawArc;
+        %tmp.132 = lgetv %cx.1;
+        symbol [ cx %tmp.132 216 19 21 ];
+        %tmp.133 = lgetv %cy.2;
+        symbol [ cy %tmp.133 216 23 25 ];
+        %tmp.134 = lgetv %r.3;
+        symbol [ r %tmp.134 216 27 28 ];
+        symbol [ Graphics %tmp.135 216 30 38 ];
+        %tmp.135 = getm $.Toybox.Graphics;
+        symbol [ ARC_COUNTER_CLOCKWISE %tmp.136 216 39 60 ];
+        %tmp.136 = getv %tmp.135 :ARC_COUNTER_CLOCKWISE;
+        %tmp.137 = lgetv %botStart.10;
+        symbol [ botStart %tmp.137 216 62 70 ];
+        %tmp.138 = lgetv %botStart.10;
+        symbol [ botStart %tmp.138 216 72 80 ];
+        %tmp.139 = lgetv %span.4;
+        symbol [ span %tmp.139 216 83 87 ];
+        %tmp.140 = add %tmp.138 %tmp.139;
+        invoke %tmp.130 %tmp.131(%tmp.132, %tmp.133, %tmp.134, %tmp.136, %tmp.137, %tmp.140);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 217 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop" ]
+        %batDeg.11 = local;
+        symbol [ batDeg %batDeg.11 217 12 18 ];
+        %tmp.141 = lgetv %span.4;
+        symbol [ span %tmp.141 217 22 26 ];
+        %tmp.142 = lgetv %batFrac.9;
+        symbol [ batFrac %tmp.142 217 29 36 ];
+        %tmp.143 = mul %tmp.141 %tmp.142;
+        symbol [ toNumber %tmp.144 217 38 46 ];
+        %tmp.144 = getv function %tmp.143 :toNumber;
+        %tmp.145 = invoke %tmp.143 %tmp.144();
+        lputv %batDeg.11 %tmp.145;
+        symbol [ batDeg %batDeg.11 217 12 18 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 218 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_8_224_8_if_stmt:
+        %tmp.146 = lgetv %batDeg.11;
+        symbol [ batDeg %tmp.146 218 12 18 ];
+        %tmp.147 = 1;
+        %tmp.148 = gte %tmp.146 %tmp.147;
+        bf %tmp.148 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_8_224_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_8_224_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_25_224_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 219 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_25_224_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_25_224_8_stop" ]
+        %col.12 = local;
+        symbol [ col %col.12 219 16 19 ];
+        %tmp.149 = 0x4CD964;
+        lputv %col.12 %tmp.149;
+        symbol [ col %col.12 219 16 19 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 220 12 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_220_12_221_54_if_stmt:
+        %tmp.150 = lgetv %battery;
+        symbol [ battery %tmp.150 220 16 23 ];
+        %tmp.151 = 20;
+        %tmp.152 = lte %tmp.150 %tmp.151;
+        bf %tmp.152 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_220_12_221_54_if_false;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_220_12_221_54_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_220_31_220_49_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 220 33 ]
+        %tmp.153 = 0xFF453A;
+        lputv %col.12 %tmp.153;
+        symbol [ col %col.12 220 33 36 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_220_31_220_49_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_220_12_221_54_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_220_12_221_54_if_false:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 221 17 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_221_17_221_54_if_stmt:
+        %tmp.154 = lgetv %battery;
+        symbol [ battery %tmp.154 221 21 28 ];
+        %tmp.155 = 40;
+        %tmp.156 = lte %tmp.154 %tmp.155;
+        bf %tmp.156 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_221_17_221_54_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_221_17_221_54_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_221_36_221_54_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 221 38 ]
+        %tmp.157 = 0xFF9F0A;
+        lputv %col.12 %tmp.157;
+        symbol [ col %col.12 221 38 41 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_221_36_221_54_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_221_17_221_54_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_221_17_221_54_if_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_220_12_221_54_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 222 12 ]
+        %tmp.158 = lgetv %dc;
+        symbol [ dc %tmp.158 222 12 14 ];
+        symbol [ setColor %tmp.159 222 15 23 ];
+        %tmp.159 = getv function %tmp.158 :setColor;
+        %tmp.160 = lgetv %col.12;
+        symbol [ col %tmp.160 222 24 27 ];
+        symbol [ Graphics %tmp.161 222 29 37 ];
+        %tmp.161 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.162 222 38 55 ];
+        %tmp.162 = getv %tmp.161 :COLOR_TRANSPARENT;
+        invoke %tmp.158 %tmp.159(%tmp.160, %tmp.162);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 223 12 ]
+        %tmp.163 = lgetv %dc;
+        symbol [ dc %tmp.163 223 12 14 ];
+        symbol [ drawArc %tmp.164 223 15 22 ];
+        %tmp.164 = getv function %tmp.163 :drawArc;
+        %tmp.165 = lgetv %cx.1;
+        symbol [ cx %tmp.165 223 23 25 ];
+        %tmp.166 = lgetv %cy.2;
+        symbol [ cy %tmp.166 223 27 29 ];
+        %tmp.167 = lgetv %r.3;
+        symbol [ r %tmp.167 223 31 32 ];
+        symbol [ Graphics %tmp.168 223 34 42 ];
+        %tmp.168 = getm $.Toybox.Graphics;
+        symbol [ ARC_COUNTER_CLOCKWISE %tmp.169 223 43 64 ];
+        %tmp.169 = getv %tmp.168 :ARC_COUNTER_CLOCKWISE;
+        %tmp.170 = lgetv %botStart.10;
+        symbol [ botStart %tmp.170 223 66 74 ];
+        %tmp.171 = lgetv %botStart.10;
+        symbol [ botStart %tmp.171 223 76 84 ];
+        %tmp.172 = lgetv %batDeg.11;
+        symbol [ batDeg %tmp.172 223 87 93 ];
+        %tmp.173 = add %tmp.171 %tmp.172;
+        invoke %tmp.163 %tmp.164(%tmp.165, %tmp.166, %tmp.167, %tmp.169, %tmp.170, %tmp.173);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_25_224_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_8_224_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_218_8_224_8_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 225 8 ]
+        %tmp.174 = lgetv %dc;
+        symbol [ dc %tmp.174 225 8 10 ];
+        symbol [ setPenWidth %tmp.175 225 11 22 ];
+        %tmp.175 = getv function %tmp.174 :setPenWidth;
+        %tmp.176 = 1;
+        invoke %tmp.174 %tmp.175(%tmp.176);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_187_44_226_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 228; @symbol_functiondef = [drawStat,228,13,21]; @symbol_param<0> = [dc,228,22,24]; @symbol_param<1> = [x,228,26,27]; @symbol_param<2> = [y,228,29,30]; @symbol_param<3> = [label,228,32,37]; @symbol_param<4> = [value,228,39,44]; ]
+    function drawStat(dc, x, y, label, value) {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_228_46_234_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 229 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_228_46_234_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_228_46_234_4_stop" ]
+        %center.1 = local;
+        symbol [ center %center.1 229 12 18 ];
+        symbol [ Graphics %tmp.1 229 21 29 ];
+        %tmp.1 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.2 229 30 49 ];
+        %tmp.2 = getv %tmp.1 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.3 229 52 60 ];
+        %tmp.3 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.4 229 61 81 ];
+        %tmp.4 = getv %tmp.3 :TEXT_JUSTIFY_VCENTER;
+        %tmp.5 = bitor %tmp.2 %tmp.4;
+        lputv %center.1 %tmp.5;
+        symbol [ center %center.1 229 12 18 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 230 8 ]
+        %tmp.6 = lgetv %dc;
+        symbol [ dc %tmp.6 230 8 10 ];
+        symbol [ setColor %tmp.7 230 11 19 ];
+        %tmp.7 = getv function %tmp.6 :setColor;
+        symbol [ DIM %tmp.9 230 20 23 ];
+        %tmp.9 = getv ? :DIM;
+        symbol [ Graphics %tmp.10 230 25 33 ];
+        %tmp.10 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.11 230 34 51 ];
+        %tmp.11 = getv %tmp.10 :COLOR_TRANSPARENT;
+        invoke %tmp.6 %tmp.7(%tmp.9, %tmp.11);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 231 8 ]
+        %tmp.12 = lgetv %dc;
+        symbol [ dc %tmp.12 231 8 10 ];
+        symbol [ drawText %tmp.13 231 11 19 ];
+        %tmp.13 = getv function %tmp.12 :drawText;
+        %tmp.14 = lgetv %x;
+        symbol [ x %tmp.14 231 20 21 ];
+        %tmp.15 = lgetv %y;
+        symbol [ y %tmp.15 231 23 24 ];
+        symbol [ Graphics %tmp.16 231 26 34 ];
+        %tmp.16 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.17 231 35 45 ];
+        %tmp.17 = getv %tmp.16 :FONT_XTINY;
+        %tmp.18 = lgetv %label;
+        symbol [ label %tmp.18 231 47 52 ];
+        %tmp.19 = lgetv %center.1;
+        symbol [ center %tmp.19 231 54 60 ];
+        invoke %tmp.12 %tmp.13(%tmp.14, %tmp.15, %tmp.17, %tmp.18, %tmp.19);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 232 8 ]
+        %tmp.20 = lgetv %dc;
+        symbol [ dc %tmp.20 232 8 10 ];
+        symbol [ setColor %tmp.21 232 11 19 ];
+        %tmp.21 = getv function %tmp.20 :setColor;
+        symbol [ Graphics %tmp.22 232 20 28 ];
+        %tmp.22 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.23 232 29 40 ];
+        %tmp.23 = getv %tmp.22 :COLOR_WHITE;
+        symbol [ Graphics %tmp.24 232 42 50 ];
+        %tmp.24 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.25 232 51 68 ];
+        %tmp.25 = getv %tmp.24 :COLOR_TRANSPARENT;
+        invoke %tmp.20 %tmp.21(%tmp.23, %tmp.25);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 233 8 ]
+        %tmp.26 = lgetv %dc;
+        symbol [ dc %tmp.26 233 8 10 ];
+        symbol [ drawText %tmp.27 233 11 19 ];
+        %tmp.27 = getv function %tmp.26 :drawText;
+        %tmp.28 = lgetv %x;
+        symbol [ x %tmp.28 233 20 21 ];
+        %tmp.29 = lgetv %y;
+        symbol [ y %tmp.29 233 23 24 ];
+        %tmp.30 = lgetv %dc;
+        symbol [ dc %tmp.30 233 27 29 ];
+        symbol [ getHeight %tmp.31 233 30 39 ];
+        %tmp.31 = getv function %tmp.30 :getHeight;
+        %tmp.32 = invoke %tmp.30 %tmp.31();
+        %tmp.33 = 0.055;
+        %tmp.34 = mul %tmp.32 %tmp.33;
+        %tmp.35 = add %tmp.29 %tmp.34;
+        symbol [ Graphics %tmp.36 233 51 59 ];
+        %tmp.36 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.37 233 60 70 ];
+        %tmp.37 = getv %tmp.36 :FONT_SMALL;
+        %tmp.38 = lgetv %value;
+        symbol [ value %tmp.38 233 72 77 ];
+        %tmp.39 = lgetv %center.1;
+        symbol [ center %tmp.39 233 79 85 ];
+        invoke %tmp.26 %tmp.27(%tmp.28, %tmp.35, %tmp.37, %tmp.38, %tmp.39);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_228_46_234_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 237; @symbol_functiondef = [drawLowPower,237,13,25]; @symbol_param<0> = [dc,237,26,28]; @symbol_param<1> = [w,237,30,31]; @symbol_param<2> = [h,237,33,34]; @symbol_param<3> = [clock,237,36,41]; ]
+    function drawLowPower(dc, w, h, clock) {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_237_43_245_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 238 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_237_43_245_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_237_43_245_4_stop" ]
+        %center.1 = local;
+        symbol [ center %center.1 238 12 18 ];
+        symbol [ Graphics %tmp.1 238 21 29 ];
+        %tmp.1 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.2 238 30 49 ];
+        %tmp.2 = getv %tmp.1 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.3 238 52 60 ];
+        %tmp.3 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.4 238 61 81 ];
+        %tmp.4 = getv %tmp.3 :TEXT_JUSTIFY_VCENTER;
+        %tmp.5 = bitor %tmp.2 %tmp.4;
+        lputv %center.1 %tmp.5;
+        symbol [ center %center.1 238 12 18 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 239 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_237_43_245_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_237_43_245_4_stop" ]
+        %shift.2 = local;
+        symbol [ shift %shift.2 239 12 17 ];
+        %tmp.6 = lgetv %clock;
+        symbol [ clock %tmp.6 239 22 27 ];
+        symbol [ min %tmp.7 239 28 31 ];
+        %tmp.7 = getv %tmp.6 :min;
+        %tmp.8 = 5;
+        %tmp.9 = mod %tmp.7 %tmp.8;
+        %tmp.10 = 2;
+        %tmp.11 = sub %tmp.9 %tmp.10;
+        %tmp.12 = 4;
+        %tmp.13 = mul %tmp.11 %tmp.12;
+        lputv %shift.2 %tmp.13;
+        symbol [ shift %shift.2 239 12 17 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 240 8 ]
+        %tmp.14 = lgetv %dc;
+        symbol [ dc %tmp.14 240 8 10 ];
+        symbol [ setColor %tmp.15 240 11 19 ];
+        %tmp.15 = getv function %tmp.14 :setColor;
+        symbol [ LOWPWR %tmp.17 240 20 26 ];
+        %tmp.17 = getv ? :LOWPWR;
+        symbol [ Graphics %tmp.18 240 28 36 ];
+        %tmp.18 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.19 240 37 54 ];
+        %tmp.19 = getv %tmp.18 :COLOR_TRANSPARENT;
+        invoke %tmp.14 %tmp.15(%tmp.17, %tmp.19);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 241 8 ]
+        %tmp.20 = lgetv %dc;
+        symbol [ dc %tmp.20 241 8 10 ];
+        symbol [ drawText %tmp.21 241 11 19 ];
+        %tmp.21 = getv function %tmp.20 :drawText;
+        %tmp.22 = lgetv %w;
+        symbol [ w %tmp.22 241 20 21 ];
+        %tmp.23 = 2;
+        %tmp.24 = div %tmp.22 %tmp.23;
+        %tmp.25 = lgetv %shift.2;
+        symbol [ shift %tmp.25 241 28 33 ];
+        %tmp.26 = add %tmp.24 %tmp.25;
+        %tmp.27 = lgetv %h;
+        symbol [ h %tmp.27 241 35 36 ];
+        %tmp.28 = 0.42;
+        %tmp.29 = mul %tmp.27 %tmp.28;
+        %tmp.30 = lgetv %shift.2;
+        symbol [ shift %tmp.30 241 46 51 ];
+        %tmp.31 = add %tmp.29 %tmp.30;
+        symbol [ Graphics %tmp.32 241 53 61 ];
+        %tmp.32 = getm $.Toybox.Graphics;
+        symbol [ FONT_NUMBER_MEDIUM %tmp.33 241 62 80 ];
+        %tmp.33 = getv %tmp.32 :FONT_NUMBER_MEDIUM;
+        %tmp.34 = self;
+        symbol [ timeStr %tmp.35 241 82 89 ];
+        %tmp.35 = getv function %tmp.34 :timeStr;
+        %tmp.36 = lgetv %clock;
+        symbol [ clock %tmp.36 241 90 95 ];
+        %tmp.37 = invoke %tmp.34 %tmp.35(%tmp.36);
+        %tmp.38 = lgetv %center.1;
+        symbol [ center %tmp.38 241 98 104 ];
+        invoke %tmp.20 %tmp.21(%tmp.26, %tmp.31, %tmp.33, %tmp.37, %tmp.38);
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 242 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_242_8_244_8_if_stmt:
+        symbol [ mHrvValue %tmp.40 242 12 21 ];
+        %tmp.40 = getv ? :mHrvValue;
+        %tmp.41 = null;
+        %tmp.42 = ne %tmp.40 %tmp.41;
+        bf %tmp.42 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_242_8_244_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_242_8_244_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_242_31_244_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 243 12 ]
+        %tmp.43 = lgetv %dc;
+        symbol [ dc %tmp.43 243 12 14 ];
+        symbol [ drawText %tmp.44 243 15 23 ];
+        %tmp.44 = getv function %tmp.43 :drawText;
+        %tmp.45 = lgetv %w;
+        symbol [ w %tmp.45 243 24 25 ];
+        %tmp.46 = 2;
+        %tmp.47 = div %tmp.45 %tmp.46;
+        %tmp.48 = lgetv %shift.2;
+        symbol [ shift %tmp.48 243 32 37 ];
+        %tmp.49 = add %tmp.47 %tmp.48;
+        %tmp.50 = lgetv %h;
+        symbol [ h %tmp.50 243 39 40 ];
+        %tmp.51 = 0.58;
+        %tmp.52 = mul %tmp.50 %tmp.51;
+        %tmp.53 = lgetv %shift.2;
+        symbol [ shift %tmp.53 243 50 55 ];
+        %tmp.54 = add %tmp.52 %tmp.53;
+        symbol [ Graphics %tmp.55 243 57 65 ];
+        %tmp.55 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.56 243 66 76 ];
+        %tmp.56 = getv %tmp.55 :FONT_XTINY;
+        %tmp.57 = "HRV ";
+        %tmp.58 = self;
+        symbol [ fmt %tmp.59 243 87 90 ];
+        %tmp.59 = getv function %tmp.58 :fmt;
+        symbol [ mHrvValue %tmp.61 243 91 100 ];
+        %tmp.61 = getv ? :mHrvValue;
+        %tmp.62 = as %tmp.61 { (!Null) };
+        %tmp.63 = invoke %tmp.58 %tmp.59(%tmp.62);
+        %tmp.64 = add %tmp.57 %tmp.63;
+        %tmp.65 = lgetv %center.1;
+        symbol [ center %tmp.65 243 103 109 ];
+        invoke %tmp.43 %tmp.44(%tmp.49, %tmp.54, %tmp.56, %tmp.64, %tmp.65);
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_242_31_244_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_242_8_244_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_242_8_244_8_if_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_237_43_245_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 247; @symbol_functiondef = [onEnterSleep,247,13,25]; ]
+    function onEnterSleep() {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_247_28_250_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 248 8 ]
+        %tmp.1 = true;
+        symbol [ mLowPower ? 248 8 17 ];
+        putv self :mLowPower %tmp.1;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 249 8 ]
+        symbol [ WatchUi %tmp.2 249 8 15 ];
+        %tmp.2 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.3 249 16 29 ];
+        %tmp.3 = getv function %tmp.2 :requestUpdate;
+        invoke %tmp.2 %tmp.3();
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_247_28_250_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 252; @symbol_functiondef = [onExitSleep,252,13,24]; ]
+    function onExitSleep() {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_252_27_256_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 253 8 ]
+        %tmp.1 = false;
+        symbol [ mLowPower ? 253 8 17 ];
+        putv self :mLowPower %tmp.1;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 254 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_254_8_254_41_if_stmt:
+        symbol [ mHrvId %tmp.3 254 12 18 ];
+        %tmp.3 = getv ? :mHrvId;
+        %tmp.4 = null;
+        %tmp.5 = eq %tmp.3 %tmp.4;
+        bf %tmp.5 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_254_8_254_41_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_254_8_254_41_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_254_28_254_41_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 254 30 ]
+        %tmp.6 = self;
+        symbol [ findHrv %tmp.7 254 30 37 ];
+        %tmp.7 = getv function %tmp.6 :findHrv;
+        invoke %tmp.6 %tmp.7();
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_254_28_254_41_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_254_8_254_41_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_254_8_254_41_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 255 8 ]
+        symbol [ WatchUi %tmp.8 255 8 15 ];
+        %tmp.8 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.9 255 16 29 ];
+        %tmp.9 = getv function %tmp.8 :requestUpdate;
+        invoke %tmp.8 %tmp.9();
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_252_27_256_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 260; @symbol_functiondef = [timeStr,260,13,20]; @symbol_param<0> = [clock,260,21,26]; ]
+    function timeStr(clock) {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_260_28_267_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 261 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_260_28_267_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_260_28_267_4_stop" ]
+        %hour.1 = local;
+        symbol [ hour %hour.1 261 12 16 ];
+        %tmp.1 = lgetv %clock;
+        symbol [ clock %tmp.1 261 19 24 ];
+        symbol [ hour %tmp.2 261 25 29 ];
+        %tmp.2 = getv %tmp.1 :hour;
+        lputv %hour.1 %tmp.2;
+        symbol [ hour %hour.1 261 12 16 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 262 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_262_8_265_8_if_stmt:
+        symbol [ System %tmp.3 262 13 19 ];
+        %tmp.3 = getm $.Toybox.System;
+        symbol [ getDeviceSettings %tmp.4 262 20 37 ];
+        %tmp.4 = getv function %tmp.3 :getDeviceSettings;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        symbol [ is24Hour %tmp.6 262 40 48 ];
+        %tmp.6 = getv %tmp.5 :is24Hour;
+        %tmp.7 = not %tmp.6;
+        bf %tmp.7 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_262_8_265_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_262_8_265_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_262_50_265_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 263 12 ]
+        %tmp.8 = lgetv %hour.1;
+        symbol [ hour %tmp.8 263 19 23 ];
+        %tmp.9 = 12;
+        %tmp.10 = mod %tmp.8 %tmp.9;
+        lputv %hour.1 %tmp.10;
+        symbol [ hour %hour.1 263 12 16 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 264 12 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_264_12_264_40_if_stmt:
+        %tmp.11 = lgetv %hour.1;
+        symbol [ hour %tmp.11 264 16 20 ];
+        %tmp.12 = 0;
+        %tmp.13 = eq %tmp.11 %tmp.12;
+        bf %tmp.13 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_264_12_264_40_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_264_12_264_40_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_264_27_264_40_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 264 29 ]
+        %tmp.14 = 12;
+        lputv %hour.1 %tmp.14;
+        symbol [ hour %hour.1 264 29 33 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_264_27_264_40_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_264_12_264_40_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_264_12_264_40_if_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_262_50_265_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_262_8_265_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_262_8_265_8_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 266 8 ]
+        %tmp.15 = lgetv %hour.1;
+        symbol [ hour %tmp.15 266 15 19 ];
+        symbol [ format %tmp.16 266 20 26 ];
+        %tmp.16 = getv function %tmp.15 :format;
+        %tmp.17 = "%02d";
+        %tmp.18 = invoke %tmp.15 %tmp.16(%tmp.17);
+        %tmp.19 = ":";
+        %tmp.20 = add %tmp.18 %tmp.19;
+        %tmp.21 = lgetv %clock;
+        symbol [ clock %tmp.21 266 43 48 ];
+        symbol [ min %tmp.22 266 49 52 ];
+        %tmp.22 = getv %tmp.21 :min;
+        symbol [ format %tmp.23 266 53 59 ];
+        %tmp.23 = getv function %tmp.22 :format;
+        %tmp.24 = "%02d";
+        %tmp.25 = invoke %tmp.22 %tmp.23(%tmp.24);
+        %tmp.26 = add %tmp.20 %tmp.25;
+        ret %tmp.26;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_260_28_267_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 269; @symbol_functiondef = [heartRate,269,13,22]; ]
+    function heartRate() {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_269_25_275_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 270 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_269_25_275_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_269_25_275_4_stop" ]
+        %info.1 = local;
+        symbol [ info %info.1 270 12 16 ];
+        symbol [ Activity %tmp.1 270 19 27 ];
+        %tmp.1 = getm $.Toybox.Activity;
+        symbol [ getActivityInfo %tmp.2 270 28 43 ];
+        %tmp.2 = getv function %tmp.1 :getActivityInfo;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %info.1 %tmp.3;
+        symbol [ info %info.1 270 12 16 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 271 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_8_273_8_if_stmt:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_12_271_53_begin:
+        %tmp.4 = lgetv %info.1;
+        symbol [ info %tmp.4 271 12 16 ];
+        %tmp.5 = null;
+        %tmp.6 = ne %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_8_273_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_28_271_53_true:
+        %tmp.7 = lgetv %info.1;
+        symbol [ info %tmp.7 271 28 32 ];
+        %tmp.8 = as %tmp.7 { (!Null) };
+        symbol [ currentHeartRate %tmp.9 271 33 49 ];
+        %tmp.9 = getv %tmp.8 :currentHeartRate;
+        %tmp.10 = null;
+        %tmp.11 = ne %tmp.9 %tmp.10;
+        push %tmp.11;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_28_271_53_end:
+        %tmp.12 = phi [%tmp.6 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_12_271_53_begin] [%tmp.11 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_28_271_53_true] [%tmp.12 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_28_271_53_end];
+        bf %tmp.12 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_8_273_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_8_273_8_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_59_273_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 272 12 ]
+        %tmp.13 = lgetv %info.1;
+        symbol [ info %tmp.13 272 19 23 ];
+        %tmp.14 = as %tmp.13 { (!Null) };
+        symbol [ currentHeartRate %tmp.15 272 24 40 ];
+        %tmp.15 = getv %tmp.14 :currentHeartRate;
+        ret %tmp.15;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_59_273_8_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_8_273_8_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_271_8_273_8_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 274 8 ]
+        symbol [ mValues %tmp.17 274 15 22 ];
+        %tmp.17 = getv ? :mValues;
+        symbol [ Complications %tmp.18 274 23 36 ];
+        %tmp.18 = getm $.Toybox.Complications;
+        symbol [ COMPLICATION_TYPE_HEART_RATE %tmp.19 274 37 65 ];
+        %tmp.19 = getv %tmp.18 :COMPLICATION_TYPE_HEART_RATE;
+        %tmp.20 = agetv %tmp.17 %tmp.19;
+        ret %tmp.20;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_269_25_275_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 277; @symbol_functiondef = [steps,277,13,18]; ]
+    function steps() {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_277_21_280_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 278 8 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_277_21_280_4_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_277_21_280_4_stop" ]
+        %info.1 = local;
+        symbol [ info %info.1 278 12 16 ];
+        symbol [ ActivityMonitor %tmp.1 278 19 34 ];
+        %tmp.1 = getm $.Toybox.ActivityMonitor;
+        symbol [ getInfo %tmp.2 278 35 42 ];
+        %tmp.2 = getv function %tmp.1 :getInfo;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %info.1 %tmp.3;
+        symbol [ info %info.1 278 12 16 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 279 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_begin:
+        %tmp.4 = lgetv %info.1;
+        symbol [ info %tmp.4 279 16 20 ];
+        %tmp.5 = null;
+        %tmp.6 = ne %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_else_false;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_true:
+        %tmp.7 = lgetv %info.1;
+        symbol [ info %tmp.7 279 32 36 ];
+        %tmp.8 = as %tmp.7 { (!Null) };
+        symbol [ steps %tmp.9 279 37 42 ];
+        %tmp.9 = getv %tmp.8 :steps;
+        push %tmp.9;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_else_false:
+        %tmp.10 = null;
+        push %tmp.10;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_end:
+        %tmp.11 = phi [%tmp.6 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_begin] [%tmp.9 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_true] [%tmp.10 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_else_false] [%tmp.11 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_279_15_279_45_end];
+        ret %tmp.11;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_277_21_280_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 282; @symbol_functiondef = [weatherStr,282,13,23]; ]
+    function weatherStr() {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_282_26_295_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 283 8 ]
+        try @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_beginTry @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_endTry @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_catch @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_finally;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_beginTry:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_12_292_8_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 284 12 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_12_292_8_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_12_292_8_stop" ]
+        %cc.1 = local;
+        symbol [ cc %cc.1 284 16 18 ];
+        symbol [ Weather %tmp.1 284 21 28 ];
+        %tmp.1 = getm $.Toybox.Weather;
+        symbol [ getCurrentConditions %tmp.2 284 29 49 ];
+        %tmp.2 = getv function %tmp.1 :getCurrentConditions;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %cc.1 %tmp.3;
+        symbol [ cc %cc.1 284 16 18 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 285 12 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_12_291_12_if_stmt:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_16_285_48_begin:
+        %tmp.4 = lgetv %cc.1;
+        symbol [ cc %tmp.4 285 16 18 ];
+        %tmp.5 = null;
+        %tmp.6 = ne %tmp.4 %tmp.5;
+        bf %tmp.6 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_12_291_12_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_30_285_48_true:
+        %tmp.7 = lgetv %cc.1;
+        symbol [ cc %tmp.7 285 30 32 ];
+        %tmp.8 = as %tmp.7 { (!Null) };
+        symbol [ temperature %tmp.9 285 33 44 ];
+        %tmp.9 = getv %tmp.8 :temperature;
+        %tmp.10 = null;
+        %tmp.11 = ne %tmp.9 %tmp.10;
+        push %tmp.11;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_30_285_48_end:
+        %tmp.12 = phi [%tmp.6 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_16_285_48_begin] [%tmp.11 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_30_285_48_true] [%tmp.12 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_30_285_48_end];
+        bf %tmp.12 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_12_291_12_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_12_291_12_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_54_291_12_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 286 16 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_54_291_12_start" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_54_291_12_stop" ]
+        %t.2 = local;
+        symbol [ t %t.2 286 20 21 ];
+        %tmp.13 = lgetv %cc.1;
+        symbol [ cc %tmp.13 286 24 26 ];
+        %tmp.14 = as %tmp.13 { (!Null) };
+        symbol [ temperature %tmp.15 286 27 38 ];
+        %tmp.15 = getv %tmp.14 :temperature;
+        lputv %t.2 %tmp.15;
+        symbol [ t %t.2 286 20 21 ];
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 287 16 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_287_16_289_16_if_stmt:
+        symbol [ System %tmp.16 287 20 26 ];
+        %tmp.16 = getm $.Toybox.System;
+        symbol [ getDeviceSettings %tmp.17 287 27 44 ];
+        %tmp.17 = getv function %tmp.16 :getDeviceSettings;
+        %tmp.18 = invoke %tmp.16 %tmp.17();
+        symbol [ temperatureUnits %tmp.19 287 47 63 ];
+        %tmp.19 = getv %tmp.18 :temperatureUnits;
+        symbol [ System %tmp.20 287 67 73 ];
+        %tmp.20 = getm $.Toybox.System;
+        symbol [ UNIT_STATUTE %tmp.21 287 74 86 ];
+        %tmp.21 = getv %tmp.20 :UNIT_STATUTE;
+        %tmp.22 = eq %tmp.19 %tmp.21;
+        bf %tmp.22 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_287_16_289_16_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_287_16_289_16_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_287_88_289_16_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 288 20 ]
+        %tmp.23 = lgetv %t.2;
+        symbol [ t %tmp.23 288 24 25 ];
+        %tmp.24 = 9;
+        %tmp.25 = mul %tmp.23 %tmp.24;
+        %tmp.26 = 5;
+        %tmp.27 = div %tmp.25 %tmp.26;
+        %tmp.28 = 32;
+        %tmp.29 = add %tmp.27 %tmp.28;
+        lputv %t.2 %tmp.29;
+        symbol [ t %t.2 288 20 21 ];
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_287_88_289_16_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_287_16_289_16_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_287_16_289_16_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 290 16 ]
+        %tmp.30 = lgetv %t.2;
+        symbol [ t %tmp.30 290 23 24 ];
+        symbol [ format %tmp.31 290 25 31 ];
+        %tmp.31 = getv function %tmp.30 :format;
+        %tmp.32 = "%d";
+        %tmp.33 = invoke %tmp.30 %tmp.31(%tmp.32);
+        %tmp.34 = "°";
+        %tmp.35 = add %tmp.33 %tmp.34;
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_finally;
+        ret %tmp.35;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_54_291_12_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_12_291_12_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_285_12_291_12_if_end:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_12_292_8_stop:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_endTry:
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_finally;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_catch:
+        %tmp.36 = exception;
+        push %tmp.36;
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 292 10 ]
+        [ "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_catch" "_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_292_10_293_8_end" ]
+        %e.3 = local;
+        symbol [ e %e.3 292 17 18 ];
+        %tmp.37 = dup %tmp.36;
+        lputv %e.3 %tmp.37;
+        symbol [ e %e.3 292 17 18 ];
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_finally;
+        pop;
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_292_10_293_8_end:
+        try @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_catch @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_292_10_293_8_end @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_292_10_293_8_end @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_finally;
+        jsr @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_finally;
+        throw %tmp.36;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_finally:
+        jsrret;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_283_8_293_8_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 294 8 ]
+        %tmp.38 = null;
+        ret %tmp.38;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_282_26_295_4_stop:
+    }
+    [ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 297; @symbol_functiondef = [fmt,297,13,16]; @symbol_param<0> = [v,297,17,18]; ]
+    function fmt(v) {
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_297_20_301_4_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 298 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_298_8_298_38_if_stmt:
+        %tmp.1 = lgetv %v;
+        symbol [ v %tmp.1 298 12 13 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bf %tmp.3 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_298_8_298_38_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_298_8_298_38_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_298_23_298_38_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 298 25 ]
+        %tmp.4 = "--";
+        ret %tmp.4;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_298_23_298_38_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_298_8_298_38_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_298_8_298_38_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 299 8 ]
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_8_299_80_if_stmt:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_12_299_47_begin:
+        %tmp.5 = lgetv %v;
+        symbol [ v %tmp.5 299 12 13 ];
+        symbol [ Float %tmp.7 299 25 30 ];
+        %tmp.7 = getv ? :Float;
+        %tmp.8 = isa %tmp.5 %tmp.7;
+        bt %tmp.8 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_8_299_80_if_true;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_34_299_47_false:
+        %tmp.9 = lgetv %v;
+        symbol [ v %tmp.9 299 34 35 ];
+        %tmp.10 = as %tmp.9 { (!Float) };
+        symbol [ Double %tmp.12 299 47 53 ];
+        %tmp.12 = getv ? :Double;
+        %tmp.13 = isa %tmp.10 %tmp.12;
+        push %tmp.13;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_34_299_47_end:
+        %tmp.14 = phi [%tmp.8 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_12_299_47_begin] [%tmp.13 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_34_299_47_false] [%tmp.14 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_34_299_47_end];
+        bf %tmp.14 @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_8_299_80_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_8_299_80_if_true:
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_55_299_80_start:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 299 57 ]
+        %tmp.15 = lgetv %v;
+        symbol [ v %tmp.15 299 64 65 ];
+        %tmp.16 = as %tmp.15 { (Float || Double) };
+        symbol [ format %tmp.17 299 66 72 ];
+        %tmp.17 = getv function %tmp.16 :format;
+        %tmp.18 = "%d";
+        %tmp.19 = invoke %tmp.16 %tmp.17(%tmp.18);
+        ret %tmp.19;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_55_299_80_stop:
+        goto @_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_8_299_80_if_end;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_299_8_299_80_if_end:
+[ "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc" 300 8 ]
+        %tmp.20 = lgetv %v;
+        symbol [ v %tmp.20 300 15 16 ];
+        symbol [ toString %tmp.21 300 17 25 ];
+        %tmp.21 = getv function %tmp.20 :toString;
+        %tmp.22 = invoke %tmp.20 %tmp.21();
+        ret %tmp.22;
+_Users_hamma_Dev_Garmin_HrvFace_source_HrvFaceView_mc_297_20_301_4_stop:
+    }
+}
+[ @file = "/Users/hamma/Dev/Garmin/HrvFace/source/HrvFaceView.mc"; @line = 1; ]
+<init> {
+}
