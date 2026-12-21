@@ -56,6 +56,9 @@ class HammaView extends WatchUi.WatchFace {
         :evening => [0xFFAA00, 0x9C6800],   // amber
         :sleep   => [0xFF0000, 0x9C0000]    // red
     };
+    // [progress, track] for the rim arcs, except during sleep hours (red like the rest)
+    const STEPS_COLORS   = [0x3FA9F5, 0x26679A];   // blue
+    const BATTERY_COLORS = [0x3DDC84, 0x258650];   // green
     const CX = 227;
     const CY = 227;
     const RIM = 214;           // radius of the two rim arcs
@@ -92,7 +95,9 @@ class HammaView extends WatchUi.WatchFace {
 
     var mLowPower = false;
     var mColor = 0xFFAA00;     // values, time, rim progress: set by setColors()
-    var mDim   = 0x9C6800;     // labels, icons, dividers, rim track
+    var mDim   = 0x9C6800;     // labels, icons, dividers
+    var mStepsColors as Array<Number> = [0, 0];      // [progress, track]
+    var mBatteryColors as Array<Number> = [0, 0];
 
     var mTimeFont;
     var mValueFont;
@@ -209,7 +214,7 @@ class HammaView extends WatchUi.WatchFace {
         if (info != null && info.steps != null && info.stepGoal != null && info.stepGoal > 0) {
             stepFrac = info.steps.toFloat() / info.stepGoal;
         }
-        drawRimArc(dc, 130, -80, stepFrac);
+        drawRimArc(dc, 130, -80, stepFrac, mStepsColors);
         drawFootprints(dc, CX, 50);
         text(dc, CX, 84, mValueFont, fmt(steps()));
 
@@ -256,11 +261,12 @@ class HammaView extends WatchUi.WatchFace {
         drawBatteryIcon(dc, left, 402, battery);
         dc.drawText(left + 37, 402, mMidFont, batStr,
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
-        drawRimArc(dc, 235, 70, battery / 100.0);
+        drawRimArc(dc, 235, 70, battery / 100.0, mBatteryColors);
     }
 
     // White by day, amber after sunset, red between bedtime and wake time (from the Garmin
-    // user profile). Always-on mode uses half brightness to stay under Garmin's 10% limit.
+    // user profile); the rim arcs are blue and green except then. Always-on mode uses half
+    // brightness to stay under Garmin's 10% limit.
     function setColors(clock) {
         var bed = null;
         var wake = null;
@@ -273,12 +279,16 @@ class HammaView extends WatchUi.WatchFace {
         var phase = sunPhase(now, mValues[Complications.COMPLICATION_TYPE_SUNRISE],
             mValues[Complications.COMPLICATION_TYPE_SUNSET], bed, wake);
         var colors = PHASE_COLORS[phase] as Array<Number>;
-        mColor = colors[0];
-        mDim = colors[1];
-        if (mLowPower) {
-            mColor = (mColor >> 1) & 0x7F7F7F;
-            mDim = (mDim >> 1) & 0x7F7F7F;
-        }
+        var steps = (phase == :sleep ? colors : STEPS_COLORS) as Array<Number>;
+        var battery = (phase == :sleep ? colors : BATTERY_COLORS) as Array<Number>;
+        mColor = lit(colors[0]);
+        mDim = lit(colors[1]);
+        mStepsColors = [lit(steps[0]), lit(steps[1])];
+        mBatteryColors = [lit(battery[0]), lit(battery[1])];
+    }
+
+    function lit(color as Number) as Number {
+        return mLowPower ? (color >> 1) & 0x7F7F7F : color;
     }
 
     // Yesterday, today (boxed) and tomorrow: day number over weekday
@@ -302,15 +312,15 @@ class HammaView extends WatchUi.WatchFace {
 
     // Arc along the rim: a thin track over the whole sweep, thick up to frac, then a ring marker.
     // sweep < 0 runs clockwise. Degrees: 0 = 3 o'clock, counter-clockwise positive.
-    function drawRimArc(dc, start, sweep, frac) {
+    function drawRimArc(dc, start, sweep, frac, colors as Array<Number>) {
         if (frac < 0.0) { frac = 0.0; }
         if (frac > 1.0) { frac = 1.0; }
         var dir = sweep < 0 ? Graphics.ARC_CLOCKWISE : Graphics.ARC_COUNTER_CLOCKWISE;
         var end = start + sweep * frac;
-        dc.setColor(mDim, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(colors[1], Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(3);
         dc.drawArc(CX, CY, RIM, dir, start, start + sweep);
-        dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(colors[0], Graphics.COLOR_TRANSPARENT);
         if ((end - start).abs() >= 1) {
             dc.setPenWidth(7);
             dc.drawArc(CX, CY, RIM, dir, start, end);

@@ -7,7 +7,8 @@ A custom watch face showing steps (with a goal arc), floors, a 3-day date strip,
 week number, time with seconds, date, heart rate, HRV, VO2 Max (running) and battery (with a rim arc).
 
 Its colour follows the sun: white from sunrise to sunset, amber after sunset, and red between the
-bedtime and wake time set in your Garmin user profile. With the wrist down (always-on display) the
+bedtime and wake time set in your Garmin user profile. The steps arc (top) is blue and the battery
+arc (bottom) green, except during those sleep hours, when they turn red too. With the wrist down (always-on display) the
 whole face stays visible at half brightness, without seconds, to stay under Garmin's AMOLED limit.
 
 Garmin doesn't let watch faces read its HRV Status, so the face measures HRV itself: every 30 minutes
