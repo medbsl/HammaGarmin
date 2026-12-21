@@ -46,11 +46,11 @@ class HammaView extends WatchUi.WatchFace {
                     "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
     // Native Garmin complications this face reads
-    var mNative = [
+    var mNative as Array<Complications.Type> = [
         Complications.COMPLICATION_TYPE_HEART_RATE,
         Complications.COMPLICATION_TYPE_VO2MAX_RUN
     ];
-    var mValues = {};          // native type -> latest value
+    var mValues as Dictionary<Complications.Type, Complications.Value or Null> = {};   // native type -> latest value
 
     // HRV comes from a third-party (Connect IQ) complication, e.g. Wellness Companion
     var mHrvId = null;
@@ -288,7 +288,7 @@ class HammaView extends WatchUi.WatchFace {
         dc.fillCircle(m[0], m[1], 3);
     }
 
-    function rimPoint(deg) {
+    function rimPoint(deg) as Array<Numeric> {
         var a = Math.toRadians(deg);
         return [CX + RIM * Math.cos(a), CY - RIM * Math.sin(a)];
     }
