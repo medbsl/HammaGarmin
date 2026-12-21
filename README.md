@@ -71,7 +71,8 @@ background run every 5 minutes at most), then at every :00 and :30. A failed rea
 
 To see what each measurement did, create an empty file in `GARMIN/APPS/LOGS` on the watch, named
 after the `.prg` you copied (`HAMMAGARMIN.TXT` for `HammaGarmin.prg`). Each attempt adds
-`08:30 measuring, next at 09:00`, then a result like `08:30 31 beats, HRV 42`. `HRV null` means too few clean
+`08:30 measuring, next at 09:00`, then a result like `08:30 24 beats [3, 4, 5, 4, 4, 4], HRV 42`
+(the numbers in brackets are the beats in each 4-second part of the measurement). `HRV null` means too few clean
 heartbeats came through; a `measuring` line with no result after it means the watch sent no heartbeat
 data at all. (The simulator never sends this data, so this can only be checked on the watch.)
 
@@ -91,3 +92,7 @@ edit `tools/make_fonts.py` and run:
 pip install Pillow
 python3 tools/make_fonts.py tools/fonts/RussoOne-Regular.ttf resources/fonts
 ```
+
+## License
+MIT, see [`LICENSE`](LICENSE). The Russo One font keeps its own SIL Open Font License
+(`resources/fonts/OFL.txt`).
