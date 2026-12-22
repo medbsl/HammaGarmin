@@ -131,7 +131,6 @@ function hrvUsesYesterdayOnlyUntilTodaySyncs(logger as Logger) as Boolean {
 (:test)
 function hrvCacheStaysVisibleThroughNextDay(logger as Logger) as Boolean {
     Application.Storage.deleteValue("hrvNight");    // a newer stored value would block the old dates below
-    Application.Storage.deleteValue("hrvRefreshUntil");
     var view = new HammaView();
     var app = Application.getApp() as HammaApp;
     var day = Gregorian.utcInfo(new Time.Moment(1735689600), Time.FORMAT_SHORT); // Jan 1
@@ -141,16 +140,13 @@ function hrvCacheStaysVisibleThroughNextDay(logger as Logger) as Boolean {
     var fallback = view.hrvDisplay(day);
     var expired = view.hrvDisplay(nextDay);
     var synced = cachedHrv("2025-01-01");
-    Application.Storage.setValue("hrvRefreshUntil", Time.now().value() + 300);
-    var pending = view.hrvDisplay(day);
     app.onBackgroundData(["2025-01-01", 47]);
-    app.onBackgroundData(["2024-12-31", 42]);  // partial response on manual refresh
+    app.onBackgroundData(["2024-12-31", 42]);  // a later answer with only yesterday's summary
     app.onBackgroundData(null);
     var current = view.hrvDisplay(day);
     Application.Storage.deleteValue("hrvNight");
     Test.assertEqual(fallback[0], "HRV -1D");
     Test.assertEqual(fallback[1], "42");
-    Test.assertEqual(pending[1], "...");     // a long press shows "..." until the result
     Test.assert(!expired[1].equals("42"));
     Test.assert(synced == null);   // a fallback must not suppress today's retries
     Test.assertEqual(current[0], "HRV");
@@ -202,39 +198,8 @@ function nextSlotWithoutARecentRunCanBeClose(logger as Logger) as Boolean {
 }
 
 (:test)
-function extraRunStartsRightAway(logger as Logger) as Boolean {
-    // holding HRV at 08:10, last run at 08:00
-    Test.assertEqual(secondsToExtraRun(10, 0, 10 * 60), 0);
-    Test.assertEqual(secondsToExtraRun(10, 0, null), 0);     // never measured
-    return true;
-}
-
-(:test)
-function extraRunWaitsFiveMinutesAfterTheLastRun(logger as Logger) as Boolean {
-    // holding HRV at 08:02, right after the 08:00 run: it runs at 08:05
-    Test.assertEqual(secondsToExtraRun(2, 0, 2 * 60), 3 * 60);
-    return true;
-}
-
-(:test)
-function extraRunCloseToASlotIsLeftToTheSlot(logger as Logger) as Boolean {
-    // 08:26: an extra run would push 08:30 out, so the 08:30 run is the new measurement
-    Test.assert(secondsToExtraRun(26, 0, 26 * 60) == null);
-    // 08:28, an extra run at 08:27: the next could only run at 08:32, past 08:30
-    Test.assert(secondsToExtraRun(28, 0, 60) == null);
-    return true;
-}
-
-(:test)
-function extraRunSixMinutesBeforeASlotStillRuns(logger as Logger) as Boolean {
-    // 08:24: 08:30 is still 6 minutes after it
-    Test.assertEqual(secondsToExtraRun(24, 0, 24 * 60), 0);
-    return true;
-}
-
-(:test)
-function holdOnHrvRefreshes(logger as Logger) as Boolean {
-    Test.assert(new HammaView().holdAt(227, 330) == :hrv);
+function holdOnHrvDoesNothing(logger as Logger) as Boolean {
+    Test.assert(new HammaView().holdAt(227, 330) == null);
     return true;
 }
 

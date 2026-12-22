@@ -79,16 +79,16 @@ This is different from the developer key used to sign the watch face.
    `bin/HammaGarmin.SET`. **Keep this file private.** It contains the key in readable form.
 4. Reconnect the watch and copy `HammaGarmin.SET` to `GARMIN/APPS/SETTINGS/`.
    If your installed .prg has another filename, rename the .SET to match its base name.
-5. Disconnect, sync the watch in Garmin Connect, then touch and hold **HRV** to refresh.
-   Compare the number with **HRV Status → Last Night Avg**. Repeat steps 2–5 when the key expires.
+5. Disconnect and sync the watch in Garmin Connect. Within half an hour the field shows the number from
+   **HRV Status → Last Night Avg**. Repeat steps 2–5 when the key expires.
 
-Hamma checks at startup and every half hour until it has today's overnight average. A long press
-requests a fresh copy and shows `...` while waiting. Garmin requires five minutes between background
-runs. A failed refresh keeps the last result. Until today's overnight average has synced, the field
-shows yesterday's, labelled `HRV -1D`, or `--` if there is none. It shows `KEY` if no key is configured.
+Hamma never measures HRV itself: it shows Garmin's overnight average. It checks at startup and at
+every :00 and :30 until today's average has synced, then stops for the day. A failed check keeps the
+last result. Until today's average has synced, the field shows yesterday's, labelled `HRV -1D`,
+or `--` if there is none. It shows `KEY` if no key is configured.
 
 If the field stays blank after syncing, check the .SET filename and key expiry. For diagnostics,
-create an empty `GARMIN/APPS/LOGS/HAMMAGARMIN.TXT` on the watch and refresh HRV.
+create an empty `GARMIN/APPS/LOGS/HAMMAGARMIN.TXT` on the watch and wait for the next :00 or :30.
 Hamma logs request failures by stage and response code without logging credentials.
 
 ## Using the face

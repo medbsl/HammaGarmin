@@ -77,14 +77,12 @@ class HammaView extends WatchUi.WatchFace {
     var mValues as Dictionary<Complications.Type, Complications.Value or Null> = {};   // native type -> latest value
 
     // Touch-and-hold areas: [left, top, right, bottom, Garmin screen to open].
-    // :hrv refreshes the overnight average from Garmin Connect.
     const HOLD_AREAS = [
         [167,  28, 287, 100, Complications.COMPLICATION_TYPE_STEPS],
         [ 50, 112, 144, 176, Complications.COMPLICATION_TYPE_FLOORS_CLIMBED],
         [145, 112, 309, 176, Complications.COMPLICATION_TYPE_CALENDAR_EVENTS],
         [310, 112, 410, 176, Complications.COMPLICATION_TYPE_CURRENT_WEATHER],
         [ 60, 290, 171, 366, Complications.COMPLICATION_TYPE_HEART_RATE],
-        [172, 290, 282, 366, :hrv],
         [283, 290, 394, 366, Complications.COMPLICATION_TYPE_VO2MAX_RUN],
         [140, 380, 314, 425, Complications.COMPLICATION_TYPE_BATTERY]
     ];
@@ -128,12 +126,12 @@ class HammaView extends WatchUi.WatchFace {
         }
     }
 
-    // What a touch-and-hold at x, y does: :hrv to refresh HRV, the complication to open, or null
+    // The complication to open for a touch-and-hold at x, y, or null
     function holdAt(x, y) {
         for (var i = 0; i < HOLD_AREAS.size(); i++) {
             var a = HOLD_AREAS[i];
             if (x >= a[0] && x <= a[2] && y >= a[1] && y <= a[3]) {
-                return (a[4] == :hrv) ? :hrv : new Complications.Id(a[4]);
+                return new Complications.Id(a[4]);
             }
         }
         return null;
@@ -430,7 +428,6 @@ class HammaView extends WatchUi.WatchFace {
     }
 
     function hrvDisplay(today) as Array<String> {
-        if (refreshingHrv()) { return ["HRV", "..."]; }
         var entry = Application.Storage.getValue("hrvNight");
         if (entry instanceof Array) {
             if (hrvDate(today).equals(entry[0])) { return ["HRV", fmt(entry[1])]; }

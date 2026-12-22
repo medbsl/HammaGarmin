@@ -49,27 +49,12 @@ function cachedHrv(date as String) as Number or Null {
     return entry instanceof Array && date.equals(entry[0]) ? entry[1] : null;
 }
 
-(:background)
-function refreshingHrv() as Boolean {
-    var due = Application.Storage.getValue("hrvRefreshUntil");
-    return due instanceof Number && Time.now().value() < due;
-}
-
 // Seconds from mm:ss to the next :00 or :30 that is at least minWait seconds away
 // (Garmin needs 5 minutes between background runs).
 (:background)
 function secondsToNextSlot(min as Number, sec as Number, minWait as Number) as Number {
     var wait = 30 * 60 - ((min % 30) * 60 + sec);
     return wait < minWait ? wait + 30 * 60 : wait;
-}
-
-// Seconds from mm:ss until an extra HRV run (touch and hold) can start: 5 minutes after the last
-// run (sinceLast seconds ago, null if none). Null when the next :00/:30 run would then be less
-// than 5 minutes away: that run refreshes HRV, so no :00/:30 run is ever skipped.
-(:background)
-function secondsToExtraRun(min as Number, sec as Number, sinceLast as Number or Null) as Number or Null {
-    var wait = (sinceLast != null && sinceLast < 5 * 60) ? 5 * 60 - sinceLast : 0;
-    return secondsToNextSlot(min, sec, 0) - wait < 5 * 60 ? null : wait;
 }
 
 // Books the next HRV run at the next :00 or :30 at least minWait seconds away.
@@ -103,7 +88,7 @@ class HammaHrvService extends System.ServiceDelegate {
 
         var day = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         mDate = hrvDate(day);
-        if (cachedHrv(mDate) != null && !refreshingHrv()) {
+        if (cachedHrv(mDate) != null) {
             Background.exit(null);
             return;
         }
