@@ -83,18 +83,29 @@ This is different from the developer key used to sign the watch face.
    **HRV Status → Last Night Avg**. Repeat steps 2–5 when the key expires. If the field shows `KEY`
    after you copy a new .prg, copy the .SET again.
 
-Hamma never measures HRV itself: it shows Garmin's overnight average. It checks at startup and at
-every :00 and :30 until today's average has synced, then stops for the day. A failed check keeps the
-last result. Until today's average has synced, the field shows yesterday's, labelled `HRV -1D`,
-or `--` if there is none. It shows `KEY` if no key is configured.
+Hamma never measures HRV itself: it shows Garmin's overnight average, so the number changes once a day.
+It checks at startup and at every :00 and :30 until today's average has synced, then stops asking
+for the day. The watch downloads it through Garmin Connect on your phone, so keep the phone nearby.
+A failed check keeps the last result.
 
-If the field stays blank after syncing, check the .SET filename and key expiry. For diagnostics,
+| The field shows | Meaning |
+|---|---|
+| a number | last night's average |
+| `HRV -1D` and a number | yesterday's average; today's hasn't synced yet |
+| `--` | no average for today or yesterday yet |
+| `KEY` | no key on the watch: copy the .SET (step 4) |
+
+If the field stays at `--` after syncing, check the .SET filename and the key's expiry date. For details,
 create an empty `GARMIN/APPS/LOGS/HAMMAGARMIN.TXT` on the watch and wait for the next :00 or :30.
-Hamma logs request failures by stage and response code without logging credentials.
+Hamma writes a line only when something fails, and never logs the key:
+- `HRV token request failed: 401`: Garmin refused the key (wrong or expired). Make a new one.
+- `HRV summary unavailable: 200`: Garmin answered, but has no average for last night yet.
+- A negative code, e.g. `-104`: the watch couldn't reach the phone.
 
 ## Using the face
 Touch and hold an item on the face to open its Garmin screen: steps, floors, the date strip (calendar),
-weather, heart rate, VO2 Max and battery. A plain tap does nothing: Garmin only passes touch-and-hold to watch faces.
+weather, heart rate, VO2 Max and battery. Holding HRV does nothing: Garmin doesn't let watch faces open
+HRV Status. A plain tap does nothing either: Garmin only passes touch-and-hold to watch faces.
 
 ## Font
 The font is Russo One (SIL Open Font License, see `resources/fonts/OFL.txt`). To change font sizes,
