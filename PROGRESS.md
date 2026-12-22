@@ -1,47 +1,38 @@
 # Hamma watch face progress
 
-Updated 2026-12-21 · Forerunner 970 (`fr970`) · Connect IQ SDK 9.3.1
+Updated 2026-12-22 · Forerunner 970 (`fr970`) · Connect IQ SDK 9.3.1
 
 ## Resume here
 
-**Next step — verify HRV on the physical watch.** The owner wants the centre field to match
-**HRV Status → Last Night Avg** in milliseconds. The implementation is on `main` in
-[`51effac`](https://github.com/medbsl/HammaGarmin/commit/51effac13d01617f6b3de77339e5b4192eef6c32).
-Live Garmin authentication, sync and the on-watch comparison are still unverified.
+**Next step — the owner puts a Garmin Connect Personal API key on the watch, then we check HRV there.**
+No key exists on this Mac (no `bin/HammaGarmin.SET`), so the watch can't fetch HRV yet. The face
+shows `KEY` until it has one. The centre field should match **HRV Status → Last Night Avg** in ms.
 
-1. Follow the [USB installation](README.md#copy-it-to-the-watch) and [HRV setup](README.md#hrv).
-   Use `bin/HammaGarmin.prg`. The copy at the repository root predates the HRV change.
-2. Have the owner enter their personal key locally through [Setup HRV.command](tools/Setup%20HRV.command).
-   The generated `bin/HammaGarmin.SET` contains the readable key. Keep it off Git and out of chat.
-3. After a night with HRV data, sync Garmin Connect, hold **HRV** on Hamma and allow for the
-   five-minute background limit. Compare the number with **Last Night Avg** for the same day.
-4. If the field stays at `--`, check the settings filename, key expiry and sync first. For a fresh
-   diagnostic log, create `GARMIN/APPS/LOGS/HAMMAGARMIN.TXT` on the watch, then refresh again.
-   Record the failing stage and response code here. The two local `HAMMAGARMIN.TXT` files
-   relate to the previous build.
+1. Copy `bin/HammaGarmin.prg` to `GARMIN/APPS` ([USB installation](README.md#copy-it-to-the-watch)).
+2. The owner creates a key and runs [Setup HRV.command](tools/Setup%20HRV.command) ([HRV setup](README.md#hrv)).
+   That writes `bin/HammaGarmin.SET`, which holds the key in readable form. Keep it out of Git and chat.
+3. Copy `HammaGarmin.SET` to `GARMIN/APPS/SETTINGS`, sync the watch, then hold **HRV**.
+4. If the field stays at `--`, create `GARMIN/APPS/LOGS/HAMMAGARMIN.TXT`, hold HRV again and read the
+   log: it names the failing stage (token or summary) and the response code.
 
 ## What changed
 
-- The original 24-second wrist samples often failed and could leave an old value on screen.
-  The new face uses Garmin’s synced overnight summary exclusively. It ignores the old `hrv`
-  cache, Wellness Companion, the seven-day average and the five-minute high.
-- The [Connect IQ complications API](https://developer.garmin.com/connect-iq/api-docs/Toybox/Complications.html)
-  has no native HRV Status field. [HammaHrv.mc](source/HammaHrv.mc) exchanges the personal key
-  for a token and reads `hrvSummaries[].lastNightAvg` for today’s local `calendarDate` from the
-  [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/swagger-docs/).
-- [HammaApp.mc](source/HammaApp.mc) schedules retries on the hour and half hour. Once today's
-  result is cached in `hrvNight`, only a long press requests another fetch that day.
-  [HammaView.mc](source/HammaView.mc) shows `...` during a manual refresh and `--` when
-  today's value is missing. A failed refresh keeps today's valid result until local midnight.
+- The 24-second wrist measurement was dropped. The watch log at 11:10–13:00 on 2026-12-21
+  showed 0 heartbeat intervals on every run, so it never produced a value.
+- [HammaHrv.mc](source/HammaHrv.mc) uses Garmin's [Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)
+  (launched October 2026). It sends a POST to `/personalapitoken-service/personal-api/personal-api-key/token` with
+  `Authorization: ApiKey <key>`. The reply is the raw token as plain text. Then it sends a GET to
+  `/hrv-service/hrv/daily/{yesterday}/{today}` with `Bearer <token>` and reads `hrvSummaries[].lastNightAvg`.
+  The URLs and headers match Garmin's [Python client](https://github.com/garmin/connect-personal-api-python).
+  The field names `calendarDate` and `lastNightAvg` are not confirmed by any public doc.
+- The face shows `KEY` when no key is set. It shows yesterday's average as `HRV -1D` until today's
+  syncs. A long press shows `...` until the refresh result arrives.
+- [HammaApp.mc](source/HammaApp.mc) fetches at every :00 and :30 until today's value is cached.
+  After that, only a long press fetches again.
 
-## Verification at 51effac
+## Verification on 2026-12-22
 
-- Signed release build succeeded. See the [build and test commands](README.md#build).
-  All 30 [simulator tests](source/HammaTests.mc) passed. On this Mac, `monkeydo` exited
-  with code 1 even when the summary reported `PASSED (passed=30, failed=0, errors=0)`.
-- The Mac setup helper produced an SDK-compatible settings file with a dummy key.
-  A local server verified both request paths and authorization headers. The simulator rejected
-  the local HTTP response and did not complete the HTTPS test. Sample responses supplied
-  directly to the callbacks produced 47 ms for last night with a 53 ms weekly average.
-- The previous in-progress wrist measurement changes are backed up locally in
-  `bin/claude-before-hrv-status.patch` against `2a22655`. The backup is outside Git.
+- All 32 [simulator tests](source/HammaTests.mc) pass. The release build has no warnings.
+- In the simulator the face showed `KEY` with no key, and `HRV -1D` / `42` with yesterday's value
+  stored. Both fit between the heart and VO2 icons.
+- Not yet verified: a real token exchange and HRV fetch. The simulator can't do it without a key.

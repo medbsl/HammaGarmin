@@ -81,12 +81,12 @@ function sunPhaseWithoutSleepTimesHasNoSleep(logger as Logger) as Boolean {
 }
 
 (:test)
-function hrvIgnoresOldSpotMeasurement(logger as Logger) as Boolean {
+function hrvShowsMissingKeyInsteadOfOldSpotMeasurement(logger as Logger) as Boolean {
     Application.Storage.setValue("hrv", 63);
     var view = new HammaView();
-    var text = view.hrvText(Gregorian.info(Time.now(), Time.FORMAT_SHORT));
+    var display = view.hrvDisplay(Gregorian.info(Time.now(), Time.FORMAT_SHORT));
     Application.Storage.deleteValue("hrv");
-    Test.assertEqual(text, "--");
+    Test.assertEqual(display[1], "KEY");
     return true;
 }
 
@@ -112,18 +112,54 @@ function hrvNeedsAValidOvernightAverage(logger as Logger) as Boolean {
 }
 
 (:test)
-function hrvKeepsTodaysAverageUntilMidnight(logger as Logger) as Boolean {
+function hrvUsesYesterdayOnlyUntilTodaySyncs(logger as Logger) as Boolean {
+    var today = "2026-12-21";
+    var yesterday = "2026-12-20";
+    var rows = [{"calendarDate" => yesterday, "lastNightAvg" => 42}];
+    var data = {"hrvSummaries" => rows};
+    var reading = hrvReading(data, today, yesterday);
+    Test.assertEqual(reading[0], yesterday);
+    Test.assertEqual(reading[1], 42);
+    rows.add({"calendarDate" => today, "lastNightAvg" => 47});
+    reading = hrvReading(data, today, yesterday);
+    Test.assertEqual(reading[0], today);
+    Test.assertEqual(reading[1], 47);
+    Test.assert(hrvReading(data, "2026-12-23", "2026-12-22") == null);
+    return true;
+}
+
+(:test)
+function hrvCacheStaysVisibleThroughNextDay(logger as Logger) as Boolean {
     var view = new HammaView();
     var app = Application.getApp() as HammaApp;
-    var today = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-    var tomorrow = Gregorian.info(Time.today().add(new Time.Duration(36 * 3600)), Time.FORMAT_SHORT);
-    app.onBackgroundData([hrvDate(today), 47]);
-    app.onBackgroundData(null);    // failed refresh
-    var text = view.hrvText(today);
-    var next = view.hrvText(tomorrow);
+    var day = Gregorian.utcInfo(new Time.Moment(1735689600), Time.FORMAT_SHORT); // Jan 1
+    var nextDay = Gregorian.utcInfo(new Time.Moment(1735776000), Time.FORMAT_SHORT);
+    app.onBackgroundData(["2024-12-31", 42]);
+    app.onBackgroundData(null);
+    var fallback = view.hrvDisplay(day);
+    var expired = view.hrvDisplay(nextDay);
+    var synced = cachedHrv("2025-01-01");
+    Application.Storage.setValue("hrvRefreshUntil", Time.now().value() + 300);
+    var pending = view.hrvDisplay(day);
+    app.onBackgroundData(["2025-01-01", 47]);
+    app.onBackgroundData(["2024-12-31", 42]);  // partial response on manual refresh
+    app.onBackgroundData(null);
+    var current = view.hrvDisplay(day);
     Application.Storage.deleteValue("hrvNight");
-    Test.assertEqual(text, "47");
-    Test.assertEqual(next, "--");
+    Test.assertEqual(fallback[0], "HRV -1D");
+    Test.assertEqual(fallback[1], "42");
+    Test.assertEqual(pending[1], "...");     // a long press shows "..." until the result
+    Test.assert(!expired[1].equals("42"));
+    Test.assert(synced == null);   // a fallback must not suppress today's retries
+    Test.assertEqual(current[0], "HRV");
+    Test.assertEqual(current[1], "47");
+    return true;
+}
+
+(:test)
+function hrvPreviousDateHandlesLeapYear(logger as Logger) as Boolean {
+    var day = Gregorian.utcInfo(new Time.Moment(1709251200), Time.FORMAT_SHORT); // March 1
+    Test.assertEqual(previousHrvDate(day), "2024-02-29");
     return true;
 }
 

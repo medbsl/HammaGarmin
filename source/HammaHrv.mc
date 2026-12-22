@@ -11,11 +11,19 @@ function hrvDate(day as Gregorian.Info) as String {
     return day.year + "-" + day.month.format("%02d") + "-" + day.day.format("%02d");
 }
 
+// Subtract a calendar day without crossing a local daylight saving change.
+(:background)
+function previousHrvDate(day as Gregorian.Info) as String {
+    var date = Gregorian.moment({:year => day.year, :month => day.month, :day => day.day});
+    var previous = date.subtract(new Time.Duration(Gregorian.SECONDS_PER_DAY));
+    return hrvDate(Gregorian.utcInfo(previous, Time.FORMAT_SHORT));
+}
+
 // Garmin dates the overnight summary by the local day the user woke up.
 (:background)
 function lastNightHrv(data, date as String) as Number or Null {
     if (!(data instanceof Dictionary) || !(data["hrvSummaries"] instanceof Array)) { return null; }
-    var summaries = data["hrvSummaries"];
+    var summaries = data["hrvSummaries"] as Array;
     for (var i = 0; i < summaries.size(); i++) {
         var row = summaries[i];
         if (row instanceof Dictionary && date.equals(row["calendarDate"])) {
@@ -24,6 +32,15 @@ function lastNightHrv(data, date as String) as Number or Null {
         }
     }
     return null;
+}
+
+// Keep the actual date so yesterday's fallback cannot stop today's sync.
+(:background)
+function hrvReading(data, today as String, yesterday as String) as Array or Null {
+    var avg = lastNightHrv(data, today);
+    if (avg != null) { return [today, avg]; }
+    avg = lastNightHrv(data, yesterday);
+    return avg != null ? [yesterday, avg] : null;
 }
 
 (:background)
@@ -70,6 +87,7 @@ class HammaHrvService extends System.ServiceDelegate {
 
     const BASE = "https://personal.connectapi.garmin.com";
     var mDate as String = "";
+    var mYesterday as String = "";
 
     function initialize() {
         ServiceDelegate.initialize();
@@ -83,11 +101,13 @@ class HammaHrvService extends System.ServiceDelegate {
         }
         try { bookNextSlot(5 * 60); } catch (e) { System.println("HRV scheduling failed"); }
 
-        mDate = hrvDate(Gregorian.info(Time.now(), Time.FORMAT_SHORT));
+        var day = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        mDate = hrvDate(day);
         if (cachedHrv(mDate) != null && !refreshingHrv()) {
             Background.exit(null);
             return;
         }
+        mYesterday = previousHrvDate(day);
         Communications.makeWebRequest(BASE + "/personalapitoken-service/personal-api/personal-api-key/token", null, {
             :method => Communications.HTTP_REQUEST_METHOD_POST,
             :headers => {"Authorization" => "ApiKey " + key},
@@ -102,7 +122,7 @@ class HammaHrvService extends System.ServiceDelegate {
             return;
         }
         // The daily endpoint omits the full night's individual readings.
-        Communications.makeWebRequest(BASE + "/hrv-service/hrv/daily/" + mDate + "/" + mDate, null, {
+        Communications.makeWebRequest(BASE + "/hrv-service/hrv/daily/" + mYesterday + "/" + mDate, null, {
             :method => Communications.HTTP_REQUEST_METHOD_GET,
             :headers => {"Authorization" => "Bearer " + token},
             :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
@@ -110,8 +130,8 @@ class HammaHrvService extends System.ServiceDelegate {
     }
 
     function onSummary(code as Number, data as Communications.ContentType or Null) as Void {
-        var avg = code == 200 ? lastNightHrv(data, mDate) : null;
-        if (avg == null) { System.println("HRV summary unavailable: " + code); }
-        Background.exit(avg != null ? [mDate, avg] : null);
+        var reading = code == 200 ? hrvReading(data, mDate, mYesterday) : null;
+        if (reading == null) { System.println("HRV summary unavailable: " + code); }
+        Background.exit(reading);
     }
 }

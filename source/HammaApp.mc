@@ -78,11 +78,14 @@ class HammaApp extends Application.AppBase {
         return [new HammaHrvService()];
     }
 
-    // A failed refresh keeps the last successful summary for the same day.
+    // A partial refresh with only yesterday's summary must not replace today's value.
     function onBackgroundData(data) {
         Application.Storage.deleteValue("hrvRefreshUntil");
         if (data instanceof Array) {
-            Application.Storage.setValue("hrvNight", data);
+            var saved = Application.Storage.getValue("hrvNight");
+            if (!(saved instanceof Array) || data[0].compareTo(saved[0]) >= 0) {
+                Application.Storage.setValue("hrvNight", data);
+            }
         }
         WatchUi.requestUpdate();
     }

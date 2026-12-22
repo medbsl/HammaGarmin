@@ -84,8 +84,8 @@ This is different from the developer key used to sign the watch face.
 
 Hamma checks at startup and every half hour until it has today's overnight average. A long press
 requests a fresh copy and shows `...` while waiting. Garmin requires five minutes between background
-runs. A failed refresh keeps today's result. At local midnight the field returns to `--` until
-the next overnight average syncs. It also shows `--` if no key is configured.
+runs. A failed refresh keeps the last result. Until today's overnight average has synced, the field
+shows yesterday's, labelled `HRV -1D`, or `--` if there is none. It shows `KEY` if no key is configured.
 
 If the field stays blank after syncing, check the .SET filename and key expiry. For diagnostics,
 create an empty `GARMIN/APPS/LOGS/HAMMAGARMIN.TXT` on the watch and refresh HRV.

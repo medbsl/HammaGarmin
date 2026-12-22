@@ -1,5 +1,6 @@
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
+import Toybox.Application;
 import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -202,8 +203,9 @@ class HammaView extends WatchUi.WatchFace {
         var rx = CX + 110;
         drawHeart(dc, lx, 308);
         text(dc, lx, 342, mValueFont, fmt(heartRate()));
-        label(dc, CX, 308, mMidFont, "HRV");
-        text(dc, CX, 342, mValueFont, hrvText(today));
+        var hrv = hrvDisplay(today);
+        label(dc, CX, 308, mMidFont, hrv[0]);
+        text(dc, CX, 342, mValueFont, hrv[1]);
         drawLungs(dc, rx, 308);
         text(dc, rx, 342, mValueFont, fmt(mValues[Complications.COMPLICATION_TYPE_VO2MAX_RUN]));
 
@@ -427,8 +429,14 @@ class HammaView extends WatchUi.WatchFace {
         return hour.format("%02d") + ":" + clock.min.format("%02d");
     }
 
-    function hrvText(today) {
-        return refreshingHrv() ? "..." : fmt(cachedHrv(hrvDate(today)));
+    function hrvDisplay(today) as Array<String> {
+        if (refreshingHrv()) { return ["HRV", "..."]; }
+        var entry = Application.Storage.getValue("hrvNight");
+        if (entry instanceof Array) {
+            if (hrvDate(today).equals(entry[0])) { return ["HRV", fmt(entry[1])]; }
+            if (previousHrvDate(today).equals(entry[0])) { return ["HRV -1D", fmt(entry[1])]; }
+        }
+        return ["HRV", Application.Properties.getValue("garminApiKey").equals("") ? "KEY" : "--"];
     }
 
     function heartRate() {
