@@ -130,6 +130,8 @@ function hrvUsesYesterdayOnlyUntilTodaySyncs(logger as Logger) as Boolean {
 
 (:test)
 function hrvCacheStaysVisibleThroughNextDay(logger as Logger) as Boolean {
+    Application.Storage.deleteValue("hrvNight");    // a newer stored value would block the old dates below
+    Application.Storage.deleteValue("hrvRefreshUntil");
     var view = new HammaView();
     var app = Application.getApp() as HammaApp;
     var day = Gregorian.utcInfo(new Time.Moment(1735689600), Time.FORMAT_SHORT); // Jan 1
