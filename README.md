@@ -80,7 +80,8 @@ This is different from the developer key used to sign the watch face.
 4. Reconnect the watch and copy `HammaGarmin.SET` to `GARMIN/APPS/SETTINGS/`.
    If your installed .prg has another filename, rename the .SET to match its base name.
 5. Disconnect and sync the watch in Garmin Connect. Within half an hour the field shows the number from
-   **HRV Status → Last Night Avg**. Repeat steps 2–5 when the key expires.
+   **HRV Status → Last Night Avg**. Repeat steps 2–5 when the key expires. If the field shows `KEY`
+   after you copy a new .prg, copy the .SET again.
 
 Hamma never measures HRV itself: it shows Garmin's overnight average. It checks at startup and at
 every :00 and :30 until today's average has synced, then stops for the day. A failed check keeps the

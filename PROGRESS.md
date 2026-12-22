@@ -4,10 +4,13 @@ Updated 2026-12-22 · Forerunner 970 (`fr970`) · Connect IQ SDK 9.3.1
 
 ## Resume here
 
-**Next step: find the "media error" the watch showed after the key was set up (2026-12-22).**
-The owner ran Setup HRV.command, then saw a "media error" on the watch screen. Its exact text and
-cause are unknown. Get a photo or the exact wording, and the watch's `GARMIN/APPS/LOGS/CIQ_LOG.YML`
-(plus `HAMMAGARMIN.TXT` if it exists). The centre field should match **HRV Status → Last Night Avg** in ms.
+**HRV works on the watch (owner, 2026-12-22).** Next step: the owner checks the number against
+**HRV Status → Last Night Avg** for the same morning.
+
+- The first copy of `HammaGarmin.SET` was followed by a "media error" on the watch, and after the new
+  .prg was copied the face showed `KEY`. Copying the .SET into `GARMIN/APPS/SETTINGS` again fixed it.
+  Unconfirmed whether the error or the .prg replacement removed the file. The local .SET has the same
+  layout as the simulator's own settings files.
 
 1. Copy `bin/HammaGarmin.prg` to `GARMIN/APPS` ([USB installation](README.md#copy-it-to-the-watch)).
 2. The owner creates a key and runs [Setup HRV.command](tools/Setup%20HRV.command) ([HRV setup](README.md#hrv)).
